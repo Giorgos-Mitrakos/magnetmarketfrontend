@@ -8,19 +8,26 @@ import { usePathname } from 'next/navigation';
 
 register();
 
+/**
+ * (2026-12-03) Ταχύτητα (LCP):
+ *  • ΧΩΡΙΣ πλαίσιο «Φόρτωση εικόνας…» πάνω από την πρώτη εικόνα: έφευγε μόνο μετά τη
+ *    JavaScript (hydration + onLoad) και καθυστερούσε το LCP κατά δευτερόλεπτα.
+ *  • Οι υπόλοιπες εικόνες φορτώνουν μετά το load της σελίδας (+ idle) ή με την πρώτη
+ *    αλληλεπίδραση: με το fade effect είναι όλες «ορατές» η μία πάνω στην άλλη και το
+ *    lazy loading του browser δεν δούλευε (κατέβαιναν όλες μαζί).
+ *  • sizes = πραγματικό μέγεθος (το ύψος είναι 256/320/384px και οι εικόνες σχεδόν
+ *    τετράγωνες) — πριν ζητούσε εικόνα για όλο το πλάτος της οθόνης.
+ *  • Πρώτη εικόνα: preload + fetchPriority="high".
+ */
+const MAIN_SIZES = '(min-width: 768px) 384px, (min-width: 640px) 320px, 256px';
+
 const ProductImageWidget = ({ images, productName = '' }) => {
   const [activeIndex, setActiveIndex] = useState(0);
+  // Οι εικόνες εκτός της πρώτης μπαίνουν στη σελίδα μόνο όταν γίνει true
+  const [showRest, setShowRest] = useState(false);
+  const revealRest = useCallback(() => setShowRest(true), []);
   // (2026-10-22) Μεγέθυνση σε πλήρη οθόνη (null = κλειστό)
   const [lightbox, setLightbox] = useState(null);
-  const [loadedImages, setLoadedImages] = useState(() => {
-    // Lazy initialization - τρέχει μόνο στο πρώτο render
-    const initial = {};
-    images?.forEach((_, index) => {
-      initial[index] = false;
-    });
-    return initial;
-  });
-  
   const mainSwiperRef = useRef(null);
   const thumbSwiperRef = useRef(null);
   const pathname = usePathname();
@@ -47,14 +54,7 @@ const ProductImageWidget = ({ images, productName = '' }) => {
     
     if (pathnameChanged || imagesCountChanged) {
       setActiveIndex(0);
-      
-      // Reset loaded images
-      const initial = {};
-      images?.forEach((_, index) => {
-        initial[index] = false;
-      });
-      setLoadedImages(initial);
-      
+
       // Reset swipers
       if (mainSwiperRef.current?.swiper) {
         mainSwiperRef.current.swiper.slideTo(0, 0); // 0 = instant, no animation
@@ -70,32 +70,38 @@ const ProductImageWidget = ({ images, productName = '' }) => {
 
   // Με loop το activeIndex του swiper δεν είναι η θέση της εικόνας — realIndex / slideToLoop
   const handleThumbClick = useCallback((index) => {
+    setShowRest(true);
     setActiveIndex(index);
     const sw = mainSwiperRef.current?.swiper;
     if (sw) (sw.params?.loop ? sw.slideToLoop(index) : sw.slideTo(index));
   }, []);
 
   const handleSlideChange = useCallback((swiper) => {
+    setShowRest(true);
     const index = swiper.realIndex ?? swiper.activeIndex;
     setActiveIndex(index);
     thumbSwiperRef.current?.swiper?.slideTo(index);
   }, []);
 
-  const handleImageLoad = useCallback((index) => {
-    setLoadedImages(prev => {
-      // Αν ήδη loaded, μην κάνεις update
-      if (prev[index] === true) return prev;
-      return { ...prev, [index]: true };
-    });
-  }, []);
-
-  const handleImageError = useCallback((index) => {
-    console.error(`Failed to load image ${index}`);
-    setLoadedImages(prev => {
-      if (prev[index] === true) return prev;
-      return { ...prev, [index]: true };
-    });
-  }, []);
+  // Οι υπόλοιπες εικόνες: 1,5″ μετά το load της σελίδας, όταν ο browser είναι ελεύθερος
+  useEffect(() => {
+    if (showRest || (images?.length ?? 0) <= 1) return;
+    let timer;
+    let idleId;
+    const go = () => {
+      timer = setTimeout(() => {
+        if (window.requestIdleCallback) idleId = window.requestIdleCallback(revealRest, { timeout: 3000 });
+        else revealRest();
+      }, 1500);
+    };
+    if (document.readyState === 'complete') go();
+    else window.addEventListener('load', go, { once: true });
+    return () => {
+      window.removeEventListener('load', go);
+      clearTimeout(timer);
+      if (idleId && window.cancelIdleCallback) window.cancelIdleCallback(idleId);
+    };
+  }, [showRest, images, revealRest]);
 
   const imagesCount = images?.length ?? 0;
 
@@ -135,6 +141,10 @@ const ProductImageWidget = ({ images, productName = '' }) => {
   }, [imagesCount]);
 
   const total = imageUrls.length;
+  const openLightbox = useCallback((index) => {
+    setShowRest(true);
+    setLightbox(index);
+  }, []);
   const lbPrev = useCallback(() => setLightbox(i => (i == null ? i : (i - 1 + total) % total)), [total]);
   const lbNext = useCallback(() => setLightbox(i => (i == null ? i : (i + 1) % total)), [total]);
   const lbClose = useCallback(() => {
@@ -180,22 +190,9 @@ const ProductImageWidget = ({ images, productName = '' }) => {
     );
   }
 
-  // (2026-10-22) Μόνο η ΠΡΩΤΗ εικόνα κρύβεται μέχρι να φορτώσει (πριν: όλες,
-  // που καθυστερούσε την εμφάνιση της κύριας εικόνας)
-  const firstImageLoaded = loadedImages[0] === true;
-
   return (
     <div className="w-full max-w-full overflow-hidden">
       <div className="relative h-64 sm:h-80 md:h-96 mb-4 rounded-lg overflow-hidden bg-white dark:bg-gray-800">
-        {!firstImageLoaded && (
-          <div className="absolute inset-0 flex items-center justify-center z-10 bg-gray-100 dark:bg-gray-800">
-            <div className="animate-pulse flex flex-col items-center">
-              <FaRegImage className="h-12 w-12 text-gray-400 dark:text-gray-600 mb-2" />
-              <span className="text-gray-500 dark:text-gray-400">Φόρτωση εικόνας...</span>
-            </div>
-          </div>
-        )}
-        
         {/* (2026-10-28) React 19: το init={false} δεν γράφεται πλέον στο HTML του server και
             το swiper ξεκινούσε μόνο του (χωρίς τις ρυθμίσεις μας) → πρέπει να είναι κείμενο "false" */}
         <swiper-container
@@ -204,23 +201,23 @@ const ProductImageWidget = ({ images, productName = '' }) => {
           class="h-full w-full"
         >
           {imageUrls.map((img, index) => (
-            <swiper-slide key={`main-${index}`} lazy="true">
+            <swiper-slide key={`main-${index}`}>
               <div
                 className="swiper-zoom-container h-full w-full relative cursor-zoom-in"
-                onClick={() => setLightbox(index)}
+                onClick={() => openLightbox(index)}
               >
-                <Image
-                  src={getStrapiMedia(img.main)}
-                  alt={img.alt}
-                  fill
-                  className="object-contain"
-                  quality={85}
-                  priority={index === 0}
-                  sizes="(min-width: 1024px) 38vw, (min-width: 768px) 50vw, 100vw"
-                  onLoad={() => handleImageLoad(index)}
-                  onError={() => handleImageError(index)}
-                  unoptimized={false}
-                />
+                {(index === 0 || showRest) && (
+                  <Image
+                    src={getStrapiMedia(img.main)}
+                    alt={img.alt}
+                    fill
+                    className="object-contain"
+                    quality={85}
+                    sizes={MAIN_SIZES}
+                    {...(index === 0 ? { preload: true, fetchPriority: 'high' } : { loading: 'lazy' })}
+                    unoptimized={false}
+                  />
+                )}
               </div>
             </swiper-slide>
           ))}
@@ -229,7 +226,7 @@ const ProductImageWidget = ({ images, productName = '' }) => {
         <button
           type="button"
           className="absolute top-2 right-2 z-20 bg-white/90 dark:bg-gray-700/90 p-2 rounded-full shadow-md hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
-          onClick={() => setLightbox(activeIndex)}
+          onClick={() => openLightbox(activeIndex)}
           aria-label="Μεγέθυνση εικόνας σε πλήρη οθόνη"
         >
           <FaExpand className="w-4 h-4 text-gray-700 dark:text-gray-200" />
@@ -240,7 +237,7 @@ const ProductImageWidget = ({ images, productName = '' }) => {
             <div className="absolute top-1/2 left-2 transform -translate-y-1/2 z-20">
               <button 
                 className="bg-white dark:bg-gray-700 p-2 rounded-full shadow-md hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
-                onClick={() => mainSwiperRef.current?.swiper?.slidePrev()}
+                onClick={() => { setShowRest(true); mainSwiperRef.current?.swiper?.slidePrev(); }}
                 aria-label="Προηγούμενη εικόνα"
               >
                 ←
@@ -249,7 +246,7 @@ const ProductImageWidget = ({ images, productName = '' }) => {
             <div className="absolute top-1/2 right-2 transform -translate-y-1/2 z-20">
               <button 
                 className="bg-white dark:bg-gray-700 p-2 rounded-full shadow-md hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors"
-                onClick={() => mainSwiperRef.current?.swiper?.slideNext()}
+                onClick={() => { setShowRest(true); mainSwiperRef.current?.swiper?.slideNext(); }}
                 aria-label="Επόμενη εικόνα"
               >
                 →

@@ -299,7 +299,9 @@ export default async function RootLayout({
           </CheckoutProvider>
         </SessionProviders>
 
-        <BestPriceScript />
+        {/* (2026-12-03) Το κλειδί διαβάζεται εδώ (server): μέσα στο client component το
+            process.env.BESTPRICE_360_KEY (χωρίς NEXT_PUBLIC_) έβγαινε undefined στον browser */}
+        <BestPriceScript apiKey={process.env.BESTPRICE_360_KEY ?? ''} />
 
         {/* GA μετά το consent mode. (2026-11-26) Το config μπαίνει αμέσως στο dataLayer (τίποτα δεν
             χάνεται), αλλά το gtag.js (~170 KB) κατεβαίνει 1,5″ μετά το πλήρες φόρτωμα της σελίδας,
@@ -326,4 +328,4 @@ export default async function RootLayout({
       </body>
     </html>
   )
-}
+}
