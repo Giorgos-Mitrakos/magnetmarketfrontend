@@ -2,6 +2,7 @@
 
 import { trackAddPaymentInfo, trackAddShippingInfo, trackCartEvent, trackPurchase, trackViewCart, isTransactionTracked, trackAddToCart, trackRemoveFromCart } from "../helpers/analytics";
 import { saveCheckoutToLocalStorage } from "../helpers/storage-helper";
+import { defaultInstallmentsFor } from "../helpers/checkout";
 import { CheckoutAction, ICheckoutState } from "../interfaces/shipping";
 
 export const initialCheckoutState = {
@@ -196,7 +197,8 @@ export const checkoutReducer = (state: ICheckoutState, action: CheckoutAction): 
         }
 
         case 'SAVE_PAYMENT_METHOD': {
-            newState = { ...state, paymentMethod: action.payload, installments: 1 }
+            // (2026-12-04) tbi bank: προεπιλογή επιθυμητών δόσεων (π.χ. 12) — αλλιώς εφάπαξ
+            newState = { ...state, paymentMethod: action.payload, installments: defaultInstallmentsFor(action.payload) }
 
             // Track payment με όνομα μεθόδου
             // payload = IPaymentMethod (με attributes.name)

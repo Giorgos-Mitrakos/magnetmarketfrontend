@@ -130,6 +130,8 @@ export default async function SuccessClient({ orderCookie, ApprovalCodeCookie }:
     const isBankTransfer = method === "bank_transfer" || data.payment.name === "Τραπεζική κατάθεση"
     const isCashOnDelivery = method === "cash_on_delivery" || method === "cash"
     const isCard = method === "credit_card" || method === "debit_card" || method === "iris_payment"
+    // (2026-12-04) Χρηματοδότηση tbi bank: η αίτηση έρχεται από την tbi
+    const isFinancing = method === "tbi_financing"
     const isPickup = /παραλαβ/i.test(String(data.shipping.name ?? ''))
     const fmtDay = (d: Date) =>
         new Intl.DateTimeFormat("el-GR", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Athens" }).format(d)
@@ -138,7 +140,9 @@ export default async function SuccessClient({ orderCookie, ApprovalCodeCookie }:
     const euro = (v: number) => `${v.toFixed(2).replace(".", ",")} €`
     const unit = (p: { is_sale: boolean, sale_price: number | null, price: number }) => (p.is_sale && p.sale_price ? p.sale_price : p.price)
 
-    const subtitle = isBankTransfer
+    const subtitle = isFinancing
+        ? "Η παραγγελία καταχωρήθηκε. Θα την ετοιμάσουμε μόλις εγκριθεί η χρηματοδότηση από την tbi bank."
+        : isBankTransfer
         ? "Η παραγγελία καταχωρήθηκε. Θα την ετοιμάσουμε μόλις λάβουμε την κατάθεσή σας."
         : isCard
             ? "Η πληρωμή ολοκληρώθηκε και η παραγγελία σας βρίσκεται σε επεξεργασία."
@@ -201,6 +205,25 @@ export default async function SuccessClient({ orderCookie, ApprovalCodeCookie }:
                             </div>
                         )}
                     </div>
+
+                    {/* (2026-12-04) tbi bank: επόμενα βήματα */}
+                    {isFinancing && (
+                        <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-8">
+                            <div className="bg-gradient-to-r from-siteColors-lightblue to-siteColors-pink p-4 text-white">
+                                <h2 className="text-xl font-semibold">Επόμενο βήμα: η αίτηση χρηματοδότησης</h2>
+                            </div>
+                            <div className="p-6 space-y-3 text-gray-700">
+                                <p>
+                                    Θα λάβετε από την <strong>tbi bank</strong> μήνυμα (SMS ή email) με την αίτηση χρηματοδότησης
+                                    {data.installments > 1 ? <> για <strong>{data.installments} δόσεις</strong></> : null}. Την ολοκληρώνετε online, σε λίγα λεπτά.
+                                </p>
+                                <p className="text-sm text-gray-600">
+                                    Η έγκριση, το επιτόκιο και η τελική δόση καθορίζονται από την tbi bank, που σας ενημερώνει πριν δεσμευτείτε.
+                                    Μόλις εγκριθεί η αίτηση, ετοιμάζουμε και αποστέλλουμε την παραγγελία σας.
+                                </p>
+                            </div>
+                        </div>
+                    )}
 
                     {/* Τραπεζική κατάθεση: τι πρέπει να κάνει ο πελάτης — πρώτο */}
                     {isBankTransfer && (
@@ -286,7 +309,9 @@ export default async function SuccessClient({ orderCookie, ApprovalCodeCookie }:
                                             </h4>
                                             <p className="text-gray-600 first-letter:uppercase">{deliveryText}</p>
                                             <p className="text-xs text-gray-500 mt-1">
-                                                {isBankTransfer
+                                                {isFinancing
+                                                    ? "από την έγκριση της χρηματοδότησης"
+                                                    : isBankTransfer
                                                     ? "από τη στιγμή που θα λάβουμε την κατάθεση"
                                                     : isPickup
                                                         ? "θα σας ειδοποιήσουμε όταν είναι έτοιμη"

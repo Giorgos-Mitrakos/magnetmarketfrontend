@@ -123,7 +123,9 @@ export enum PaymentMethodEnum {
     CASH = "cash",
     CASH_ON_DELIVERY = "cash_on_delivery",
     BANK_TRANSFER = "bank_transfer",
-    IRIS_PAYMENT = 'iris_payment'
+    IRIS_PAYMENT = 'iris_payment',
+    /** (2026-12-04) Χρηματοδότηση tbi bank (αίτηση από το διαχειριστικό της tbi) */
+    TBI_FINANCING = 'tbi_financing'
 }
 
 export interface IPaymentMethod {
@@ -143,6 +145,10 @@ export interface IPaymentMethod {
             max_installments: number
             free_rate_months: number
             annual_rate: number
+            /** (2026-12-04) Όρια δόσεων */
+            min_installments?: number
+            min_amount?: number
+            max_amount?: number | null
         } | null
     }
 }
@@ -157,6 +163,10 @@ export interface IInstallmentsArray {
     monthlyInstallment: string,
     installments: number,
     totalCost: number
+    /** (2026-12-04) Άτοκη επιλογή (κάρτα) */
+    interestFree?: boolean
+    /** (2026-12-04) Επιθυμητές δόσεις tbi bank — χωρίς ποσό (τον τόκο τον ορίζει η tbi) */
+    financing?: boolean
 }
 
 type CartAction =

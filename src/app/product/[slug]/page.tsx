@@ -123,10 +123,17 @@ type ProductPerks = {
   freeInstallments: number
   maxInstallments: number
   freeShipping: { over: number, name: string } | null
+  /** (2026-12-04) Δόσεις κάρτας από αυτό το ποσό (όταν η τιμή είναι χαμηλότερη) */
+  installmentsFrom?: number | null
+  /** (2026-12-04) Χρηματοδότηση tbi bank (μέσα στα όρια ποσού του τρόπου πληρωμής) */
+  financing?: { maxInstallments: number } | null
 }
 
+/** (2026-12-04) Περιθώριο για μεταφορικά κάτω από το ανώτατο όριο της χρηματοδότησης tbi */
+const FINANCING_MARGIN = 100
+
 async function getProductPerks(price: number): Promise<ProductPerks> {
-  const perks: ProductPerks = { freeInstallments: 0, maxInstallments: 0, freeShipping: null }
+  const perks: ProductPerks = { freeInstallments: 0, maxInstallments: 0, freeShipping: null, installmentsFrom: null, financing: null }
   try {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/storefront/shipping-methods`, {
       cache: 'no-store',
@@ -143,6 +150,22 @@ async function getProductPerks(price: number): Promise<ProductPerks> {
         if (!inst) continue
         const range = p.attributes.range
         if (range && (price < Number(range.minimum ?? 0) || (range.maximum != null && price > Number(range.maximum)))) continue
+        // (2026-12-04) tbi bank: χρηματοδότηση (τα όρια ποσού είναι στο «range» του τρόπου πληρωμής)
+        // Στη σελίδα προϊόντος αφήνουμε περιθώριο κάτω από το ανώτατο, ώστε να χωράνε και τα
+        // μεταφορικά (π.χ. όριο 10.000€ → εμφανίζεται για τιμές έως 9.900€)
+        if (p.attributes.method === 'tbi_financing') {
+          if (range?.maximum != null && price > Number(range.maximum) - FINANCING_MARGIN) continue
+          const fmax = Number(inst.max_installments) || 0
+          if (fmax > 1) perks.financing = { maxInstallments: Math.max(perks.financing?.maxInstallments ?? 0, fmax) }
+          continue
+        }
+        // (2026-12-04) Όρια ποσού για δόσεις κάρτας
+        const minAmount = Number(inst.min_amount ?? 0) || 0
+        if (price < minAmount) {
+          perks.installmentsFrom = perks.installmentsFrom ? Math.min(perks.installmentsFrom, minAmount) : minAmount
+          continue
+        }
+        if (inst.max_amount != null && price > Number(inst.max_amount)) continue
         const max = Number(inst.max_installments) || 0
         perks.maxInstallments = Math.max(perks.maxInstallments, max)
         perks.freeInstallments = Math.max(perks.freeInstallments, Math.min(Number(inst.free_rate_months) || 0, max))

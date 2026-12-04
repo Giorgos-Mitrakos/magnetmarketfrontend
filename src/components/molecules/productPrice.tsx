@@ -1,5 +1,8 @@
 'use client'
 import { useState } from 'react';
+import Image from 'next/image';
+import TbiLogo from '../../../public/tbi-bank-logo.png';
+import { FaRegCreditCard } from 'react-icons/fa6';
 import { getPrices } from "@/lib/helpers/priceHelper";
 import { IProductPage } from "@/lib/interfaces/product";
 import ProductAvailability from "@/components/atoms/productAvailability";
@@ -201,21 +204,58 @@ function ProductPrice({ product, preorder = null, perks = null, delivery = null 
           {canBuy && delivery && <DeliveryEstimate delivery={delivery} />}
 
           {/* Δόσεις / δωρεάν μεταφορικά */}
-          {canBuy && perks && (perks.freeInstallments > 1 || perks.maxInstallments > 1 || perks.freeShipping) && (
+          {canBuy && perks && (perks.freeInstallments > 1 || perks.maxInstallments > 1 || perks.freeShipping || perks.financing || perks.installmentsFrom) && (
             <ul className="mt-2 space-y-0.5 text-sm text-slate-600 dark:text-slate-300">
-              {/* Έντοκες δόσεις: μόνο ο μέγιστος αριθμός, χωρίς ποσά/επιτόκιο (αυτά στο ταμείο) */}
-              {perks.freeInstallments > 1 ? (
-                <li>
-                  ή έως <strong>{perks.freeInstallments} άτοκες δόσεις</strong> των {euro(effectivePrice / perks.freeInstallments)} με κάρτα
-                  {perks.maxInstallments > perks.freeInstallments && (
-                    <span className="block text-xs text-slate-500 dark:text-slate-400">
-                      Ή έως {perks.maxInstallments} δόσεις με τόκο — το ποσό τους φαίνεται στο ταμείο
-                    </span>
-                  )}
+              {/* (2026-12-04) Πληρωμή σε δόσεις: δύο ξεχωριστές επιλογές σε ένα πλαίσιο, ώστε να μη
+                  μπερδεύονται οι άτοκες της κάρτας με τη χρηματοδότηση της tbi. Χωρίς ποσό δόσης για
+                  την tbi (το επιτόκιο το ορίζει η τράπεζα). Η tbi φαίνεται για 300,01–9.900€. */}
+              {(perks.freeInstallments > 1 || perks.maxInstallments > 1 || perks.installmentsFrom || perks.financing) && (
+                <li className="list-none">
+                  <div className="mt-1 mb-2 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-600">
+                    <div className="bg-slate-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:bg-slate-700 dark:text-slate-300">
+                      Πληρωμή σε δόσεις
+                    </div>
+                    {(perks.freeInstallments > 1 || perks.maxInstallments > 1 || perks.installmentsFrom) && (
+                      <div className="flex items-start gap-3 px-3 py-2">
+                        <FaRegCreditCard className="mt-0.5 h-5 w-5 shrink-0 text-siteColors-purple dark:text-slate-200" aria-hidden="true" />
+                        <div>
+                          <div className="text-xs text-slate-500 dark:text-slate-400">Με πιστωτική κάρτα</div>
+                          {perks.freeInstallments > 1 ? (
+                            <>
+                              <div>
+                                Έως <strong>{perks.freeInstallments} άτοκες δόσεις</strong> των {euro(effectivePrice / perks.freeInstallments)}
+                              </div>
+                              {perks.maxInstallments > perks.freeInstallments && (
+                                <div className="text-xs text-slate-500 dark:text-slate-400">
+                                  ή έως {perks.maxInstallments} δόσεις με τόκο — το ποσό φαίνεται στο ταμείο
+                                </div>
+                              )}
+                            </>
+                          ) : perks.maxInstallments > 1 ? (
+                            <div>Έως {perks.maxInstallments} δόσεις (με τόκο — το ποσό φαίνεται στο ταμείο)</div>
+                          ) : perks.installmentsFrom ? (
+                            <div>Δόσεις για αγορές από {euro(perks.installmentsFrom)}</div>
+                          ) : null}
+                        </div>
+                      </div>
+                    )}
+                    {perks.financing && (
+                      <div className={`flex items-start gap-3 px-3 py-2 ${perks.freeInstallments > 1 || perks.maxInstallments > 1 || perks.installmentsFrom ? 'border-t border-slate-200 dark:border-slate-600' : ''}`}>
+                        <Image src={TbiLogo} alt="tbi bank" height={20} className="mt-0.5 h-5 w-auto shrink-0 rounded-sm" />
+                        <div>
+                          <div className="text-xs text-slate-500 dark:text-slate-400">Χρηματοδότηση με tbi bank, χωρίς κάρτα</div>
+                          <div>
+                            Από 3 έως <strong>{perks.financing.maxInstallments} μηνιαίες δόσεις</strong>
+                          </div>
+                          <div className="text-xs text-slate-500 dark:text-slate-400">
+                            Η έγκριση και το επιτόκιο καθορίζονται από την tbi bank
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </li>
-              ) : perks.maxInstallments > 1 ? (
-                <li>Δυνατότητα πληρωμής έως {perks.maxInstallments} δόσεις με κάρτα (με τόκο)</li>
-              ) : null}
+              )}
               {perks.freeShipping && shippingLeft != null && (
                 <li>
                   {shippingLeft <= 0 ? (
@@ -322,4 +362,4 @@ function ProductPrice({ product, preorder = null, perks = null, delivery = null 
   );
 }
 
-export default ProductPrice;
+export default ProductPrice;

@@ -3,58 +3,49 @@ import PiraeusLogo from "../../../public/piraeus-logo-2024.png"
 import NbgLogo from "../../../public/nbg-logo.svg"
 import EurobankLogo from "../../../public/eurobank_logo.svg"
 import AlphaBankLogo from "../../../public/alphaBank_logo.svg"
+import CopyButton from "./CopyButton"
 
-interface IbankProps {
-    image: StaticImageData,
-    iban: string,
-    alt: string
-    height: number
-}
+/**
+ * Λογαριασμοί για τραπεζική κατάθεση.
+ * (2026-12-04) Αντιγραφή IBAN με ένα κλικ, IBAN σε ομάδες των 4, δικαιούχος.
+ * Χρησιμοποιείται στη σελίδα «Ευχαριστούμε» και στις σελίδες περιεχομένου με το [[bank-accounts]].
+ */
+const HOLDER = "ΨΗΦΙΑΚΟΙ ΟΡΙΖΟΝΤΕΣ Ο.Ε."
 
-const Bank = ({ image, alt, iban, height }: IbankProps) => {
+const ACCOUNTS: { image: StaticImageData; alt: string; name: string; iban: string }[] = [
+    { image: PiraeusLogo, alt: "Τράπεζα Πειραιώς", name: "Τράπεζα Πειραιώς", iban: "GR3701715790006579154658301" },
+    { image: NbgLogo, alt: "Εθνική Τράπεζα", name: "Εθνική Τράπεζα", iban: "GR7601102660000026600449974" },
+    { image: EurobankLogo, alt: "Eurobank", name: "Eurobank", iban: "GR1302604580000460200699254" },
+    { image: AlphaBankLogo, alt: "Alpha Bank", name: "Alpha Bank", iban: "GR7701402330233002002027191" },
+]
 
+const groupIban = (iban: string) => iban.replace(/(.{4})/g, "$1 ").trim()
 
+const Banks = ({ showHolder = true }: { showHolder?: boolean }) => {
     return (
-        <div className="flex flex-col sm:flex-row items-center dark:text-slate-900">
-            <p className="flex h-6 w-20 mr-4 align-baseline">
-                <Image
-                    src={image}
-                    alt={alt}
-                    height={height}>
-                </Image>
-            </p>
-            <p>
-                {iban}
-            </p>
-        </div>
-    )
-}
-
-const Banks = () => {
-
-
-    return (
-        <div className="p-4 space-y-4 w-full">
-            <Bank
-                image={PiraeusLogo}
-                alt="Piraeus Logo"
-                iban="GR3701715790006579154658301"
-                height={68} />
-            <Bank
-                image={NbgLogo}
-                alt="ΕΘΝΙΚΗ Logo"
-                iban="GR7601102660000026600449974"
-                height={68} />
-            <Bank
-                image={EurobankLogo}
-                alt="Eurobank Logo"
-                iban="GR1302604580000460200699254"
-                height={68} />
-            <Bank
-                image={AlphaBankLogo}
-                alt="AlphaBank Logo"
-                iban="GR7701402330233002002027191"
-                height={68} />
+        <div className="w-full space-y-3 not-prose">
+            {showHolder && (
+                <p className="text-sm text-gray-600 dark:text-gray-300">
+                    Δικαιούχος: <strong>{HOLDER}</strong>
+                </p>
+            )}
+            {ACCOUNTS.map((a) => (
+                <div
+                    key={a.iban}
+                    className="flex flex-col gap-2 rounded-lg border border-gray-200 bg-white p-3 sm:flex-row sm:items-center sm:gap-4 dark:border-slate-600 dark:bg-slate-800"
+                >
+                    <div className="flex h-8 w-28 shrink-0 items-center justify-center rounded bg-white p-1">
+                        <Image src={a.image} alt={a.alt} className="h-6 w-auto max-w-full object-contain" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                        <div className="text-xs text-gray-500 dark:text-gray-400">{a.name}</div>
+                        <div className="break-all font-mono text-sm font-semibold text-gray-900 dark:text-white select-all">
+                            {groupIban(a.iban)}
+                        </div>
+                    </div>
+                    <CopyButton text={a.iban} label="Αντιγραφή IBAN" />
+                </div>
+            ))}
         </div>
     )
 }

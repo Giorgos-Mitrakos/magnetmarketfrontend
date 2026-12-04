@@ -16,6 +16,10 @@ export type ProductPerks = {
   freeInstallments: number
   maxInstallments: number
   freeShipping: { over: number, name: string } | null
+  /** (2026-12-04) Δόσεις κάρτας από αυτό το ποσό (όταν η τιμή είναι χαμηλότερη) */
+  installmentsFrom?: number | null
+  /** (2026-12-04) Χρηματοδότηση tbi bank */
+  financing?: { maxInstallments: number } | null
 }
 
 const ProductBasicFeatures = ({ product, preorder = null, shortDescriptionHtml = '', perks = null, delivery = null, rating = null, compare = false }: {

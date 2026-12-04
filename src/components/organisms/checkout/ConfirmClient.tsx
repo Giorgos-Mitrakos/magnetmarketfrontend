@@ -108,7 +108,10 @@ const PaymentMethodDisplay = ({ method, installments }: { method: any, installme
                 <div>{method?.attributes?.name}</div>
                 {method?.attributes.installments && installments > 1 && (
                     <div className="mt-1 bg-slate-100 dark:bg-slate-700 inline-block px-2 py-1 rounded">
-                        {installments} {method?.attributes.installments.free_rate_months >= installments ? "Άτοκες" : "Έντοκες"} δόσεις
+                        {/* (2026-12-04) tbi bank: επιθυμητές δόσεις (τον τόκο τον ορίζει η tbi) */}
+                        {method?.attributes?.method === 'tbi_financing'
+                            ? `Επιθυμητές δόσεις: ${installments} — η αίτηση έρχεται από την tbi bank`
+                            : `${installments} ${method?.attributes.installments.free_rate_months >= installments ? "Άτοκες" : "Έντοκες"} δόσεις`}
                     </div>
                 )}
             </div>

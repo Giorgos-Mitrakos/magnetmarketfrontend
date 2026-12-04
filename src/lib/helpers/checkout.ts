@@ -61,6 +61,26 @@ export async function calculateTotals(checkout: ICheckoutState): Promise<Totals>
     }
 };
 
+/** (2026-12-04) Χρηματοδότηση tbi bank */
+export const isFinancingMethod = (method?: { attributes?: { method?: string } } | null) =>
+    method?.attributes?.method === 'tbi_financing'
+
+/** (2026-12-04) Προεπιλεγμένες δόσεις όταν διαλέγεται ο τρόπος πληρωμής: tbi → 12 (μέσα στα όρια), αλλιώς εφάπαξ */
+export const defaultInstallmentsFor = (method?: ICheckoutState['paymentMethod']): number => {
+    const inst = method?.attributes?.installments
+    if (!isFinancingMethod(method) || !inst) return 1
+    const min = Math.max(2, Number(inst.min_installments) || 2)
+    const max = Math.max(min, Number(inst.max_installments) || min)
+    return Math.min(max, Math.max(min, 12))
+}
+
+/**
+ * Επιλογές δόσεων για το ταμείο.
+ * (2026-12-04)
+ *  - Κάρτα: εφάπαξ + δόσεις από min_installments έως max_installments, μόνο αν το ποσό
+ *    είναι μέσα στα όρια min_amount–max_amount (αλλιώς καμία επιλογή = εφάπαξ).
+ *  - tbi bank: επιθυμητές δόσεις min–max, χωρίς ποσά (τον τόκο τον ορίζει η tbi).
+ */
 export const getInstallmentsArray = (checkout: ICheckoutState, totals: Totals): IInstallmentsArray[] => {
     const installments = checkout.paymentMethod?.attributes?.installments;
 
@@ -71,6 +91,7 @@ export const getInstallmentsArray = (checkout: ICheckoutState, totals: Totals): 
         free_rate_months,
         annual_rate
     } = installments;
+    const minInstallments = Math.max(2, Number(installments.min_installments) || 2)
 
     const shippingCost = totals.shipping ?? 0;
     const totalWithoutInstallments =
@@ -81,13 +102,26 @@ export const getInstallmentsArray = (checkout: ICheckoutState, totals: Totals): 
 
     if (totalWithoutInstallments <= 0) return [];
 
+    if (isFinancingMethod(checkout.paymentMethod)) {
+        const list: IInstallmentsArray[] = []
+        for (let i = minInstallments; i <= Math.max(minInstallments, max_installments); i++) {
+            list.push({ monthlyInstallment: '', installments: i, totalCost: totalWithoutInstallments, financing: true })
+        }
+        return list
+    }
+
+    const minAmount = Number(installments.min_amount ?? 0) || 0
+    const maxAmount = installments.max_amount != null ? Number(installments.max_amount) : Infinity
+    if (totalWithoutInstallments < minAmount || totalWithoutInstallments > maxAmount) return []
+
     const installmentsArray: IInstallmentsArray[] = [];
 
     for (let i = 1; i <= max_installments; i++) {
+        if (i > 1 && i < minInstallments) continue
         let monthlyInstallment: string;
         let totalCost: number;
 
-        if (i <= free_rate_months) {
+        if (i <= free_rate_months || i === 1) {
             monthlyInstallment = (totalWithoutInstallments / i).toFixed(2);
             totalCost = totalWithoutInstallments;
         } else {
@@ -103,11 +137,13 @@ export const getInstallmentsArray = (checkout: ICheckoutState, totals: Totals): 
         installmentsArray.push({
             monthlyInstallment,
             installments: i,
-            totalCost
+            totalCost,
+            interestFree: i === 1 || i <= free_rate_months,
         });
     }
 
-    return installmentsArray;
+    // Μόνο «εφάπαξ» = καμία επιλογή δόσεων
+    return installmentsArray.length > 1 ? installmentsArray : [];
 };
 
 export function getCartTotal(items: ICartItem[]) {

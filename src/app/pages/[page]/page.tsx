@@ -19,6 +19,10 @@ import type {
 import { jsonLd } from '@/lib/helpers/jsonLd'
 import { contentHtml, contentText } from '@/lib/helpers/contentHtml'
 import { getStrapiMedia } from '@/repositories/medias'
+import Banks from '@/components/atoms/banks'
+
+// (2026-12-04) Ειδικά σημεία μέσα στο κείμενο της σελίδας: [[bank-accounts]] → λογαριασμοί με αντιγραφή IBAN
+const BANKS_TOKEN = /(?:<p>\s*)?\[\[bank-accounts\]\](?:\s*<\/p>)?/g
 
 const BASE_URL = process.env.NEXT_URL || 'https://magnetmarket.gr'
 
@@ -90,7 +94,16 @@ export default async function CustomPage(props: Props) {
             {pageData.updatedAt && !hasBlocks && (
               <p className="text-sm text-gray-500 dark:text-gray-400 mb-8">Τελευταία ενημέρωση: {fmtDate(pageData.updatedAt)}</p>
             )}
-            <div className="prose-content mt-6" dangerouslySetInnerHTML={{ __html: html }} />
+            {html.split(BANKS_TOKEN).map((part, i, arr) => (
+              <div key={i}>
+                {part.trim() && <div className="prose-content mt-6" dangerouslySetInnerHTML={{ __html: part }} />}
+                {i < arr.length - 1 && (
+                  <div className="mt-6">
+                    <Banks />
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
         </article>
       ) : (

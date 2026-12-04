@@ -3,7 +3,7 @@
 // (2026-10-26) Κείμενο σελίδων (/pages/...) και του block «Κείμενο».
 // Το πεδίο του Strapi (richtext) γράφεται σε Markdown· οι παλιές σελίδες έχουν HTML.
 // - Αν το κείμενο έχει ήδη HTML → μένει όπως είναι.
-// - Αλλιώς → απλό Markdown σε HTML (τίτλοι, λίστες, έντονα/πλάγια, σύνδεσμοι, παράθεση, γραμμή).
+// - Αλλιώς → απλό Markdown σε HTML (τίτλοι, λίστες, έντονα/πλάγια, σύνδεσμοι, εικόνες, παράθεση, γραμμή).
 // Και στις δύο περιπτώσεις καθαρίζεται (sanitize-html) — μόνο στον server.
 import sanitize from 'sanitize-html'
 
@@ -17,6 +17,11 @@ function inline(text: string): string {
     let s = esc(text)
     // `κώδικας`
     s = s.replace(/`([^`]+)`/g, '<code>$1</code>')
+    // (2026-12-04) ![περιγραφή](εικόνα) — πριν από τους συνδέσμους, αλλιώς έμενε «!» + σύνδεσμος
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_m, alt: string, url: string) => {
+        const u = url.replace(/&amp;/g, '&')
+        return /^(https?:\/\/|\/)/i.test(u) ? `<img src="${esc(u)}" alt="${alt}">` : alt
+    })
     // [κείμενο](url)
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, label: string, url: string) => {
         const u = url.replace(/&amp;/g, '&')
