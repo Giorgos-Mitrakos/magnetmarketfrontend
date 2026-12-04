@@ -164,6 +164,8 @@ export interface IProductPage {
     inventory: number
     is_in_house: boolean
     status: ProductStatus
+    /** (2026-12-04) «Παράδοση σε Χ-Υ ημέρες» από τον χρόνο του προμηθευτή — ίδιο με το BestPrice XML */
+    availability_label?: string | null
     weight: number
     height: number
     width: number

@@ -60,7 +60,9 @@ function InfoTip({ text, label }: { text: string; label: string }) {
 
 /** Ένδειξη διαθεσιμότητας σε έντονο «badge» (πριν χανόταν ως απλό κείμενο) */
 function AvailabilityBadge({ product }: { product: IProductPage }) {
-  const info = getAvailabilityInfo(product.status, product.inventory, product.is_in_house);
+  const base = getAvailabilityInfo(product.status, product.inventory, product.is_in_house);
+  // (2026-12-04) Από προμηθευτή: το κείμενο του Strapi (χρόνος προμηθευτή, ίδιο με το BestPrice XML)
+  const info = product.availability_label ? { ...base, message: product.availability_label } : base;
   if (!info.message) return null;
   const help = AVAILABILITY_INFO[product.status];
   return (
