@@ -14,7 +14,6 @@ import { MenuProvider } from '@/context/menu'
 import { Toaster } from 'sonner'
 import SessionProviders from '@/components/molecules/sessionProvider'
 import Script from 'next/script'
-import { Suspense } from 'react'
 import BestPriceScript from '@/components/atoms/bestPrice360'
 import BestPriceBadge from '@/components/atoms/bestPriceBadge'
 import { getMenu } from '@/lib/queries/categoryQuery'
@@ -23,7 +22,6 @@ import ScrollTracker from '@/components/molecules/ScrollTracker'
 import CompareBar from '@/components/compare/CompareBar'
 
 // (2026-10-28) Next.js 16: το dynamic(…, { ssr: false }) γίνεται πλέον μέσα σε Client Component
-import PixelTracker from "@/components/atoms/PixelTrackerLazy"
 const inter = Inter({ subsets: ['greek', 'latin'], display: 'swap' })
 
 /* ==================== Viewport Configuration ==================== */
@@ -271,9 +269,10 @@ export default async function RootLayout({
               duration={2000}
             />
 
-            <Suspense fallback={null}>
-              <PixelTracker />
-            </Suspense>
+            {/* (2026-12-06) Αφαιρέθηκε το <PixelTracker /> (react-facebook-pixel): στον browser το
+                process.env.FACEBOOK_PIXEL είναι κενό, οπότε έστελνε ΚΑΙ στο παλιό σταθερό pixel
+                1151339979478836 — δεύτερο PageView, συμβάντα σε δύο pixel, και πιθανώς πριν από τη
+                ρύθμιση συγκατάθεσης. Το pixel φορτώνεται πλέον μόνο από το script #pixel-script. */}
 
             <Αnnouncement />
 
