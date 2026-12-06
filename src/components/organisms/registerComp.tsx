@@ -159,7 +159,7 @@ export default function RegisterComp() {
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-8 dark:from-slate-800 dark:to-slate-800 px-4">
-            <div className="max-w-6xl mx-auto flex flex-col lg:flex-row rounded-2xl overflow-hidden shadow-xl bg-white">
+            <div className="max-w-6xl mx-auto flex flex-col lg:flex-row rounded-2xl overflow-hidden shadow-xl bg-white dark:bg-slate-800">
                 {/* Left Panel - Branding & Features */}
                 <div className="order-2 lg:order-1 w-full lg:w-2/5 bg-gradient-to-b from-siteColors-blue to-siteColors-purple text-white p-8 lg:p-12 flex flex-col justify-between">
                     <div>
@@ -185,19 +185,19 @@ export default function RegisterComp() {
                     <div className="max-w-md mx-auto">
                         {pendingEmail ? (
                             <div className="py-6 text-center" role="status">
-                                <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-                                    <FiMail className="h-8 w-8 text-green-600" aria-hidden="true" />
+                                <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">
+                                    <FiMail className="h-8 w-8 text-green-600 dark:text-green-300" aria-hidden="true" />
                                 </div>
-                                <h2 className="text-2xl font-bold text-gray-800">Ελέγξτε το email σας</h2>
-                                <p className="mt-4 text-gray-600">
+                                <h2 className="text-2xl font-bold text-gray-800 dark:text-slate-100">Ελέγξτε το email σας</h2>
+                                <p className="mt-4 text-gray-600 dark:text-slate-300">
                                     Ο λογαριασμός σας δημιουργήθηκε! Στείλαμε έναν σύνδεσμο επιβεβαίωσης στο{' '}
-                                    <strong className="break-all text-gray-800">{pendingEmail}</strong>.
+                                    <strong className="break-all text-gray-800 dark:text-slate-100">{pendingEmail}</strong>.
                                 </p>
-                                <p className="mt-3 text-gray-600">
+                                <p className="mt-3 text-gray-600 dark:text-slate-300">
                                     Πατήστε τον σύνδεσμο για να ενεργοποιηθεί ο λογαριασμός και μετά συνδεθείτε.
                                     Η επιβεβαίωση γίνεται για την ασφάλειά σας, ώστε κανείς άλλος να μη μπορεί να χρησιμοποιήσει το email σας.
                                 </p>
-                                <div className="mt-6 rounded-lg bg-slate-50 p-4 text-sm text-gray-600">
+                                <div className="mt-6 rounded-lg bg-slate-50 p-4 text-sm text-gray-600 dark:bg-slate-700/60 dark:text-slate-300">
                                     Δεν το βλέπετε; Ελέγξτε τον φάκελο ανεπιθύμητης αλληλογραφίας (spam).
                                     <ResendConfirmation email={pendingEmail} className="mt-2" />
                                 </div>
@@ -210,20 +210,20 @@ export default function RegisterComp() {
                             </div>
                         ) : (<>
                         <div className="text-center mb-10">
-                            <h2 className="text-3xl font-bold text-gray-800">Εγγραφή</h2>
-                            <p className="text-gray-600 mt-2">Δημιουργήστε νέο λογαριασμό</p>
+                            <h2 className="text-3xl font-bold text-gray-800 dark:text-slate-100">Εγγραφή</h2>
+                            <p className="text-gray-600 mt-2 dark:text-slate-300">Δημιουργήστε νέο λογαριασμό</p>
                         </div>
 
                         <form onSubmit={formik.handleSubmit} className="space-y-6">
                             <input name="csrfToken" type="hidden" defaultValue={csrfToken} />
 
                             <div>
-                                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1 dark:text-slate-200">
                                     Διεύθυνση Email
                                 </label>
                                 <div className="relative">
                                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <FiMail className="h-5 w-5 text-gray-400" />
+                                        <FiMail className="h-5 w-5 text-gray-500 dark:text-slate-400" />
                                     </div>
                                     <input
                                         id="email"
@@ -244,12 +244,12 @@ export default function RegisterComp() {
                             </div>
 
                             <div>
-                                <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+                                <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1 dark:text-slate-200">
                                     Κωδικός Πρόσβασης
                                 </label>
                                 <div className="relative">
                                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <FiLock className="h-5 w-5 text-gray-400" />
+                                        <FiLock className="h-5 w-5 text-gray-500 dark:text-slate-400" />
                                     </div>
                                     <input
                                         id="password"
@@ -268,7 +268,7 @@ export default function RegisterComp() {
                                         onClick={() => setToggle(!toggle)}
                                         className="absolute inset-y-0 right-0 pr-3 flex items-center"
                                     >
-                                        {toggle ? <FaEyeSlash className="h-5 w-5 text-gray-400" /> : <FaEye className="h-5 w-5 text-gray-400" />}
+                                        {toggle ? <FaEyeSlash className="h-5 w-5 text-gray-500 dark:text-slate-400" /> : <FaEye className="h-5 w-5 text-gray-500 dark:text-slate-400" />}
                                     </button>
                                 </div>
 
@@ -276,7 +276,7 @@ export default function RegisterComp() {
                                 {formik.values.password && (
                                     <div className="mt-2">
                                         <div className="flex justify-between items-center mb-1">
-                                            <span className="text-xs text-gray-500">Ισχύς κωδικού:</span>
+                                            <span className="text-xs text-gray-500 dark:text-slate-400">Ισχύς κωδικού:</span>
                                             <span className="text-xs font-medium">
                                                 {passwordStrength <= 20 ? 'Αδύναμος' :
                                                     passwordStrength <= 40 ? 'Ασθενής' :
@@ -295,27 +295,27 @@ export default function RegisterComp() {
 
                                 {/* Password Requirements */}
                                 <div className="mt-3 space-y-1">
-                                    <p className="text-xs text-gray-600 flex items-center">
+                                    <p className="text-xs text-gray-600 flex items-center dark:text-slate-300">
                                         <FaInfoCircle className="mr-1" /> Ο κωδικός πρέπει να περιέχει:
                                     </p>
-                                    <div className="text-xs text-gray-600 grid grid-cols-2 gap-1">
-                                        <div className={`flex items-center ${formik.values.password.length >= 8 ? 'text-green-600' : ''}`}>
+                                    <div className="text-xs text-gray-600 grid grid-cols-2 gap-1 dark:text-slate-300">
+                                        <div className={`flex items-center ${formik.values.password.length >= 8 ? 'text-green-600' : ''} dark:text-green-300`}>
                                             {formik.values.password.length >= 8 ? <FaCheck className="mr-1" /> : '• '}
                                             τουλάχιστον 8 χαρακτήρες
                                         </div>
-                                        <div className={`flex items-center ${/[0-9]/.test(formik.values.password) ? 'text-green-600' : ''}`}>
+                                        <div className={`flex items-center ${/[0-9]/.test(formik.values.password) ? 'text-green-600' : ''} dark:text-green-300`}>
                                             {/[0-9]/.test(formik.values.password) ? <FaCheck className="mr-1" /> : '• '}
                                             έναν αριθμό
                                         </div>
-                                        <div className={`flex items-center ${/[a-z]/.test(formik.values.password) ? 'text-green-600' : ''}`}>
+                                        <div className={`flex items-center ${/[a-z]/.test(formik.values.password) ? 'text-green-600' : ''} dark:text-green-300`}>
                                             {/[a-z]/.test(formik.values.password) ? <FaCheck className="mr-1" /> : '• '}
                                             ένα μικρό γράμμα
                                         </div>
-                                        <div className={`flex items-center ${/[A-Z]/.test(formik.values.password) ? 'text-green-600' : ''}`}>
+                                        <div className={`flex items-center ${/[A-Z]/.test(formik.values.password) ? 'text-green-600' : ''} dark:text-green-300`}>
                                             {/[A-Z]/.test(formik.values.password) ? <FaCheck className="mr-1" /> : '• '}
                                             ένα κεφαλαίο γράμμα
                                         </div>
-                                        <div className={`flex items-center ${/[^\w]/.test(formik.values.password) ? 'text-green-600' : ''}`}>
+                                        <div className={`flex items-center ${/[^\w]/.test(formik.values.password) ? 'text-green-600' : ''} dark:text-green-300`}>
                                             {/[^\w]/.test(formik.values.password) ? <FaCheck className="mr-1" /> : '• '}
                                             ένα ειδικό σύμβολο
                                         </div>
@@ -328,12 +328,12 @@ export default function RegisterComp() {
                             </div>
 
                             <div>
-                                <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1">
+                                <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1 dark:text-slate-200">
                                     Επιβεβαίωση Κωδικού
                                 </label>
                                 <div className="relative">
                                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <FiLock className="h-5 w-5 text-gray-400" />
+                                        <FiLock className="h-5 w-5 text-gray-500 dark:text-slate-400" />
                                     </div>
                                     <input
                                         id="confirmPassword"
@@ -352,7 +352,7 @@ export default function RegisterComp() {
                                         onClick={() => setToggleConfirm(!toggleConfirm)}
                                         className="absolute inset-y-0 right-0 pr-3 flex items-center"
                                     >
-                                        {toggleConfirm ? <FaEyeSlash className="h-5 w-5 text-gray-400" /> : <FaEye className="h-5 w-5 text-gray-400" />}
+                                        {toggleConfirm ? <FaEyeSlash className="h-5 w-5 text-gray-500 dark:text-slate-400" /> : <FaEye className="h-5 w-5 text-gray-500 dark:text-slate-400" />}
                                     </button>
                                 </div>
                                 {formik.touched.confirmPassword && formik.errors.confirmPassword ?
@@ -360,7 +360,7 @@ export default function RegisterComp() {
                                     : null}
                             </div>
 
-                            <p className="text-xs text-gray-500">
+                            <p className="text-xs text-gray-500 dark:text-slate-400">
                                 Με τη δημιουργία λογαριασμού αποδέχεστε τους{' '}
                                 <Link href="/pages/oroi-kai-proypotheseis" target="_blank" className="underline hover:text-siteColors-purple">Όρους χρήσης</Link>{' '}
                                 και την{' '}
@@ -391,9 +391,9 @@ export default function RegisterComp() {
                         </form>
 
                         <div className="mt-8 text-center">
-                            <p className="text-gray-600">
+                            <p className="text-gray-600 dark:text-slate-300">
                                 Έχετε ήδη λογαριασμό;{' '}
-                                <Link href={`/login${callbackUrl ? `?callbackUrl=${encodeURIComponent(callbackUrl)}` : ''}`} className="font-medium text-siteColors-blue hover:text-siteColors-purple">
+                                <Link href={`/login${callbackUrl ? `?callbackUrl=${encodeURIComponent(callbackUrl)}` : ''}`} className="font-medium text-siteColors-blue hover:text-siteColors-purple dark:text-slate-100">
                                     Συνδεθείτε εδώ
                                 </Link>
                             </p>
@@ -403,7 +403,7 @@ export default function RegisterComp() {
                         {providers && Object.values(providers).filter(provider => provider.name !== "Credentials").length > 0 && (
                             <div className="mt-10 pt-10 border-t border-gray-200">
                                 <div className="text-center">
-                                    <p className="text-sm text-gray-500 mb-4">Ή εγγραφείτε με</p>
+                                    <p className="text-sm text-gray-500 mb-4 dark:text-slate-400">Ή εγγραφείτε με</p>
                                     <div className="flex justify-center space-x-4">
                                         {providers && Object.values(providers).map((provider) => (
                                             provider.name !== "Credentials" &&
@@ -423,7 +423,7 @@ export default function RegisterComp() {
                                                     </svg>
                                                 )}
                                                 {provider.name === "Facebook" && (
-                                                    <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24" width="24" height="24">
+                                                    <svg className="w-5 h-5 text-blue-600 dark:text-blue-300" fill="currentColor" viewBox="0 0 24 24" width="24" height="24">
                                                         <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12z" />
                                                     </svg>
                                                 )}

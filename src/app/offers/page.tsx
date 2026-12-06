@@ -192,7 +192,7 @@ export default async function OffersPage({ searchParams }: PageProps) {
         <Breadcrumb breadcrumbs={breadcrumbs} />
 
         <header className="mb-6 mt-6 flex flex-col items-center gap-2 text-center">
-          <h1 className="text-3xl font-bold text-siteColors-purple dark:text-siteColors-pink md:text-4xl">Προσφορές</h1>
+          <h1 className="text-3xl font-bold text-siteColors-purple dark:text-siteColors-pink-light md:text-4xl">Προσφορές</h1>
           <p className="text-gray-600 dark:text-gray-300">
             {total} {total === 1 ? 'προϊόν' : 'προϊόντα'} σε προσφορά
             {stats.maxDiscount >= 5 && (

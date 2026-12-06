@@ -97,7 +97,7 @@ export default function ProductReviews({ data, productDocumentId }: { data: IPro
               })}
             </ul>
             <p className="mt-4 flex items-start gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-              <FaCircleCheck className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" aria-hidden />
+              <FaCircleCheck className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-300" aria-hidden />
               Όλες οι αξιολογήσεις είναι από πελάτες που αγόρασαν το προϊόν από εμάς. Δημοσιεύουμε θετικές και αρνητικές — αφαιρούμε μόνο ακατάλληλο περιεχόμενο.
             </p>
           </div>

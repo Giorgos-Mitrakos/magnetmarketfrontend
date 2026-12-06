@@ -84,7 +84,7 @@ const ProductFilter = (props: FilterProps) => {
                                 className="w-4 h-4 shrink-0 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 
                                     dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
                             />
-                            <span className={`ml-3 text-sm ${isDisabled ? "text-gray-400 dark:text-slate-500" : "text-gray-700 dark:text-slate-300"} ${isSelected ? "font-medium" : ""}`}>
+                            <span className={`ml-3 text-sm ${isDisabled ? "text-gray-500 dark:text-slate-400" : "text-gray-700 dark:text-slate-300"} ${isSelected ? "font-medium" : ""}`}>
                                 {filter.name} <span className="text-gray-500 dark:text-slate-400 ml-1">({filter.numberOfItems})</span>
                             </span>
                         </label>

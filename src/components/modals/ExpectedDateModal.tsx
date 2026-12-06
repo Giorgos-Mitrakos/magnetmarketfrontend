@@ -145,8 +145,7 @@ export default function ExpectedDateModal({
             >
               <FaTimes className={`
                 text-slate-500
-                ${isMobile ? 'w-4 h-4' : 'w-5 h-5'}
-              `} />
+                ${isMobile ? 'w-4 h-4' : 'w-5 h-5'} dark:text-slate-400`} />
             </button>
           </div>
         </div>
@@ -205,9 +204,8 @@ export default function ExpectedDateModal({
                   </label>
                   <div className="relative">
                     <FaUser className={`
-                      absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400
-                      ${isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4'}
-                    `} />
+                      absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500
+                      ${isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4'} dark:text-slate-400`} />
                     <input
                       type="text"
                       name="name"
@@ -235,9 +233,8 @@ export default function ExpectedDateModal({
                   </label>
                   <div className="relative">
                     <FaEnvelope className={`
-                      absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400
-                      ${isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4'}
-                    `} />
+                      absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500
+                      ${isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4'} dark:text-slate-400`} />
                     <input
                       type="email"
                       name="email"
@@ -265,9 +262,8 @@ export default function ExpectedDateModal({
                   </label>
                   <div className="relative">
                     <FaPhone className={`
-                      absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400
-                      ${isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4'}
-                    `} />
+                      absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500
+                      ${isMobile ? 'w-3.5 h-3.5' : 'w-4 h-4'} dark:text-slate-400`} />
                     <input
                       type="tel"
                       name="phone"

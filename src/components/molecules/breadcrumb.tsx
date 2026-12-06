@@ -25,7 +25,7 @@ const Breadcrumb = ({ breadcrumbs }: { breadcrumbs: { title: string, slug: strin
                             return (
                                 <li aria-current="page" key={index}>
                                     <div className="flex items-center">
-                                        <AiOutlineRight className="mx-1.5 text-slate-400 text-xs" />
+                                        <AiOutlineRight className="mx-1.5 text-slate-500 text-xs dark:text-slate-400" />
                                         <span className="font-semibold text-slate-800 dark:text-slate-100" aria-label={item.title}>
                                             {item.title}
                                         </span>
@@ -37,7 +37,7 @@ const Breadcrumb = ({ breadcrumbs }: { breadcrumbs: { title: string, slug: strin
                             return (
                                 <li key={index}>
                                     <div className="flex items-center">
-                                        <AiOutlineRight className="mx-1.5 text-slate-400 text-xs" />
+                                        <AiOutlineRight className="mx-1.5 text-slate-500 text-xs dark:text-slate-400" />
                                         <Link 
                                             href={`${item.slug}`} 
                                             className="font-medium text-slate-600 hover:text-slate-900 transition-colors duration-200 dark:text-slate-300 dark:hover:text-white"

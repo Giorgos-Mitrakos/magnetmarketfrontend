@@ -214,7 +214,7 @@ export default function Article45Section({ afm }: { afm: string }) {
                                 value={reprMobile}
                                 onChange={(e) => setField({ reprMobile: e.target.value })}
                             />
-                            {!mobileOk && <small className="text-xs text-red-500">Μη έγκυρο κινητό</small>}
+                            {!mobileOk && <small className="text-xs text-red-500 dark:text-red-400">Μη έγκυρο κινητό</small>}
                         </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-3">

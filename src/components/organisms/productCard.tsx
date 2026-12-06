@@ -84,7 +84,7 @@ const ProductCard = ({
                         />
                     ) : (
                         <div className="h-40 w-full flex items-center justify-center">
-                            <FaRegImage className='h-20 w-20 text-siteColors-purple/40 dark:text-slate-500' />
+                            <FaRegImage className='h-20 w-20 text-siteColors-purple/40 dark:text-slate-400' />
                         </div>
                     )}
                 </div>

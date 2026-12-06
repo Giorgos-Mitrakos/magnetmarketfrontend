@@ -139,7 +139,7 @@ function ProductAddToCart({ product, preorder = null }: {
                   sizes="64px"
                 />
               ) : (
-                <FaRegImage className="w-8 h-8 text-gray-400" />
+                <FaRegImage className="w-8 h-8 text-gray-500 dark:text-slate-400" />
               )}
             </div>
 

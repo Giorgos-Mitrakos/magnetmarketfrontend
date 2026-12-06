@@ -22,7 +22,11 @@ module.exports = {
           lightblue: '#246eb5',
           blue: '#24488f',
           pink: '#a9488e',
-          purple: '#6e276f'
+          purple: '#6e276f',
+          // (2026-12-06) Ανοιχτές εκδοχές για το σκούρο θέμα (αντίθεση ≥ 4.5:1 σε slate-700/800)
+          'lightblue-light': '#7fb6ec',
+          'pink-light': '#eba6d6',
+          'purple-light': '#d9a9e3',
         },
         amber: {
           50: '#fffbeb',

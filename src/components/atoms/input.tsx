@@ -35,7 +35,7 @@ const CustomInput = (props: ICustomInput) => {
             <label htmlFor={props.id} className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-2">
                 {props.label}
             </label>
-            <div className={`h-min w-full relative rounded-lg border border-1 bg-white appearance-none ${hasError ? 'border-red-400' : 'border-gray-300'}`}>
+            <div className={`h-min w-full relative rounded-lg border border-1 bg-white appearance-none ${hasError ? 'border-red-400' : 'border-gray-300'} dark:bg-slate-800 dark:border-slate-600`}>
                 <input
                     className='block rounded-lg px-2.5 pb-2.5 pt-3 w-full text-sm text-slate-900 dark:text-slate-200 bg-transparent dark:bg-slate-600 focus:outline-none focus:ring-0 peer focus:ring-blue-500 focus:border-blue-500'
                     aria-label={props.aria_label}
@@ -54,7 +54,7 @@ const CustomInput = (props: ICustomInput) => {
                 />
             </div>
             {props.hint && !hasError && <small id={hintId} className="mt-1 block text-xs text-slate-500 dark:text-slate-400">{props.hint}</small>}
-            {hasError && <small id={errorId} className="text-sm text-red-500">{props.error}</small>}
+            {hasError && <small id={errorId} className="text-sm text-red-500 dark:text-red-400">{props.error}</small>}
         </div>
     )
 }

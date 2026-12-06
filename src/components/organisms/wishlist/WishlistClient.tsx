@@ -86,7 +86,7 @@ function MyAlerts() {
                                         ? <>Όταν η τιμή πέσει στα <strong>{money(a.targetPrice)} €</strong>{now ? ` · τώρα ${money(now)} €` : ''}</>
                                         : 'Όταν είναι ξανά διαθέσιμο'}
                                 </p>
-                                {a.expiresAt && <p className="text-xs text-slate-400">Λήγει {dateGr(a.expiresAt)}</p>}
+                                {a.expiresAt && <p className="text-xs text-slate-500 dark:text-slate-400">Λήγει {dateGr(a.expiresAt)}</p>}
                             </div>
                             <button
                                 type="button"

@@ -112,7 +112,7 @@ export default function ReviewForm({ token, optout }: { token: string; optout: b
       <div className={card}>
         <h1 className="text-xl font-semibold text-slate-800 dark:text-slate-100">Αξιολόγηση προϊόντος</h1>
         <p className="mt-2 text-slate-600 dark:text-slate-300">{loadError}</p>
-        <Link href="/" className="mt-4 inline-block text-siteColors-purple underline">Στην αρχική</Link>
+        <Link href="/" className="mt-4 inline-block text-siteColors-purple underline dark:text-slate-100">Στην αρχική</Link>
       </div>
     )
   }
@@ -162,7 +162,7 @@ export default function ReviewForm({ token, optout }: { token: string; optout: b
         {header}
         <p className="mt-6 text-slate-700 dark:text-slate-200" role="status">{msg}</p>
         {invite.status !== 'expired' && <GoogleReviewCta url={googleUrl} />}
-        {invite.product.slug && <Link href={`/product/${invite.product.slug}`} className="mt-4 inline-block text-siteColors-purple underline">Στη σελίδα του προϊόντος</Link>}
+        {invite.product.slug && <Link href={`/product/${invite.product.slug}`} className="mt-4 inline-block text-siteColors-purple underline dark:text-slate-100">Στη σελίδα του προϊόντος</Link>}
       </div>
     )
   }
@@ -196,11 +196,11 @@ export default function ReviewForm({ token, optout }: { token: string; optout: b
           </div>
         </fieldset>
         <div>
-          <label htmlFor="rv-title" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200">Τίτλος <span className="font-normal text-slate-500">(προαιρετικό)</span></label>
+          <label htmlFor="rv-title" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200">Τίτλος <span className="font-normal text-slate-500 dark:text-slate-400">(προαιρετικό)</span></label>
           <input id="rv-title" maxLength={120} value={title} onChange={e => setTitle(e.target.value)} className={input} placeholder="π.χ. Πολύ καλή σχέση ποιότητας-τιμής" />
         </div>
         <div>
-          <label htmlFor="rv-body" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200">Η γνώμη σας <span className="font-normal text-slate-500">(προαιρετικό)</span></label>
+          <label htmlFor="rv-body" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200">Η γνώμη σας <span className="font-normal text-slate-500 dark:text-slate-400">(προαιρετικό)</span></label>
           <textarea id="rv-body" rows={5} maxLength={3000} value={body} onChange={e => setBody(e.target.value)} className={input} placeholder="Τι σας άρεσε, τι όχι, για ποια χρήση το πήρατε…" />
         </div>
         <div className="max-w-xs">

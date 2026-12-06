@@ -104,30 +104,29 @@ export default function CookieBannerClient() {
         fixed bottom-4 left-4 right-4 max-w-md mx-auto z-50
         bg-white p-5 rounded-xl shadow-lg border border-gray-200
         transition-all duration-300 transform
-        ${animate ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"}
-      `}
+        ${animate ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"} dark:bg-slate-800 dark:border-slate-700`}
     >
       <div className="flex items-start mb-3">
         <div className="bg-blue-600 p-2 rounded-lg mr-3 flex items-center justify-center">
           <FaCookieBite className="h-5 w-5 text-white" />
         </div>
         <div>
-          <h2 className="text-lg font-semibold text-blue-800">
+          <h2 className="text-lg font-semibold text-blue-800 dark:text-blue-300">
             Ρυθμίσεις Cookies
           </h2>
-          <div className="flex items-center text-xs mt-1 text-blue-600">
+          <div className="flex items-center text-xs mt-1 text-blue-600 dark:text-blue-300">
             <IoMdInformationCircleOutline className="mr-1" />
             Επιλέξτε προτιμήσεις cookies.
           </div>
         </div>
       </div>
 
-      <p className="text-sm text-gray-600 mb-4">
+      <p className="text-sm text-gray-600 mb-4 dark:text-slate-300">
         Χρησιμοποιούμε cookies για να βελτιώσουμε την εμπειρία σας. 
         Διαβάστε την{" "}
         <a
           href="/pages/politiki-aporritoy"
-          className="text-blue-700 hover:underline font-medium"
+          className="text-blue-700 hover:underline font-medium dark:text-blue-300"
         >
           Πολιτική Απορρήτου
         </a>.
@@ -136,7 +135,7 @@ export default function CookieBannerClient() {
       <div className="flex flex-col sm:flex-row gap-3">
         <button
           onClick={() => handleConsent(false)}
-          className="flex-1 px-4 py-2.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50"
+          className="flex-1 px-4 py-2.5 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 dark:text-slate-200 dark:border-slate-600 dark:hover:bg-slate-700"
         >
           Απόρριψη
         </button>

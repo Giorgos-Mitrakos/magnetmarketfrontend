@@ -24,11 +24,11 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
           >
             Δοκιμάστε ξανά
           </button>
-          <Link href="/" className="px-5 py-2.5 rounded-lg border-2 border-siteColors-purple text-siteColors-purple font-semibold">
+          <Link href="/" className="px-5 py-2.5 rounded-lg border-2 border-siteColors-purple text-siteColors-purple font-semibold dark:text-slate-100">
             Αρχική σελίδα
           </Link>
         </div>
-        {error?.digest && <p className="mt-6 text-xs text-gray-400">Κωδικός σφάλματος: {error.digest}</p>}
+        {error?.digest && <p className="mt-6 text-xs text-gray-500 dark:text-slate-400">Κωδικός σφάλματος: {error.digest}</p>}
       </div>
     </div>
   )

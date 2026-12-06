@@ -113,7 +113,7 @@ interface IRegionPostals {
 // Enhanced Loading Spinner Component
 const LoadingSpinner = ({ size = 20, className = "" }: { size?: number; className?: string }) => (
     <AiOutlineLoading3Quarters 
-        className={`animate-spin text-siteColors-purple ${className}`} 
+        className={`animate-spin text-siteColors-purple ${className} dark:text-slate-100`} 
         style={{ fontSize: size }} 
     />
 )
@@ -165,7 +165,7 @@ const RadioOption = ({ id, name, value, label, checked, onChange, description }:
                 value={value}
                 checked={checked}
                 onChange={onChange}
-                className="w-5 h-5 text-siteColors-purple border-2 border-gray-300 focus:ring-2 focus:ring-siteColors-purple focus:ring-offset-2 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-siteColors-lightblue"
+                className="w-5 h-5 text-siteColors-purple border-2 border-gray-300 focus:ring-2 focus:ring-siteColors-purple focus:ring-offset-2 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-siteColors-lightblue dark:text-slate-100"
             />
         </div>
         <div className="ml-4 flex flex-col">
@@ -196,7 +196,7 @@ const StatusMessage = ({ type, message, onClose }: { type: 'success' | 'error'; 
         </div>
         <button
             onClick={onClose}
-            className="ml-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+            className="ml-4 text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors dark:text-slate-400"
         >
             ×
         </button>
@@ -843,7 +843,7 @@ const ProfileAddresses = ({ userInfo, billingAddress, shippingAddress, onSaved }
                                         name="different_shipping"
                                         checked={formik.values.different_shipping}
                                         onChange={formik.handleChange}
-                                        className="w-5 h-5 text-siteColors-purple border-2 border-gray-300 rounded focus:ring-2 focus:ring-siteColors-purple focus:ring-offset-2 dark:bg-gray-700 dark:border-gray-600 group-hover:border-siteColors-purple transition-colors"
+                                        className="w-5 h-5 text-siteColors-purple border-2 border-gray-300 rounded focus:ring-2 focus:ring-siteColors-purple focus:ring-offset-2 dark:bg-gray-700 dark:border-gray-600 group-hover:border-siteColors-purple transition-colors dark:text-slate-100"
                                     />
                                 </div>
                                 <div className="flex-1">

@@ -500,7 +500,7 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
                                 </select>
                             )}
                             {formik.errors.country && formik.touched.country && (
-                                <small className="text-sm text-red-500 mt-1 block">{formik.errors.country}</small>
+                                <small className="text-sm text-red-500 mt-1 block dark:text-red-400">{formik.errors.country}</small>
                             )}
                         </div>
 
@@ -521,7 +521,7 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
                                 inputClassName="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-slate-700 dark:border-slate-600 dark:text-white transition-colors"
                             />
                             {formik.errors.state && formik.touched.state && (
-                                <small className="text-sm text-red-500 mt-1 block">{formik.errors.state}</small>
+                                <small className="text-sm text-red-500 mt-1 block dark:text-red-400">{formik.errors.state}</small>
                             )}
                         </div>
 
@@ -542,7 +542,7 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
                                 inputClassName="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-slate-700 dark:border-slate-600 dark:text-white transition-colors"
                             />
                             {formik.errors.city && formik.touched.city && (
-                                <small className="text-sm text-red-500 mt-1 block">{formik.errors.city}</small>
+                                <small className="text-sm text-red-500 mt-1 block dark:text-red-400">{formik.errors.city}</small>
                             )}
                         </div>
 
@@ -570,7 +570,7 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
                                 onPick={(c) => formik.setFieldValue('zipCode', c)}
                             />
                             {formik.errors.zipCode && formik.touched.zipCode && (
-                                <small className="text-sm text-red-500 mt-1 block">{formik.errors.zipCode}</small>
+                                <small className="text-sm text-red-500 mt-1 block dark:text-red-400">{formik.errors.zipCode}</small>
                             )}
                         </div>
 
@@ -714,7 +714,7 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
                                         </select>
                                     )}
                                     {formik.errors.ship_country && formik.touched.ship_country && (
-                                        <small className="text-sm text-red-500 mt-1 block">{formik.errors.ship_country}</small>
+                                        <small className="text-sm text-red-500 mt-1 block dark:text-red-400">{formik.errors.ship_country}</small>
                                     )}
                                 </div>
 
@@ -735,7 +735,7 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
                                         inputClassName="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-slate-700 dark:border-slate-600 dark:text-white transition-colors"
                                     />
                                     {formik.errors.ship_state && formik.touched.ship_state && (
-                                        <small className="text-sm text-red-500 mt-1 block">{formik.errors.ship_state}</small>
+                                        <small className="text-sm text-red-500 mt-1 block dark:text-red-400">{formik.errors.ship_state}</small>
                                     )}
                                 </div>
 
@@ -756,7 +756,7 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
                                         inputClassName="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-slate-700 dark:border-slate-600 dark:text-white transition-colors"
                                     />
                                     {formik.errors.ship_city && formik.touched.ship_city && (
-                                        <small className="text-sm text-red-500 mt-1 block">{formik.errors.ship_city}</small>
+                                        <small className="text-sm text-red-500 mt-1 block dark:text-red-400">{formik.errors.ship_city}</small>
                                     )}
                                 </div>
 
@@ -784,7 +784,7 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
                                         onPick={(c) => formik.setFieldValue('ship_zipCode', c)}
                                     />
                                     {formik.errors.ship_zipCode && formik.touched.ship_zipCode && (
-                                        <small className="text-sm text-red-500 mt-1 block">{formik.errors.ship_zipCode}</small>
+                                        <small className="text-sm text-red-500 mt-1 block dark:text-red-400">{formik.errors.ship_zipCode}</small>
                                     )}
                                 </div>
 

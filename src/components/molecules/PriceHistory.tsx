@@ -46,8 +46,8 @@ export default function PriceHistory({ history }: { history: IPriceHistory }) {
         <span className="text-lg font-bold text-siteColors-purple dark:text-slate-200">Ιστορικό τιμής</span>
         <span className="text-sm text-gray-600 dark:text-gray-300">
           {history.lowest30 != null && <>Χαμηλότερη τιμή 30 ημερών: <strong>{eur(history.lowest30)}</strong> · </>}
-          <span className="text-siteColors-blue group-open:hidden">Προβολή ▾</span>
-          <span className="hidden text-siteColors-blue group-open:inline">Απόκρυψη ▴</span>
+          <span className="text-siteColors-blue group-open:hidden dark:text-slate-100">Προβολή ▾</span>
+          <span className="hidden text-siteColors-blue group-open:inline dark:text-slate-100">Απόκρυψη ▴</span>
         </span>
       </summary>
 

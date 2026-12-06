@@ -114,7 +114,7 @@ const OrderInfoClient = () => {
                                 <div>{ship.street}, {ship.zipCode} {ship.city}</div>
                                 <div className="text-gray-500 dark:text-slate-400">{ship.mobilePhone}{a?.billing?.email ? ` · ${a.billing.email}` : ''}</div>
                             </div>
-                            <Link href="/checkout/customer-informations" className="shrink-0 font-medium text-siteColors-blue hover:text-siteColors-purple underline">
+                            <Link href="/checkout/customer-informations" className="shrink-0 font-medium text-siteColors-blue hover:text-siteColors-purple underline dark:text-slate-100">
                                 Αλλαγή
                             </Link>
                         </div>

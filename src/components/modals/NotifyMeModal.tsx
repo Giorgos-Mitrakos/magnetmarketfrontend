@@ -96,13 +96,13 @@ export default function NotifyMeModal({ isOpen, onClose, productName, productId,
               <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 line-clamp-2">{productName}</p>
             </div>
             <button onClick={onClose} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full" aria-label="Κλείσιμο">
-              <FaTimes className="w-5 h-5 text-slate-500" />
+              <FaTimes className="w-5 h-5 text-slate-500 dark:text-slate-400" />
             </button>
           </div>
 
           {done ? (
             <div className="text-center py-6">
-              <FaCheckCircle className="w-12 h-12 text-green-600 mx-auto mb-3" aria-hidden="true" />
+              <FaCheckCircle className="w-12 h-12 text-green-600 mx-auto mb-3 dark:text-green-300" aria-hidden="true" />
               <p className="text-slate-700 dark:text-slate-200">{done}</p>
               {!loggedIn && (
                 <p className="text-sm text-slate-500 dark:text-slate-400 mt-3">Σας στείλαμε email επιβεβαίωσης με σύνδεσμο ακύρωσης.</p>
@@ -150,7 +150,7 @@ export default function NotifyMeModal({ isOpen, onClose, productName, productId,
               {/* honeypot */}
               <input type="text" name="website" value={website} onChange={e => setWebsite(e.target.value)} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
-              {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
+              {error && <p className="text-sm text-red-600 dark:text-red-300" role="alert">{error}</p>}
 
               <button
                 type="submit"

@@ -51,7 +51,7 @@ const ProductCardPrice = ({ product }: { product: ISimilarProductPage }) => {
           <button
             onClick={(e) => handleAction(e, 'mail')}
             aria-label="Στείλτε μας email για προσφορά"
-            className="text-xs text-gray-600 dark:text-gray-400 hover:text-siteColors-blue dark:hover:text-siteColors-lightblue hover:underline text-center block mt-1 truncate w-full"
+            className="text-xs text-gray-600 dark:text-gray-400 hover:text-siteColors-blue dark:hover:text-siteColors-lightblue-light hover:underline text-center block mt-1 truncate w-full"
           >
             info@magnetmarket.gr
           </button>

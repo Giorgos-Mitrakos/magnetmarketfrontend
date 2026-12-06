@@ -126,7 +126,7 @@ export default function CartComp() {
                                             <Link
                                                 href={`/login?callbackUrl=${encodeURIComponent(CHECKOUT_URL)}`}
                                                 onClick={() => trackBeginCheckout(checkout.cart)}
-                                                className="font-semibold text-siteColors-blue hover:text-siteColors-purple underline"
+                                                className="font-semibold text-siteColors-blue hover:text-siteColors-purple underline dark:text-slate-100"
                                             >
                                                 συνδεθείτε
                                             </Link>

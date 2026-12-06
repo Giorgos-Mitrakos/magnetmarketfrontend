@@ -105,13 +105,13 @@ export default function PriceAlertModal({ isOpen, onClose, productDocumentId, pr
                             <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 line-clamp-2">{productName}</p>
                         </div>
                         <button onClick={onClose} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full" aria-label="Κλείσιμο">
-                            <FaTimes className="w-5 h-5 text-slate-500" />
+                            <FaTimes className="w-5 h-5 text-slate-500 dark:text-slate-400" />
                         </button>
                     </div>
 
                     {done ? (
                         <div className="text-center py-6">
-                            <FaCheckCircle className="w-12 h-12 text-green-600 mx-auto mb-3" aria-hidden="true" />
+                            <FaCheckCircle className="w-12 h-12 text-green-600 mx-auto mb-3 dark:text-green-300" aria-hidden="true" />
                             <p className="text-slate-700 dark:text-slate-200">{done}</p>
                             {!loggedIn && (
                                 <p className="text-sm text-slate-500 dark:text-slate-400 mt-3">
@@ -158,9 +158,9 @@ export default function PriceAlertModal({ isOpen, onClose, productDocumentId, pr
                                         className="w-full pr-10 pl-4 py-3 text-lg font-semibold border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-siteColors-purple focus:border-transparent"
                                         required
                                     />
-                                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500">€</span>
+                                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400">€</span>
                                 </div>
-                                {discount !== null && <p className="text-xs text-slate-500 mt-1">{discount}% κάτω από την τρέχουσα τιμή</p>}
+                                {discount !== null && <p className="text-xs text-slate-500 mt-1 dark:text-slate-400">{discount}% κάτω από την τρέχουσα τιμή</p>}
                             </div>
 
                             {!loggedIn && (
@@ -195,7 +195,7 @@ export default function PriceAlertModal({ isOpen, onClose, productDocumentId, pr
                             {/* honeypot */}
                             <input type="text" name="website" value={website} onChange={e => setWebsite(e.target.value)} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
-                            {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
+                            {error && <p className="text-sm text-red-600 dark:text-red-300" role="alert">{error}</p>}
 
                             <button
                                 type="submit"

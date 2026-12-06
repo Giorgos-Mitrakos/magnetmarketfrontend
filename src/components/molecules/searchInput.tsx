@@ -189,7 +189,7 @@ function SearchInput() {
                                         <span className="flex-shrink-0 text-right font-semibold">
                                             {money(price)}
                                             {p.sale_price != null && p.price != null && p.sale_price < p.price && (
-                                                <span className="block text-xs font-normal text-slate-400 line-through">{money(p.price)}</span>
+                                                <span className="block text-xs font-normal text-slate-500 line-through dark:text-slate-400">{money(p.price)}</span>
                                             )}
                                         </span>
                                     )}
@@ -197,7 +197,7 @@ function SearchInput() {
                             )
                         }
                         return (
-                            <li key="all" id={`${listId}-${i}`} role="option" aria-selected={isActive} className={`${base} justify-center border-t border-slate-200 font-semibold text-siteColors-blue dark:border-slate-600`} onClick={() => go(o.href)}>
+                            <li key="all" id={`${listId}-${i}`} role="option" aria-selected={isActive} className={`${base} justify-center border-t border-slate-200 font-semibold text-siteColors-blue dark:border-slate-600 dark:text-slate-100`} onClick={() => go(o.href)}>
                                 {o.label}
                             </li>
                         )

@@ -80,14 +80,14 @@ const Newsletter = () => {
                             <div className="bg-gradient-to-r from-siteColors-blue to-siteColors-purple p-3 rounded-xl mr-4 shadow-md">
                                 <FiMail className="h-7 w-7 text-white" />
                             </div>
-                            <h3 className="font-bold text-2xl md:text-3xl text-gray-800">
+                            <h3 className="font-bold text-2xl md:text-3xl text-gray-800 dark:text-slate-100">
                                 Newsletter
                             </h3>
                         </div>
-                        <p className="text-lg text-gray-700 mb-2">
+                        <p className="text-lg text-gray-700 mb-2 dark:text-slate-200">
                             Για να μην χάνεις <span className="font-semibold text-siteColors-pink">καμία προσφορά</span>
                         </p>
-                        <p className="text-gray-600">
+                        <p className="text-gray-600 dark:text-slate-300">
                             Εγγραφείτε για αποκλειστικές προσφορές, εκπτώσεις και νέα προϊόντα.
                         </p>
                     </div>
@@ -98,7 +98,7 @@ const Newsletter = () => {
                             <div className="flex flex-col sm:flex-row gap-3 w-full">
                                 <div className="relative flex-grow">
                                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                        <FiMail className="h-5 w-5 text-gray-400" />
+                                        <FiMail className="h-5 w-5 text-gray-500 dark:text-slate-400" />
                                     </div>
                                     <input
                                         id="email"
@@ -137,12 +137,12 @@ const Newsletter = () => {
                             
                             {formik.touched.email && formik.errors.email ? (
                                 <div className="mt-3 flex items-start">
-                                    <FiCheck className="h-4 w-4 text-red-500 mr-2 mt-0.5 flex-shrink-0" />
+                                    <FiCheck className="h-4 w-4 text-red-500 mr-2 mt-0.5 flex-shrink-0 dark:text-red-400" />
                                     <p className='text-sm text-red-600'>{formik.errors.email}</p>
                                 </div>
                             ) : submittedEmail ? (
-                                <div className="mt-3 flex items-start bg-green-50 border border-green-200 rounded-lg p-3" role="status">
-                                    <FiCheck className="h-5 w-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                                <div className="mt-3 flex items-start bg-green-50 border border-green-200 rounded-lg p-3 dark:bg-green-900/30 dark:border-green-800" role="status">
+                                    <FiCheck className="h-5 w-5 text-green-600 mr-2 mt-0.5 flex-shrink-0 dark:text-green-300" />
                                     <p className='text-sm text-green-800'>
                                         Σας στείλαμε email επιβεβαίωσης στο <strong>{submittedEmail}</strong>.
                                         Πατήστε τον σύνδεσμο που περιέχει για να ολοκληρωθεί η εγγραφή
@@ -150,7 +150,7 @@ const Newsletter = () => {
                                     </p>
                                 </div>
                             ) : (
-                                <p className="text-xs text-gray-500 mt-3">
+                                <p className="text-xs text-gray-500 mt-3 dark:text-slate-400">
                                     Με την εγγραφή σας αποδέχεστε τους Όρους Χρήσης και την Πολιτική Απορρήτου
                                 </p>
                             )}

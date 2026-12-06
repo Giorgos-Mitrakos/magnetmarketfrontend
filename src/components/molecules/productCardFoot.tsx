@@ -56,7 +56,7 @@ const ProductCardFoot = ({ product }: { product: IProductCard }) => {
 
             <button
                 onClick={handleQuickView}
-                className="flex justify-center items-center p-2 text-slate-400 dark:text-slate-400 rounded-lg
+                className="flex justify-center items-center p-2 text-slate-500 dark:text-slate-400 rounded-lg
                   bg-gray-100 dark:bg-slate-700 hover:bg-siteColors-blue/20 hover:text-siteColors-blue dark:hover:bg-siteColors-blue/20 transition-all duration-200"
                 aria-label="Επισκόπηση προϊόντος">
                 <FaRegEye aria-hidden="true" />

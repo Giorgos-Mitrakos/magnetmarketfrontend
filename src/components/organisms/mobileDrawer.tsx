@@ -73,16 +73,16 @@ const CategoryItem = ({
                 ) : (
                     <div className="w-14 h-14 flex items-center justify-center rounded-full">
                         {isSpecial ? (
-                            <FaFire className="w-6 h-6 text-siteColors-purple" />
+                            <FaFire className="w-6 h-6 text-siteColors-purple dark:text-slate-100" />
                         ) : (
-                            <FaRegImage className="w-8 h-8 text-gray-500" />
+                            <FaRegImage className="w-8 h-8 text-gray-500 dark:text-slate-400" />
                         )}
                     </div>
                 )}
             </div>
             <p className={`break-words text-wrap text-center text-sm px-1 transition-colors duration-200
                 ${isSpecial ?
-                    'text-siteColors-purple dark:text-siteColors-lightblue font-bold' :
+                    'text-siteColors-purple dark:text-siteColors-lightblue-light font-bold' :
                     'text-gray-700 dark:text-white font-medium'}`}>
                 {category.name}
             </p>

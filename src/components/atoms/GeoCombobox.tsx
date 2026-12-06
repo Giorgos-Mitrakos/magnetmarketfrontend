@@ -128,7 +128,7 @@ export default function GeoCombobox({
                 onKeyDown={handleKeyDown}
                 className={`${inputClassName} pr-9 disabled:opacity-60`}
             />
-            <span aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs">▼</span>
+            <span aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs dark:text-slate-400">▼</span>
 
             {open && !isDisabled && (
                 <ul

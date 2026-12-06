@@ -86,7 +86,7 @@ const MainMenu = ({ isMenuOpen, menuData }: MainMenuProps) => {
                                 <li
                                     className={`flex justify-between items-center px-4 py-3 text-sm cursor-pointer border-b border-slate-100 dark:border-slate-600
                                               ${activeCategory === cat.slug ?
-                                            'bg-siteColors-lightblue/10 dark:bg-siteColors-lightblue/20 text-siteColors-lightblue dark:text-siteColors-lightblue' :
+                                            'bg-siteColors-lightblue/10 dark:bg-siteColors-lightblue/20 text-siteColors-lightblue dark:text-siteColors-lightblue-light' :
                                             'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100'}`}
                                     key={cat.slug}
                                     onMouseEnter={() => setActiveCategory(cat.slug)}
@@ -98,7 +98,7 @@ const MainMenu = ({ isMenuOpen, menuData }: MainMenuProps) => {
                                         <h3 className="font-medium">{cat.name}</h3>
                                     </Link>
                                     {cat.categories?.length > 0 &&
-                                        <FaAngleRight className="text-slate-400 dark:text-slate-400" />}
+                                        <FaAngleRight className="text-slate-500 dark:text-slate-400" />}
                                 </li>
                             ))}
                         </ul>
@@ -123,7 +123,7 @@ const MainMenu = ({ isMenuOpen, menuData }: MainMenuProps) => {
                                                 <h2 className="text-2xl font-bold text-siteColors-purple dark:text-white">
                                                     {cat.name}
                                                 </h2>
-                                                <p className="text-siteColors-pink dark:text-siteColors-lightblue text-sm font-medium">{cat.description}</p>
+                                                <p className="text-siteColors-pink dark:text-siteColors-lightblue-light text-sm font-medium">{cat.description}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -134,12 +134,12 @@ const MainMenu = ({ isMenuOpen, menuData }: MainMenuProps) => {
                                                 <div key={sub.slug} className="flex-1 min-w-[200px] max-w-[300px]">
                                                     <Link href={`/category/${cat.slug}/${sub.slug}`}>
                                                         <div className="flex items-center mb-3 pb-2 border-b border-siteColors-pink/20 dark:border-siteColors-lightblue/40">
-                                                            <FaStar className="w-4 h-4 mr-2 text-siteColors-pink dark:text-siteColors-lightblue" />
+                                                            <FaStar className="w-4 h-4 mr-2 text-siteColors-pink dark:text-siteColors-lightblue-light" />
                                                             <div>
                                                                 <h3 className="text-lg font-bold text-siteColors-purple dark:text-white">
                                                                     {sub.name}
                                                                 </h3>
-                                                                <p className="text-siteColors-pink dark:text-siteColors-lightblue text-sm">{sub.description}</p>
+                                                                <p className="text-siteColors-pink dark:text-siteColors-lightblue-light text-sm">{sub.description}</p>
                                                             </div>
                                                         </div>
                                                     </Link>
@@ -148,7 +148,7 @@ const MainMenu = ({ isMenuOpen, menuData }: MainMenuProps) => {
                                                             <li key={sub2.slug}>
                                                                 <Link
                                                                     href={`/category/${cat.slug}/${sub.slug}/${sub2.slug}`}
-                                                                    className="text-sm text-slate-700 dark:text-slate-200 hover:text-siteColors-pink dark:hover:text-siteColors-lightblue block py-1 pl-4 border-l-2 border-transparent hover:border-siteColors-pink dark:hover:border-siteColors-lightblue"
+                                                                    className="text-sm text-slate-700 dark:text-slate-200 hover:text-siteColors-pink dark:hover:text-siteColors-lightblue-light block py-1 pl-4 border-l-2 border-transparent hover:border-siteColors-pink dark:hover:border-siteColors-lightblue"
                                                                 >
                                                                     {sub2.name}
                                                                 </Link>
@@ -199,7 +199,7 @@ const MainMenu = ({ isMenuOpen, menuData }: MainMenuProps) => {
                                             {cat.categories.map(sub => (
                                                 <div key={sub.slug} className="flex-1 min-w-[200px] max-w-[300px]">
                                                     <Link href={`/category/${cat.slug}/${sub.slug}`}>
-                                                        <h3 className="text-lg font-semibold text-siteColors-purple dark:text-siteColors-lightblue mb-3 pb-2 border-b border-siteColors-lightblue/20 dark:border-siteColors-lightblue/40">
+                                                        <h3 className="text-lg font-semibold text-siteColors-purple dark:text-siteColors-lightblue-light mb-3 pb-2 border-b border-siteColors-lightblue/20 dark:border-siteColors-lightblue/40">
                                                             {sub.name}
                                                         </h3>
                                                     </Link>

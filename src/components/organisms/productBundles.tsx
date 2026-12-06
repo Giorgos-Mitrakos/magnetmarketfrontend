@@ -57,7 +57,7 @@ function BundleCard({ bundle, currentDocumentId }: { bundle: IProductBundle; cur
           const isCurrent = p.documentId === currentDocumentId
           return (
             <li key={p.documentId ?? p.id} className="flex items-center gap-2">
-              {i > 0 && <FaPlus className="h-3 w-3 shrink-0 text-slate-400" aria-hidden />}
+              {i > 0 && <FaPlus className="h-3 w-3 shrink-0 text-slate-500 dark:text-slate-400" aria-hidden />}
               <Link
                 href={`/product/${p.slug}`}
                 className={`flex w-36 flex-col rounded-lg border p-2 text-center transition hover:shadow ${isCurrent ? 'border-siteColors-purple/40 bg-slate-50 dark:bg-slate-700/40' : 'border-slate-200 dark:border-slate-600'}`}

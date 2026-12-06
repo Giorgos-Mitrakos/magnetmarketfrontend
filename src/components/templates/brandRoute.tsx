@@ -151,7 +151,7 @@ function BrandCategoryList({ brandSlug, sp, categories, current }: {
       <ul className="scrollbar max-h-64 overflow-y-auto rounded-lg border border-gray-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-800">
         {current != null && (
           <li>
-            <Link href={categoryHref(brandSlug, sp, null)} className={`${item} text-siteColors-purple hover:bg-gray-50 dark:text-siteColors-pink dark:hover:bg-slate-700/50`}>
+            <Link href={categoryHref(brandSlug, sp, null)} className={`${item} text-siteColors-purple hover:bg-gray-50 dark:text-siteColors-pink-light dark:hover:bg-slate-700/50`}>
               ← Όλες οι κατηγορίες
             </Link>
           </li>
@@ -164,7 +164,7 @@ function BrandCategoryList({ brandSlug, sp, categories, current }: {
                 href={categoryHref(brandSlug, sp, c.slug)}
                 aria-current={active ? 'page' : undefined}
                 className={`${item} ${active
-                  ? 'bg-blue-50 font-semibold text-siteColors-purple dark:bg-blue-900/20 dark:text-siteColors-pink'
+                  ? 'bg-blue-50 font-semibold text-siteColors-purple dark:bg-blue-900/20 dark:text-siteColors-pink-light'
                   : 'text-gray-700 hover:bg-gray-50 dark:text-slate-200 dark:hover:bg-slate-700/50'}`}
               >
                 <span>{c.name}</span>
@@ -294,16 +294,16 @@ export async function BrandRoute({ slug, category = null, searchParams: sp }: { 
                 <Image src={logoUrl} alt={brand.logo?.alternativeText || `Λογότυπο ${brandName}`} fill sizes="160px" className="object-contain" priority />
               </span>
             )}
-            <h1 className="text-3xl font-bold text-siteColors-purple dark:text-siteColors-pink md:text-4xl">{heading}</h1>
+            <h1 className="text-3xl font-bold text-siteColors-purple dark:text-siteColors-pink-light md:text-4xl">{heading}</h1>
             <p className="text-gray-600 dark:text-gray-300">{totalLabel}</p>
             {landing && (
               // Σύνδεσμοι προς τα «γονικά»: όλη η κατηγορία και όλη η μάρκα
               <p className="text-sm text-slate-600 dark:text-slate-300">
-                <Link href={`/category/${landing.path}`} className="text-siteColors-purple underline-offset-2 hover:underline dark:text-siteColors-pink">
+                <Link href={`/category/${landing.path}`} className="text-siteColors-purple underline-offset-2 hover:underline dark:text-siteColors-pink-light">
                   Όλα τα προϊόντα στην κατηγορία {landing.name}
                 </Link>
                 <span aria-hidden> · </span>
-                <Link href={`/brands/${brand.slug}`} className="text-siteColors-purple underline-offset-2 hover:underline dark:text-siteColors-pink">
+                <Link href={`/brands/${brand.slug}`} className="text-siteColors-purple underline-offset-2 hover:underline dark:text-siteColors-pink-light">
                   Όλα τα προϊόντα {brandName}
                 </Link>
               </p>
@@ -381,7 +381,7 @@ export async function BrandRoute({ slug, category = null, searchParams: sp }: { 
         {/* Περιγραφή του κατασκευαστή (Product Manager → Κατασκευαστές) — μόνο αν υπάρχει */}
         {currentPage === 1 && brand.description?.trim() && (
           <aside className="mx-auto mt-16 max-w-4xl px-4">
-            <h2 className="mb-4 text-2xl font-bold text-siteColors-purple dark:text-siteColors-pink">Σχετικά με την {brandName}</h2>
+            <h2 className="mb-4 text-2xl font-bold text-siteColors-purple dark:text-siteColors-pink-light">Σχετικά με την {brandName}</h2>
             <p className="whitespace-pre-line leading-relaxed text-gray-600 dark:text-gray-300">{brand.description}</p>
           </aside>
         )}

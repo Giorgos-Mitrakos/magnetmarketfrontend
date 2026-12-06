@@ -42,7 +42,7 @@ const AnnouncementClient = ({ children, closable = true, version = '' }: Announc
       {children}
       {closable && (
         <button
-          className="absolute top-3 right-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+          className="absolute top-3 right-3 text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors dark:text-slate-400"
           aria-label="Κλείσιμο ενημέρωσης"
           onClick={handleClose}
         >

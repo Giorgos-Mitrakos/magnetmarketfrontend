@@ -75,7 +75,7 @@ export default function AskForPriceModal({ isOpen, onClose, productName, product
                             className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors"
                             aria-label="Κλείσιμο"
                         >
-                            <FaTimes className="w-5 h-5 text-slate-500" />
+                            <FaTimes className="w-5 h-5 text-slate-500 dark:text-slate-400" />
                         </button>
                     </div>
 
@@ -99,7 +99,7 @@ export default function AskForPriceModal({ isOpen, onClose, productName, product
                                         Όνομα *
                                     </label>
                                     <div className="relative">
-                                        <FaUser className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400" />
+                                        <FaUser className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500 dark:text-slate-400" />
                                         <input
                                             type="text"
                                             name="name"
@@ -117,7 +117,7 @@ export default function AskForPriceModal({ isOpen, onClose, productName, product
                                         Τηλέφωνο *
                                     </label>
                                     <div className="relative">
-                                        <FaPhone className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400" />
+                                        <FaPhone className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500 dark:text-slate-400" />
                                         <input
                                             type="tel"
                                             name="phone"
@@ -135,7 +135,7 @@ export default function AskForPriceModal({ isOpen, onClose, productName, product
                                         Email *
                                     </label>
                                     <div className="relative">
-                                        <FaEnvelope className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400" />
+                                        <FaEnvelope className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500 dark:text-slate-400" />
                                         <input
                                             type="email"
                                             name="email"
@@ -153,7 +153,7 @@ export default function AskForPriceModal({ isOpen, onClose, productName, product
                                         Μήνυμα (Προαιρετικό)
                                     </label>
                                     <div className="relative">
-                                        <FaComment className="absolute left-3 top-3 text-slate-400" />
+                                        <FaComment className="absolute left-3 top-3 text-slate-500 dark:text-slate-400" />
                                         <textarea
                                             name="message"
                                             value={formData.message}

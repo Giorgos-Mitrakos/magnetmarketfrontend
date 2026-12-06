@@ -109,7 +109,7 @@ function Progress({ order }: { order: Order }) {
             {STEPS.map((label, i) => (
                 <li key={label} className="text-center">
                     <div className={`h-1.5 rounded-full ${i <= step ? 'bg-siteColors-purple' : 'bg-gray-200 dark:bg-gray-600'}`} />
-                    <div className={`mt-1 text-[11px] sm:text-xs ${i <= step ? 'text-gray-900 dark:text-white font-semibold' : 'text-gray-400'}`}>
+                    <div className={`mt-1 text-[11px] sm:text-xs ${i <= step ? 'text-gray-900 dark:text-white font-semibold' : 'text-gray-500'}`}>
                         {label}
                     </div>
                 </li>
@@ -181,8 +181,8 @@ function OrderCard({ order }: { order: Order }) {
                         <span className={`inline-flex px-3 py-1 rounded-full text-xs sm:text-sm font-semibold ${BADGE[code] ?? 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200'}`}>
                             {customerStatus(order)}
                         </span>
-                        <span className="font-bold text-siteColors-purple dark:text-siteColors-lightblue whitespace-nowrap">{euro(order.total)}</span>
-                        <FaChevronDown className={`text-gray-400 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden />
+                        <span className="font-bold text-siteColors-purple dark:text-siteColors-lightblue-light whitespace-nowrap">{euro(order.total)}</span>
+                        <FaChevronDown className={`text-gray-500 transition-transform ${open ? 'rotate-180' : ''} dark:text-slate-400`} aria-hidden />
                     </div>
                 </div>
             </button>
@@ -212,7 +212,7 @@ function OrderCard({ order }: { order: Order }) {
                 <div className="px-4 sm:px-5 pb-4 space-y-3">
                     {order.trackingNumber && (
                         <div className="flex flex-wrap items-center gap-2 text-sm">
-                            <FaTruck className="text-blue-500" aria-hidden />
+                            <FaTruck className="text-blue-500 dark:text-blue-400" aria-hidden />
                             <span className="text-gray-600 dark:text-gray-300">Αριθμός αποστολής:</span>
                             <span className="font-mono font-semibold">{order.trackingNumber}</span>
                             {order.trackingUrl && (
@@ -229,7 +229,7 @@ function OrderCard({ order }: { order: Order }) {
                             <p className="mt-1 text-amber-900/80 dark:text-amber-100/80">
                                 Ποσό <strong>{euro(order.total)}</strong> · Αιτιολογία <strong>Αριθμός παραγγελίας {order.id}</strong>
                             </p>
-                            <div className="mt-3 rounded-lg bg-white p-3">
+                            <div className="mt-3 rounded-lg bg-white p-3 dark:bg-slate-800">
                                 <Banks />
                             </div>
                         </div>
@@ -264,12 +264,12 @@ function OrderCard({ order }: { order: Order }) {
                         <div className="grid gap-4">
                             <AddressBlock
                                 title={order.isInvoice ? 'Τιμολόγιο' : (order.different_shipping ? 'Χρέωση' : 'Χρέωση & αποστολή')}
-                                icon={<FaReceipt className="text-siteColors-purple" aria-hidden />}
+                                icon={<FaReceipt className="text-siteColors-purple dark:text-slate-100" aria-hidden />}
                                 a={order.billing_address}
                                 invoice={order.isInvoice}
                             />
                             {order.different_shipping && (
-                                <AddressBlock title="Αποστολή" icon={<FaTruck className="text-siteColors-purple" aria-hidden />} a={order.shipping_address} />
+                                <AddressBlock title="Αποστολή" icon={<FaTruck className="text-siteColors-purple dark:text-slate-100" aria-hidden />} a={order.shipping_address} />
                             )}
                         </div>
                         <div className="bg-gray-50 dark:bg-gray-700/40 p-4 rounded-lg text-sm space-y-2 h-fit">
@@ -281,7 +281,7 @@ function OrderCard({ order }: { order: Order }) {
                             ))}
                             <div className="flex justify-between gap-3 pt-2 border-t border-gray-200 dark:border-gray-600 text-base font-bold">
                                 <span>Σύνολο</span>
-                                <span className="text-siteColors-purple dark:text-siteColors-lightblue">{euro(order.total)}</span>
+                                <span className="text-siteColors-purple dark:text-siteColors-lightblue-light">{euro(order.total)}</span>
                             </div>
                         </div>
                     </div>
@@ -301,7 +301,7 @@ function Thumb({ line, size }: { line: OrderLine; size: number }) {
     if (!src) {
         return (
             <span style={style} className="shrink-0 flex items-center justify-center bg-gray-100 dark:bg-gray-700 rounded-lg">
-                <FaRegImage className="text-gray-400" aria-hidden />
+                <FaRegImage className="text-gray-500 dark:text-slate-400" aria-hidden />
             </span>
         )
     }
@@ -315,7 +315,7 @@ const UserOrders = (_props: { jwt?: string }) => {
     if (loading) {
         return (
             <div className="flex justify-center items-center py-12" role="status">
-                <AiOutlineLoading3Quarters className="animate-spin text-2xl text-siteColors-purple mr-3" />
+                <AiOutlineLoading3Quarters className="animate-spin text-2xl text-siteColors-purple mr-3 dark:text-slate-100" />
                 <span className="text-gray-600 dark:text-gray-300">Φόρτωση παραγγελιών...</span>
             </div>
         )

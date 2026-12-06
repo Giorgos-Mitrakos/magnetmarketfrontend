@@ -96,7 +96,7 @@ export default function CompareTable({ data }: { data: CompareData }) {
               // (2026-10-28) Στήλη flex: τιμή, διαθεσιμότητα και κουμπί κάτω-κάτω, ώστε να είναι
               // στην ίδια ευθεία σε όλα τα προϊόντα όσες γραμμές κι αν πιάνει το όνομα
               <div key={p.documentId ?? p.id} className={`${cell} relative flex flex-col`} role="columnheader">
-                <button type="button" onClick={() => remove(p.documentId)} aria-label={`Αφαίρεση: ${p.name}`} className="absolute right-1 top-1 z-10 rounded-full bg-white/80 p-1 text-slate-400 hover:bg-slate-100 hover:text-red-600 dark:bg-gray-800/80 dark:hover:bg-slate-700 md:right-2 md:top-2">
+                <button type="button" onClick={() => remove(p.documentId)} aria-label={`Αφαίρεση: ${p.name}`} className="absolute right-1 top-1 z-10 rounded-full bg-white/80 p-1 text-slate-500 hover:bg-slate-100 hover:text-red-600 dark:bg-gray-800/80 dark:hover:bg-slate-700 md:right-2 md:top-2">
                   <FaXmark aria-hidden />
                 </button>
                 <Link href={`/product/${p.slug}`} className="block">
@@ -109,7 +109,7 @@ export default function CompareTable({ data }: { data: CompareData }) {
                 {price != null && (
                   <p className="mt-1 leading-tight">
                     <span className="text-sm font-bold text-siteColors-purple dark:text-slate-100 md:text-lg">{euro(price)}</span>
-                    {p.is_sale && p.sale_price ? <span className="block text-xs text-slate-500 line-through md:ml-2 md:inline">{euro(p.price)}</span> : null}
+                    {p.is_sale && p.sale_price ? <span className="block text-xs text-slate-500 line-through md:ml-2 md:inline dark:text-slate-400">{euro(p.price)}</span> : null}
                   </p>
                 )}
                 <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold md:text-xs ${getAvailabilityClasses(av.color)}`}>{av.message}</span>
@@ -135,7 +135,7 @@ export default function CompareTable({ data }: { data: CompareData }) {
               <div key={`h${r.name}`} className={`${cell} ${rowHead}`} role="rowheader">{r.name}</div>,
               ...r.values.map((v, j) => (
                 <div key={`${r.name}-${j}`} className={`${cell} ${zebra} ${differs ? 'text-slate-900 dark:text-slate-50' : 'text-slate-600 dark:text-slate-300'}`} role="cell">
-                  {v ?? <span className="text-slate-400">—</span>}
+                  {v ?? <span className="text-slate-500 dark:text-slate-400">—</span>}
                 </div>
               )),
             ]

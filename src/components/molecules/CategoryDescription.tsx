@@ -20,7 +20,7 @@ export default function CategoryDescription({ text }: { text: string }) {
         <details className="group mx-auto mt-3 max-w-3xl px-2 text-center text-sm text-gray-600 dark:text-gray-300">
             <summary className="cursor-pointer list-none whitespace-pre-line [&::-webkit-details-marker]:hidden">
                 {head}
-                <span className="group-open:hidden">… <span className="font-semibold text-siteColors-blue">Περισσότερα</span></span>
+                <span className="group-open:hidden">… <span className="font-semibold text-siteColors-blue dark:text-slate-100">Περισσότερα</span></span>
             </summary>
             <span className="whitespace-pre-line">{rest}</span>
         </details>

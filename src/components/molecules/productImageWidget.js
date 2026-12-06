@@ -184,7 +184,7 @@ const ProductImageWidget = ({ images, productName = '' }) => {
 
   if (!images || images.length === 0) {
     return (
-      <div className="flex justify-center items-center h-96 text-gray-400 dark:text-gray-600">
+      <div className="flex justify-center items-center h-96 text-gray-500 dark:text-gray-600">
         <FaRegImage className="h-24 w-24" />
       </div>
     );

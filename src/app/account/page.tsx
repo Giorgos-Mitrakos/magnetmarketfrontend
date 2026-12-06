@@ -33,7 +33,7 @@ const isTab = (v: string | null): v is TabKey => v === 'profile' || v === 'order
 
 const LoadingSpinner = ({ text = 'Φόρτωση...' }: { text?: string }) => (
   <div className="flex justify-center items-center py-12" role="status">
-    <AiOutlineLoading3Quarters className="animate-spin text-2xl text-siteColors-purple" />
+    <AiOutlineLoading3Quarters className="animate-spin text-2xl text-siteColors-purple dark:text-slate-100" />
     <span className="ml-2 text-gray-600 dark:text-gray-300">{text}</span>
   </div>
 )
@@ -108,7 +108,7 @@ export default function Account() {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4">
         <div className="text-center">
-          <AiOutlineUser className="text-6xl text-gray-400 mx-auto mb-4" />
+          <AiOutlineUser className="text-6xl text-gray-500 mx-auto mb-4 dark:text-slate-400" />
           <h1 className="text-xl font-semibold text-gray-700 dark:text-gray-200">
             Συνδεθείτε για να δείτε τον λογαριασμό σας
           </h1>
@@ -116,7 +116,7 @@ export default function Account() {
             <Link href="/login?callbackUrl=/account" className="px-5 py-2.5 rounded-lg bg-siteColors-purple text-white font-semibold">
               Σύνδεση
             </Link>
-            <Link href="/register?callbackUrl=/account" className="px-5 py-2.5 rounded-lg border-2 border-siteColors-purple text-siteColors-purple font-semibold">
+            <Link href="/register?callbackUrl=/account" className="px-5 py-2.5 rounded-lg border-2 border-siteColors-purple text-siteColors-purple font-semibold dark:text-slate-100">
               Δημιουργία λογαριασμού
             </Link>
           </div>

@@ -74,7 +74,7 @@ function QuestionForm({ productDocumentId, productId, onDone, publicEnabled, can
           <input id="qa-email" type="email" required autoComplete="email" value={form.email} onChange={e => set('email', e.target.value)} className={input} />
         </div>
         <div>
-          <label htmlFor="qa-phone" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200">Τηλέφωνο <span className="font-normal text-slate-500">(προαιρετικό)</span></label>
+          <label htmlFor="qa-phone" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200">Τηλέφωνο <span className="font-normal text-slate-500 dark:text-slate-400">(προαιρετικό)</span></label>
           <input id="qa-phone" type="tel" autoComplete="tel" value={form.phone} onChange={e => set('phone', e.target.value)} className={input} />
         </div>
       </div>

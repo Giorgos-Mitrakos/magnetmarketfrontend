@@ -1,19 +1,14 @@
+/* (2026-12-06) Σκούρο θέμα: το site ακολουθεί τη ρύθμιση της συσκευής (Tailwind darkMode: 'media'),
+   άρα οι κανόνες μπαίνουν σε @media (prefers-color-scheme: dark). Πριν ήταν «.dark …» (κλάση που
+   δεν μπαίνει ποτέ) → στο σκούρο θέμα η περιγραφή έμενε σκούρο γκρι πάνω σε σκούρο φόντο. */
 .product-description {
     color: #374151;
     line-height: 1.75;
 }
 
-.dark .product-description {
-    color: #e5e7eb;
-}
-
 .product-description strong {
     font-weight: 700;
     color: #111827;
-}
-
-.dark .product-description strong {
-    color: #f9fafb;
 }
 
 .product-description ul {
@@ -27,18 +22,10 @@
     color: #374151;
 }
 
-.dark .product-description li {
-    color: #e5e7eb;
-}
-
 .product-description hr {
     border: 0;
     border-top: 1px solid #d1d5db;
     margin: 1.5rem 0;
-}
-
-.dark .product-description hr {
-    border-top-color: #4b5563;
 }
 
 .product-description h1,
@@ -50,13 +37,52 @@
     color: #111827;
 }
 
-.dark .product-description h1,
-.dark .product-description h2,
-.dark .product-description h3,
-.dark .product-description h4 {
-    color: #f9fafb;
-}
-
 .product-description p {
     margin: 0.75rem 0;
+}
+
+.product-description a {
+    color: #246eb5;
+    text-decoration: underline;
+}
+
+@media (prefers-color-scheme: dark) {
+    .product-description,
+    .product-description li {
+        color: #e5e7eb;
+    }
+
+    .product-description strong,
+    .product-description h1,
+    .product-description h2,
+    .product-description h3,
+    .product-description h4 {
+        color: #f9fafb;
+    }
+
+    .product-description hr {
+        border-top-color: #4b5563;
+    }
+
+    .product-description a {
+        color: #7fb6ec;
+    }
+
+    /* Οι περιγραφές των προμηθευτών έχουν συχνά δικά τους χρώματα (style="color:#333",
+       <font color>, λευκά φόντα σε κελιά) — στο σκούρο θέμα τα αγνοούμε για να διαβάζονται. */
+    .product-description [style*="color"],
+    .product-description font[color] {
+        color: inherit !important;
+    }
+
+    .product-description [style*="background"],
+    .product-description [bgcolor] {
+        background-color: transparent !important;
+    }
+
+    .product-description table,
+    .product-description td,
+    .product-description th {
+        border-color: #4b5563 !important;
+    }
 }

@@ -89,7 +89,7 @@ const AddressSummary = ({ address, title, email, editHref }: { address: IAddress
 }
 
 const EditLink = ({ href }: { href: string }) => (
-    <Link href={href} className="ml-auto text-sm font-medium text-siteColors-blue hover:text-siteColors-purple underline">
+    <Link href={href} className="ml-auto text-sm font-medium text-siteColors-blue hover:text-siteColors-purple underline dark:text-slate-100">
         Αλλαγή
     </Link>
 )
@@ -157,7 +157,7 @@ const CouponDisplay = ({ coupon }: { coupon: any }) => {
 
     return (
         <div className="p-4 bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
-            <h3 className="font-semibold text-siteColors-purple dark:text-siteColors-pink mb-2 flex items-center">
+            <h3 className="font-semibold text-siteColors-purple dark:text-siteColors-pink-light mb-2 flex items-center">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
                 </svg>
@@ -300,7 +300,7 @@ const ConfirmClient = () => {
         <div className="container mx-auto px-4 py-8 w-full">
             <CheckoutProgress currentStep={3} />
 
-            <h1 className="text-2xl font-bold text-center my-8 text-siteColors-purple dark:text-siteColors-pink">
+            <h1 className="text-2xl font-bold text-center my-8 text-siteColors-purple dark:text-siteColors-pink-light">
                 Έλεγχος &amp; ολοκλήρωση παραγγελίας
             </h1>
 
@@ -309,7 +309,7 @@ const ConfirmClient = () => {
                 <div className="order-2 lg:order-1 lg:col-span-2">
                     <div className="flex items-center justify-between mb-2">
                         <h2 className="text-lg font-semibold text-siteColors-purple dark:text-slate-100">Προϊόντα</h2>
-                        <Link href="/shopping-cart" className="text-sm font-medium text-siteColors-blue hover:text-siteColors-purple underline">
+                        <Link href="/shopping-cart" className="text-sm font-medium text-siteColors-blue hover:text-siteColors-purple underline dark:text-slate-100">
                             Αλλαγή καλαθιού
                         </Link>
                     </div>

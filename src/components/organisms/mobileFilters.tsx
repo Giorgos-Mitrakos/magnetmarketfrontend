@@ -54,7 +54,7 @@ export default function MobileFilters({
                 <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3 dark:border-slate-600">
                     <p className="text-lg font-semibold">Φίλτρα{activeCount > 0 ? ` (${activeCount})` : ''}</p>
                     <button
-                        className="rounded-lg px-3 py-1.5 text-sm font-semibold text-siteColors-blue"
+                        className="rounded-lg px-3 py-1.5 text-sm font-semibold text-siteColors-blue dark:text-slate-100"
                         onClick={() => setIsFiltersOpen(false)}
                     >
                         Κλείσιμο

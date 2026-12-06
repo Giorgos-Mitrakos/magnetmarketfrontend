@@ -86,7 +86,7 @@ export default function SaleCountdown({
   return (
     <div
       className={`mt-2 flex items-center justify-center gap-1.5 text-xs font-semibold tabular-nums ${
-        expired ? 'text-gray-400' : 'text-red-600 dark:text-red-400'
+        expired ? 'text-gray-500' : 'text-red-600 dark:text-red-400'
       }`}
       role="timer"
       aria-live="off"

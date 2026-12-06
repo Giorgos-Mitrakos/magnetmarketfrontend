@@ -59,7 +59,7 @@ const ProductInfoClient = ({ descriptionHtml, chars = [], files = [], questions,
 
     const tabClass = (key: Tab) =>
         `inline-block py-3 px-6 text-lg font-medium text-center rounded-t-lg border-b-2 transition-colors ${active === key
-            ? "border-siteColors-blue text-siteColors-blue dark:text-siteColors-lightblue dark:border-siteColors-lightblue"
+            ? "border-siteColors-blue text-siteColors-blue dark:text-siteColors-lightblue-light dark:border-siteColors-lightblue"
             : "border-transparent text-gray-500 hover:text-gray-600 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300"}`
 
     return (
@@ -142,7 +142,7 @@ const ProductInfoClient = ({ descriptionHtml, chars = [], files = [], questions,
                                         href={f.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 text-siteColors-blue dark:text-siteColors-lightblue hover:underline"
+                                        className="inline-flex items-center gap-2 text-siteColors-blue dark:text-siteColors-lightblue-light hover:underline"
                                     >
                                         {isPdf(f.url) ? <FaFilePdf className="shrink-0" /> : <FaRegFileLines className="shrink-0" />}
                                         <span>{fileLabel(f)}</span>

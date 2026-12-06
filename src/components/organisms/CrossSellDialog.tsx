@@ -145,7 +145,7 @@ export default function CrossSellDialog() {
             ref={closeRef}
             type="button"
             onClick={close}
-            className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700"
+            className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 dark:text-slate-400"
             aria-label="Κλείσιμο"
           >
             <FaXmark aria-hidden="true" />
@@ -178,7 +178,7 @@ export default function CrossSellDialog() {
                     <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
                       {money(priceOf(p))}
                       {p.is_sale && p.sale_price ? (
-                        <span className="ml-2 text-xs font-normal text-slate-400 line-through">{money(p.price)}</span>
+                        <span className="ml-2 text-xs font-normal text-slate-500 line-through dark:text-slate-400">{money(p.price)}</span>
                       ) : null}
                     </p>
                   </div>

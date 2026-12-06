@@ -12,7 +12,7 @@ export default function NotFound() {
   return (
     <div className="min-h-[60vh] flex items-center justify-center px-4 py-16">
       <div className="max-w-xl w-full text-center">
-        <p className="text-6xl font-extrabold text-siteColors-purple/30 dark:text-slate-500">404</p>
+        <p className="text-6xl font-extrabold text-siteColors-purple/30 dark:text-slate-400">404</p>
         <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
           Η σελίδα δεν βρέθηκε
         </h1>

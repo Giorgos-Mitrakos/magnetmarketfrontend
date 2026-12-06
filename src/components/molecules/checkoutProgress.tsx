@@ -81,12 +81,12 @@ const CheckoutProgress = ({ currentStep }: { currentStep?: number }) => {
                                 
                                 <div className="mt-2 text-center">
                                     <div className={`text-xs font-medium ${step.number <= activeStep
-                                        ? 'text-siteColors-purple dark:text-siteColors-lightblue'
+                                        ? 'text-siteColors-purple dark:text-siteColors-lightblue-light'
                                         : 'text-gray-300'}`}>
                                         {step.title}
                                     </div>
                                     <div className={`text-xs ${step.number <= activeStep
-                                        ? 'text-siteColors-purple dark:text-siteColors-lightblue'
+                                        ? 'text-siteColors-purple dark:text-siteColors-lightblue-light'
                                         : 'text-gray-300'}`}>
                                         {step.subtitle}
                                     </div>
@@ -100,7 +100,7 @@ const CheckoutProgress = ({ currentStep }: { currentStep?: number }) => {
                     ))}
                 </div>
                 
-                <div className="mt-4 text-sm font-medium text-siteColors-purple dark:text-siteColors-lightblue">
+                <div className="mt-4 text-sm font-medium text-siteColors-purple dark:text-siteColors-lightblue-light">
                     Βήμα {activeStep} από {steps.length}: {steps[activeStep-1].title} {steps[activeStep-1].subtitle}
                 </div>
             </div>
@@ -111,8 +111,8 @@ const CheckoutProgress = ({ currentStep }: { currentStep?: number }) => {
                     <div key={step.number} className="flex items-center">
                         <div 
                             className={`flex items-center ${step.number <= activeStep
-                                ? 'text-siteColors-purple dark:text-siteColors-lightblue font-semibold'
-                                : 'text-gray-400 dark:text-gray-300'} ${step.number < activeStep ? 'cursor-pointer' : 'cursor-default'}`}
+                                ? 'text-siteColors-purple dark:text-siteColors-lightblue-light font-semibold'
+                                : 'text-gray-500 dark:text-gray-300'} ${step.number < activeStep ? 'cursor-pointer' : 'cursor-default'}`}
                             onClick={() => handleStepClick(step.number, step.path)}
                         >
                             <span

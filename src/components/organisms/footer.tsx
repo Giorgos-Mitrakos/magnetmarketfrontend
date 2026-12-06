@@ -139,8 +139,8 @@ const Footer = async () => {
 
         <EpayIcons />
         {/* (2026-12-06) Αλλαγή / ανάκληση συγκατάθεσης cookies */}
-        <div className="text-center text-sm text-gray-500 dark:text-gray-400 pb-2">
-          <CookieSettingsLink />
+        <div className="text-center text-sm pt-4 pb-3">
+          <CookieSettingsLink className="font-medium text-white underline decoration-white/60 hover:decoration-white" />
         </div>
         <Copyright />
       </footer>

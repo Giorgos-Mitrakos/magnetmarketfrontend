@@ -26,7 +26,7 @@ export default function EmptyResults() {
                     </Link>
                 </>
             ) : (
-                <Link href="/" className="text-sm font-semibold text-siteColors-blue hover:underline">
+                <Link href="/" className="text-sm font-semibold text-siteColors-blue hover:underline dark:text-slate-100">
                     Πίσω στην αρχική
                 </Link>
             )}

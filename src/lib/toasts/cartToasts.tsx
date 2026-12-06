@@ -32,7 +32,7 @@ export const addToCartToast = (item: ICartItem) => {
                     type="button"
                     onClick={() => toast.dismiss(id)}
                     aria-label="Κλείσιμο"
-                    className="ml-auto rounded p-1 text-slate-400 transition hover:bg-emerald-100 hover:text-slate-600 dark:hover:bg-emerald-900/40"
+                    className="ml-auto rounded p-1 text-slate-500 transition hover:bg-emerald-100 hover:text-slate-600 dark:hover:bg-emerald-900/40 dark:text-slate-400"
                 >
                     <FaXmark className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>

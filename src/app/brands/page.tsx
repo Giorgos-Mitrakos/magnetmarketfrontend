@@ -35,7 +35,7 @@ export default async function BrandsPage() {
       <Breadcrumb breadcrumbs={[{ title: 'Αρχική', slug: '/' }, { title: 'Κατασκευαστές', slug: '/brands' }]} />
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <header className="mb-8 text-center">
-          <h1 className="mb-3 text-3xl font-bold text-siteColors-purple dark:text-siteColors-pink md:text-4xl">Κατασκευαστές</h1>
+          <h1 className="mb-3 text-3xl font-bold text-siteColors-purple dark:text-siteColors-pink-light md:text-4xl">Κατασκευαστές</h1>
           <p className="mx-auto max-w-2xl text-gray-600 dark:text-gray-300">
             {brands.meta.total} κατασκευαστές — διαλέξτε έναν για να δείτε όλα τα προϊόντα του.
           </p>

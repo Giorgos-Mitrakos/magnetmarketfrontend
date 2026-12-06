@@ -36,29 +36,29 @@ export default async function SuccessClient({ orderCookie, ApprovalCodeCookie }:
         return (
             <div className="min-h-screen bg-gradient-to-br from-siteColors-lightblue/10 via-siteColors-blue/10 to-siteColors-pink/10 mb-16 py-8 px-4">
                 <div className="max-w-2xl mx-auto">
-                    <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div className="bg-white rounded-xl shadow-lg overflow-hidden dark:bg-slate-800">
                         <div className="bg-gradient-to-r from-orange-500 to-amber-500 p-4 text-white text-center">
                             <h2 className="text-xl font-semibold">Προέκυψε Σφάλμα</h2>
                         </div>
                         <div className="p-8 text-center">
                             <div className="flex justify-center mb-6">
-                                <div className="bg-amber-100 p-4 rounded-full">
-                                    <FaExclamationTriangle className="h-16 w-16 text-amber-500" />
+                                <div className="bg-amber-100 p-4 rounded-full dark:bg-amber-900/30">
+                                    <FaExclamationTriangle className="h-16 w-16 text-amber-500 dark:text-amber-400" />
                                 </div>
                             </div>
-                            <h3 className="text-2xl font-bold text-gray-800 mb-4">
+                            <h3 className="text-2xl font-bold text-gray-800 mb-4 dark:text-slate-100">
                                 Κάτι πήγε στραβά με την παραγγελία σας
                             </h3>
-                            <p className="text-gray-600 mb-6">
+                            <p className="text-gray-600 mb-6 dark:text-slate-300">
                                 Δεν μπορέσαμε να βρούμε τις λεπτομέρειες της παραγγελίας σας.
                                 Αυτό μπορεί να οφείλεται σε τεχνικό πρόβλημα ή λάθος αναφοράς.
                             </p>
-                            <div className="bg-blue-50 p-4 rounded-lg mb-6">
-                                <p className="text-blue-800 font-medium">
+                            <div className="bg-blue-50 p-4 rounded-lg mb-6 dark:bg-blue-900/30">
+                                <p className="text-blue-800 font-medium dark:text-blue-300">
                                     Μην ανησυχείτε! Εάν έχετε λάβει email επιβεβαίωσης, η παραγγελία σας έχει καταχωρηθεί επιτυχώς.
                                 </p>
                             </div>
-                            <div className="space-y-2 text-sm text-gray-700 mb-6">
+                            <div className="space-y-2 text-sm text-gray-700 mb-6 dark:text-slate-200">
                                 <p>Εάν έχετε οποιαδήποτε απορία, μη διστάσετε να επικοινωνήσετε μαζί μας:</p>
                                 <p className="font-medium">Τηλέφωνο: 2221121657</p>
                                 <p className="font-medium">Email: info@magnetmarket.gr</p>
@@ -181,8 +181,8 @@ export default async function SuccessClient({ orderCookie, ApprovalCodeCookie }:
                     {/* Header Section */}
                     <div className="text-center mb-10">
                         <div className="flex justify-center mb-4">
-                            <div className="bg-green-100 p-3 rounded-full">
-                                <FaCheckCircle className="h-12 w-12 text-green-500" />
+                            <div className="bg-green-100 p-3 rounded-full dark:bg-green-900/30">
+                                <FaCheckCircle className="h-12 w-12 text-green-500 dark:text-green-400" />
                             </div>
                         </div>
                         <h1 className="text-3xl md:text-4xl font-bold text-siteColors-purple dark:text-slate-100 mb-2">
@@ -198,8 +198,8 @@ export default async function SuccessClient({ orderCookie, ApprovalCodeCookie }:
                             </p>
                         )}
                         {approvalCode && (
-                            <div className="mt-4 p-3 bg-blue-50 rounded-lg inline-block">
-                                <p className="text-blue-800">
+                            <div className="mt-4 p-3 bg-blue-50 rounded-lg inline-block dark:bg-blue-900/30">
+                                <p className="text-blue-800 dark:text-blue-300">
                                     Κωδικός έγκρισης: <span className="font-bold">{approvalCode.ApprovalCode}</span>
                                 </p>
                             </div>
@@ -208,16 +208,16 @@ export default async function SuccessClient({ orderCookie, ApprovalCodeCookie }:
 
                     {/* (2026-12-04) tbi bank: επόμενα βήματα */}
                     {isFinancing && (
-                        <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-8">
+                        <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-8 dark:bg-slate-800">
                             <div className="bg-gradient-to-r from-siteColors-lightblue to-siteColors-pink p-4 text-white">
                                 <h2 className="text-xl font-semibold">Επόμενο βήμα: η αίτηση χρηματοδότησης</h2>
                             </div>
-                            <div className="p-6 space-y-3 text-gray-700">
+                            <div className="p-6 space-y-3 text-gray-700 dark:text-slate-200">
                                 <p>
                                     Θα λάβετε από την <strong>tbi bank</strong> μήνυμα (SMS ή email) με την αίτηση χρηματοδότησης
                                     {data.installments > 1 ? <> για <strong>{data.installments} δόσεις</strong></> : null}. Την ολοκληρώνετε online, σε λίγα λεπτά.
                                 </p>
-                                <p className="text-sm text-gray-600">
+                                <p className="text-sm text-gray-600 dark:text-slate-300">
                                     Η έγκριση, το επιτόκιο και η τελική δόση καθορίζονται από την tbi bank, που σας ενημερώνει πριν δεσμευτείτε.
                                     Μόλις εγκριθεί η αίτηση, ετοιμάζουμε και αποστέλλουμε την παραγγελία σας.
                                 </p>
@@ -227,22 +227,22 @@ export default async function SuccessClient({ orderCookie, ApprovalCodeCookie }:
 
                     {/* Τραπεζική κατάθεση: τι πρέπει να κάνει ο πελάτης — πρώτο */}
                     {isBankTransfer && (
-                        <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-8">
+                        <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-8 dark:bg-slate-800">
                             <div className="bg-gradient-to-r from-siteColors-lightblue to-siteColors-pink p-4 text-white">
                                 <h2 className="text-xl font-semibold">Ολοκληρώστε την κατάθεση</h2>
                             </div>
                             <div className="p-6 space-y-4">
                                 <div className="grid gap-3 sm:grid-cols-2">
-                                    <div className="rounded-lg bg-slate-50 p-3">
-                                        <div className="text-sm text-gray-500">Ποσό</div>
-                                        <div className="text-xl font-bold text-siteColors-purple">{euro(data.total)}</div>
+                                    <div className="rounded-lg bg-slate-50 p-3 dark:bg-slate-700/60">
+                                        <div className="text-sm text-gray-500 dark:text-slate-400">Ποσό</div>
+                                        <div className="text-xl font-bold text-siteColors-purple dark:text-slate-100">{euro(data.total)}</div>
                                     </div>
-                                    <div className="rounded-lg bg-slate-50 p-3">
-                                        <div className="text-sm text-gray-500">Αιτιολογία κατάθεσης</div>
-                                        <div className="text-xl font-bold text-siteColors-purple">Αριθμός παραγγελίας {data.id}</div>
+                                    <div className="rounded-lg bg-slate-50 p-3 dark:bg-slate-700/60">
+                                        <div className="text-sm text-gray-500 dark:text-slate-400">Αιτιολογία κατάθεσης</div>
+                                        <div className="text-xl font-bold text-siteColors-purple dark:text-slate-100">Αριθμός παραγγελίας {data.id}</div>
                                     </div>
                                 </div>
-                                <p className="text-sm text-gray-600">
+                                <p className="text-sm text-gray-600 dark:text-slate-300">
                                     Γράψτε στην αιτιολογία «Αριθμός παραγγελίας {data.id}», ώστε να αντιστοιχίσουμε γρήγορα την πληρωμή.
                                 </p>
                                 <Banks />
@@ -250,7 +250,7 @@ export default async function SuccessClient({ orderCookie, ApprovalCodeCookie }:
                         </div>
                     )}
 
-                    <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-8">
+                    <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-8 dark:bg-slate-800">
                         {/* Order Summary */}
                         <div className="bg-gradient-to-r from-siteColors-lightblue to-siteColors-pink p-4 text-white">
                             <h2 className="text-xl font-semibold">
@@ -260,7 +260,7 @@ export default async function SuccessClient({ orderCookie, ApprovalCodeCookie }:
 
                         {/* Products Grid */}
                         <div className="p-6">
-                            <h3 className="text-lg font-semibold text-gray-800 mb-4">Προϊόντα</h3>
+                            <h3 className="text-lg font-semibold text-gray-800 mb-4 dark:text-slate-100">Προϊόντα</h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {data && data.products.map((item, index) => (
                                     <div key={`${item.documentId ?? item.id}-${index}`} className="flex border rounded-lg overflow-hidden hover:shadow-md transition-shadow">
@@ -276,14 +276,14 @@ export default async function SuccessClient({ orderCookie, ApprovalCodeCookie }:
                                                     />
                                                 )
                                                     : (
-                                                        <div className="w-full h-full flex items-center justify-center bg-gray-100">
+                                                        <div className="w-full h-full flex items-center justify-center bg-gray-100 dark:bg-slate-700/60">
                                                             <FaRegImage className='h-8 w-8 text-gray-400' />
                                                         </div>
                                                     )}
                                         </div>
                                         <div className="p-3 flex-grow">
-                                            <h3 className="font-medium text-siteColors-purple line-clamp-2">{item.name}</h3>
-                                            <div className="mt-2 text-sm text-gray-600">
+                                            <h3 className="font-medium text-siteColors-purple line-clamp-2 dark:text-slate-100">{item.name}</h3>
+                                            <div className="mt-2 text-sm text-gray-600 dark:text-slate-300">
                                                 <p>Κωδικός: {item.id}</p>
                                                 <p>{item.quantity} × {euro(unit(item))}</p>
                                                 <p className="font-semibold mt-1">{euro(unit(item) * item.quantity)}</p>
@@ -296,19 +296,19 @@ export default async function SuccessClient({ orderCookie, ApprovalCodeCookie }:
 
                         {/* Order Details */}
                         <div className="border-t p-6">
-                            <h3 className="text-lg font-semibold text-gray-800 mb-4">Λεπτομέρειες Παραγγελίας</h3>
+                            <h3 className="text-lg font-semibold text-gray-800 mb-4 dark:text-slate-100">Λεπτομέρειες Παραγγελίας</h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-4">
                                     <div className="flex items-start">
                                         <div className="bg-siteColors-blue/10 p-2 rounded-full mr-3">
-                                            <FaCalendarAlt className="text-siteColors-blue" />
+                                            <FaCalendarAlt className="text-siteColors-blue dark:text-slate-100" />
                                         </div>
                                         <div>
-                                            <h4 className="font-medium text-gray-700">
+                                            <h4 className="font-medium text-gray-700 dark:text-slate-200">
                                                 {isPickup ? "Έτοιμη για παραλαβή" : "Εκτιμώμενη παράδοση"}
                                             </h4>
-                                            <p className="text-gray-600 first-letter:uppercase">{deliveryText}</p>
-                                            <p className="text-xs text-gray-500 mt-1">
+                                            <p className="text-gray-600 first-letter:uppercase dark:text-slate-300">{deliveryText}</p>
+                                            <p className="text-xs text-gray-500 mt-1 dark:text-slate-400">
                                                 {isFinancing
                                                     ? "από την έγκριση της χρηματοδότησης"
                                                     : isBankTransfer
@@ -325,8 +325,8 @@ export default async function SuccessClient({ orderCookie, ApprovalCodeCookie }:
                                             <FaTruck className="text-siteColors-pink" />
                                         </div>
                                         <div>
-                                            <h4 className="font-medium text-gray-700">Τρόπος Αποστολής</h4>
-                                            <p className="text-gray-600">{data.shipping.name}</p>
+                                            <h4 className="font-medium text-gray-700 dark:text-slate-200">Τρόπος Αποστολής</h4>
+                                            <p className="text-gray-600 dark:text-slate-300">{data.shipping.name}</p>
                                         </div>
                                     </div>
 
@@ -335,10 +335,10 @@ export default async function SuccessClient({ orderCookie, ApprovalCodeCookie }:
                                             <FaCreditCard className="text-siteColors-lightblue" />
                                         </div>
                                         <div>
-                                            <h4 className="font-medium text-gray-700">Τρόπος Πληρωμής</h4>
-                                            <p className="text-gray-600">{data.payment.name}</p>
+                                            <h4 className="font-medium text-gray-700 dark:text-slate-200">Τρόπος Πληρωμής</h4>
+                                            <p className="text-gray-600 dark:text-slate-300">{data.payment.name}</p>
                                             {data.installments > 1 && (
-                                                <p className="text-sm text-gray-500 mt-1">
+                                                <p className="text-sm text-gray-500 mt-1 dark:text-slate-400">
                                                     Αριθμός δόσεων: {data.installments}
                                                 </p>
                                             )}
@@ -348,11 +348,11 @@ export default async function SuccessClient({ orderCookie, ApprovalCodeCookie }:
 
                                 <div className="flex items-start">
                                     <div className="bg-siteColors-purple/10 p-2 rounded-full mr-3">
-                                        <FaEuroSign className="text-siteColors-purple" />
+                                        <FaEuroSign className="text-siteColors-purple dark:text-slate-100" />
                                     </div>
                                     <div className="flex-1">
-                                        <h4 className="font-medium text-gray-700 mb-2">Κόστος</h4>
-                                        <dl className="space-y-1 text-sm text-gray-600">
+                                        <h4 className="font-medium text-gray-700 mb-2 dark:text-slate-200">Κόστος</h4>
+                                        <dl className="space-y-1 text-sm text-gray-600 dark:text-slate-300">
                                             {costLines.map((l) => (
                                                 <div key={l.label} className="flex justify-between gap-4">
                                                     <dt>{l.label}</dt>
@@ -362,12 +362,12 @@ export default async function SuccessClient({ orderCookie, ApprovalCodeCookie }:
                                                 </div>
                                             ))}
                                             <div className="flex justify-between gap-4 border-t pt-2 text-base">
-                                                <dt className="font-semibold text-gray-800">Σύνολο</dt>
-                                                <dd className="text-xl font-bold text-siteColors-purple">{euro(data.total)}</dd>
+                                                <dt className="font-semibold text-gray-800 dark:text-slate-100">Σύνολο</dt>
+                                                <dd className="text-xl font-bold text-siteColors-purple dark:text-slate-100">{euro(data.total)}</dd>
                                             </div>
                                         </dl>
                                         {data.islandVat && (
-                                            <p className="text-sm text-green-700 mt-1">
+                                            <p className="text-sm text-green-700 mt-1 dark:text-green-300">
                                                 Με μειωμένο ΦΠΑ {data.islandVat.rate}%
                                                 {data.islandVat.area ? ` (${data.islandVat.area})` : ''}
                                                 {data.vatTotal != null ? ` — ΦΠΑ ${data.vatTotal.toFixed(2)} €` : ''}

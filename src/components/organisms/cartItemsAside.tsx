@@ -43,7 +43,7 @@ const CartItem = ({ item, line }: { item: ICartItem; line?: QuoteLine }) => {
                     </div>
                 ) : (
                     <div className="relative h-14 w-14 bg-slate-100 dark:bg-slate-700 rounded flex items-center justify-center">
-                        <span className="text-xs text-slate-400">No image</span>
+                        <span className="text-xs text-slate-500 dark:text-slate-400">No image</span>
                         <div className="absolute inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-siteColors-pink border-2 border-white rounded-full -top-2 left-0 dark:border-slate-800">
                             {item.quantity}
                         </div>
@@ -81,7 +81,7 @@ const CartItem = ({ item, line }: { item: ICartItem; line?: QuoteLine }) => {
                 {isSale && salePrice && profit && discount ? (
                     <div className="text-right">
                         {/* Original Price Strikethrough */}
-                        <div className="text-xs line-through text-slate-500 dark:text-slate-500 mb-1 whitespace-nowrap">
+                        <div className="text-xs line-through text-slate-500 dark:text-slate-400 mb-1 whitespace-nowrap">
                             {data && (item.quantity * data.product.data.attributes.price).toFixed(2)} €
                         </div>
 
