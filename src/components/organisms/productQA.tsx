@@ -8,7 +8,8 @@
  * μόνο η φόρμα ερώτησης (χωρίς λίστα και χωρίς επιλογή δημοσίευσης).
  * (2026-10-24) Εμφανίζεται ως καρτέλα «Ερωτήσεις» στο ProductInfo.
  */
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { ASK_QUESTION_EVENT } from '@/components/atoms/AskQuestionButton'
 import { FaRegCircleQuestion, FaChevronDown } from 'react-icons/fa6'
 import type { IProductQa } from '@/lib/interfaces/product'
 
@@ -113,6 +114,16 @@ export default function ProductQA({
   const [showAll, setShowAll] = useState(false)
   const [asking, setAsking] = useState(false)
   const visible = showAll ? qa : qa.slice(0, SHOW)
+
+  // (2026-12-06) «Έχετε απορία; Ρωτήστε μας» → ανοίγει η φόρμα και μπαίνει ο κέρσορας στην ερώτηση
+  useEffect(() => {
+    const open = () => {
+      setAsking(true)
+      setTimeout(() => document.getElementById('qa-message')?.focus({ preventScroll: true }), 350)
+    }
+    window.addEventListener(ASK_QUESTION_EVENT, open)
+    return () => window.removeEventListener(ASK_QUESTION_EVENT, open)
+  }, [])
 
   // Μόνο φόρμα: η ερώτηση πάει στα «Αιτήματα πελατών», η απάντηση στο email
   if (!publicEnabled) {

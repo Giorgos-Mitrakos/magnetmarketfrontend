@@ -4,6 +4,7 @@ import { FaRegClock } from "react-icons/fa";
 import { AiOutlineMail, AiOutlinePhone } from "react-icons/ai";
 import { FaLocationDot, FaInstagram, FaFacebookF } from "react-icons/fa6";
 import Link from "next/link";
+import CookieSettingsLink from "@/components/atoms/CookieSettingsLink";
 import EpayIcons from "../molecules/epayIcons";
 import Copyright from "../atoms/copyright";
 import { getFooter, IFooterLink } from "@/lib/queries/footerQuery";
@@ -137,6 +138,10 @@ const Footer = async () => {
         </div>
 
         <EpayIcons />
+        {/* (2026-12-06) Αλλαγή / ανάκληση συγκατάθεσης cookies */}
+        <div className="text-center text-sm text-gray-500 dark:text-gray-400 pb-2">
+          <CookieSettingsLink />
+        </div>
         <Copyright />
       </footer>
   );

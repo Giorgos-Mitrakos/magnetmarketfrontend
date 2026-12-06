@@ -1,5 +1,6 @@
 'use client'
-import { useState, type ReactNode } from "react"
+import { useEffect, useState, type ReactNode } from "react"
+import { ASK_QUESTION_EVENT } from "@/components/atoms/AskQuestionButton"
 import { FaFilePdf, FaRegFileLines } from "react-icons/fa6"
 import './ProductInfo.css'
 
@@ -40,6 +41,20 @@ const ProductInfoClient = ({ descriptionHtml, chars = [], files = [], questions,
     ]
     const [active, setActive] = useState<Tab | null>(tabs[0]?.key ?? null)
 
+    // (2026-12-06) «Έχετε απορία; Ρωτήστε μας» (δίπλα στα κουμπιά αγοράς) → καρτέλα «Ερωτήσεις» + scroll
+    const hasQuestions = !!questions
+    useEffect(() => {
+        if (!hasQuestions) return
+        const open = () => {
+            setActive('questions')
+            requestAnimationFrame(() =>
+                document.getElementById('tab-questions')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            )
+        }
+        window.addEventListener(ASK_QUESTION_EVENT, open)
+        return () => window.removeEventListener(ASK_QUESTION_EVENT, open)
+    }, [hasQuestions])
+
     if (!tabs.length) return null
 
     const tabClass = (key: Tab) =>
@@ -55,6 +70,7 @@ const ProductInfoClient = ({ descriptionHtml, chars = [], files = [], questions,
                         <li className="mr-2" role="presentation" key={t.key}>
                             <button
                                 id={`tab-${t.key}`}
+                                style={{ scrollMarginTop: '6rem' }}
                                 className={tabClass(t.key)}
                                 type="button"
                                 role="tab"

@@ -200,7 +200,8 @@ function ProductAddToCart({ product, preorder = null }: {
           </button>
         </div>
         <WishlistButton documentId={item.documentId} product={product} variant="page" className="mt-3" />
-        <PriceAlertButton
+        {/* (2026-12-06) Χωρίς ειδοποίηση τιμής όταν δεν αγοράζεται (Εξαντλήθηκε / Αναμένεται χωρίς προπαραγγελία) */}
+        {!blocked && <PriceAlertButton
           documentId={item.documentId}
           productName={product.name}
           price={product.price}
@@ -208,7 +209,7 @@ function ProductAddToCart({ product, preorder = null }: {
           isSale={product.is_sale}
           status={product.status}
           className="mt-3"
-        />
+        />}
       </div>
 
       {/* Κινητό: η ειδοποίηση τιμής μέσα στη σελίδα (η κάτω μπάρα έχει ήδη καλάθι + καρδιά) */}
@@ -220,14 +221,14 @@ function ProductAddToCart({ product, preorder = null }: {
             {stepper('md')}
           </div>
         )}
-        <PriceAlertButton
+        {!blocked && <PriceAlertButton
           documentId={item.documentId}
           productName={product.name}
           price={product.price}
           salePrice={product.sale_price}
           isSale={product.is_sale}
           status={product.status}
-        />
+        />}
       </div>
     </>
   )

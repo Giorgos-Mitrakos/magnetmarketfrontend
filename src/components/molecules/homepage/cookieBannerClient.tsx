@@ -3,6 +3,24 @@ import { useEffect, useState } from "react";
 import { getCookie, setCookie } from "cookies-next";
 import { FaCookieBite, FaTimes } from "react-icons/fa";
 import { IoMdInformationCircleOutline } from "react-icons/io";
+import { COOKIE_SETTINGS_EVENT } from "@/components/atoms/CookieSettingsLink";
+
+/**
+ * (2026-12-06) Όταν ο επισκέπτης ανακαλεί τη συγκατάθεση: σβήνουμε τα cookies στατιστικών /
+ * διαφήμισης που έχουν ήδη μπει (Google Analytics, Facebook, Microsoft Clarity).
+ */
+const TRACKING_COOKIE = /^(_ga|_gid|_gat|_gcl|_fbp|_fbc|_clck|_clsk)/;
+function clearTrackingCookies() {
+  const host = window.location.hostname;
+  const domains = ["", host, "." + host, "." + host.replace(/^www\./, "")];
+  document.cookie.split(";").forEach((c) => {
+    const name = c.split("=")[0].trim();
+    if (!TRACKING_COOKIE.test(name)) return;
+    domains.forEach((d) => {
+      document.cookie = `${name}=; Max-Age=0; path=/${d ? `; domain=${d}` : ""}`;
+    });
+  });
+}
 
 export default function CookieBannerClient() {
   // (2026-11-25) Εμφανίζεται ΑΜΕΣΩΣ από το HTML (χωρίς αναμονή JavaScript / fade-in — ως το μεγαλύτερο
@@ -15,6 +33,17 @@ export default function CookieBannerClient() {
   }, []);
   // Μόνο για το κλείσιμο (fade-out)
   const [animate, setAnimate] = useState(true);
+
+  // (2026-12-06) «Ρυθμίσεις cookies» (footer): ξανανοίγει το banner για αλλαγή της επιλογής
+  useEffect(() => {
+    const open = () => {
+      document.documentElement.removeAttribute("data-cc");
+      setAnimate(true);
+      setHidden(false);
+    };
+    window.addEventListener(COOKIE_SETTINGS_EVENT, open);
+    return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, open);
+  }, []);
 
   const updateConsent = (allowed: boolean) => {
     // Facebook Pixel: ξεκινά σε «revoke» (layout.tsx) αν δεν υπάρχει συγκατάθεση
@@ -38,6 +67,7 @@ export default function CookieBannerClient() {
   };
 
   const handleConsent = (allowed: boolean) => {
+    const previous = getCookie("cookie_consent");
     // 1. Set cookie
     setCookie("cookie_consent", String(allowed), {
       maxAge: 60 * 60 * 24 * 365,
@@ -52,6 +82,12 @@ export default function CookieBannerClient() {
     setTimeout(() => setHidden(true), 350);
 
     // 4. Reload page to re-track with new consent (optional but recommended)
+    // (2026-12-06) Ανάκληση (από «Ρυθμίσεις cookies»): σβήνουμε τα cookies στατιστικών και
+    // ξαναφορτώνουμε, ώστε GA / Facebook / Clarity να σταματήσουν αμέσως.
+    if (!allowed && String(previous) === "true") {
+      clearTrackingCookies();
+      setTimeout(() => window.location.reload(), 500);
+    }
     if (allowed) {
       setTimeout(() => {
         window.location.reload();

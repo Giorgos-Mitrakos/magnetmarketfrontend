@@ -10,6 +10,7 @@ import { PreorderPassView } from "@/lib/interfaces/preorder"
 import type { IDeliveryEstimate } from "@/lib/interfaces/product"
 import Stars from "@/components/organisms/reviews/Stars"
 import CompareToggle from "@/components/compare/CompareToggle"
+import AskQuestionButton from "@/components/atoms/AskQuestionButton"
 
 /** (2026-10-22) Δόσεις / δωρεάν μεταφορικά για την τιμή του προϊόντος (από τη σελίδα) */
 export type ProductPerks = {
@@ -119,18 +120,21 @@ const ProductBasicFeatures = ({ product, preorder = null, shortDescriptionHtml =
       {/* Add to Cart Component */}
       <ProductAddToCart product={product} preorder={preorder?.valid ? preorder : null} />
 
-      {/* (2026-10-23) Σύγκριση προϊόντων */}
-      {compare && product.documentId && (
-        <CompareToggle
-          item={{
-            documentId: product.documentId,
-            slug: product.slug,
-            name: product.name,
-            image: product.image?.formats?.thumbnail?.url || product.image?.url || null,
-            category: product.category?.name ?? null,
-          }}
-        />
-      )}
+      {/* (2026-10-23) Σύγκριση προϊόντων · (2026-12-06) + «Έχετε απορία; Ρωτήστε μας» */}
+      <div className="flex flex-wrap items-center gap-2">
+        {compare && product.documentId && (
+          <CompareToggle
+            item={{
+              documentId: product.documentId,
+              slug: product.slug,
+              name: product.name,
+              image: product.image?.formats?.thumbnail?.url || product.image?.url || null,
+              category: product.category?.name ?? null,
+            }}
+          />
+        )}
+        <AskQuestionButton />
+      </div>
     </div>
   )
 }
