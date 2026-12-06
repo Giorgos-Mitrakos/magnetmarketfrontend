@@ -370,6 +370,13 @@ export default async function ProductPage(
       contentUrl: v.url,
     }))
 
+  // (2026-12-06) Search Console: «Καταχωρήσεις εμπόρων» θέλουν εικόνα, «Αποσπάσματα προϊόντων»
+  // θέλουν offers ή αξιολογήσεις. Χωρίς εικόνα → χωρίς offers· χωρίς offers και αξιολογήσεις →
+  // καθόλου Product στα structured data (αλλιώς η Google το μετράει «μη έγκυρο»).
+  const hasOffer = product.status !== 'AskForPrice' && product.price != null && productImages.length > 0
+  const hasReviews = !!data.reviews?.summary.count
+  const includeProduct = hasOffer || hasReviews
+
   const productNode: Product = {
     '@type': 'Product',
     '@id': `${process.env.NEXT_URL}/product/${product.slug}`,
@@ -378,7 +385,7 @@ export default async function ProductPage(
     sku: product.id.toString(),
     mpn: product.mpn || undefined,
     gtin: validGtin(product.barcode),
-    image: productImages,
+    image: productImages.length ? productImages : undefined,
     category: product.category?.name,
     brand: brandNode,
     // (2026-10-23) Video — μόνο όσα έχουν μικρογραφία και ημερομηνία (απαιτούνται από τη Google)
@@ -405,7 +412,7 @@ export default async function ProductPage(
       : undefined,
     // «Ζητήστε τιμή»: χωρίς προσφορά (δεν υπάρχει τιμή πώλησης)
     // (2026-11-19) Και χωρίς τιμή (brand «Ζητήστε τιμή» σε κάθε κατάσταση)
-    offers: product.status === 'AskForPrice' || product.price == null ? undefined : {
+    offers: !hasOffer ? undefined : {
       ...getOfferData(product, storeInfo),
     },
 
@@ -448,9 +455,9 @@ export default async function ProductPage(
     breadcrumb: {
       '@id': `${process.env.NEXT_URL}/product/${product.slug}#breadcrumb`
     },
-    mainEntity: {
+    mainEntity: includeProduct ? {
       '@id': `${process.env.NEXT_URL}/product/${product.slug}`
-    }
+    } : undefined
   }
 
   const structuredData = {
@@ -459,7 +466,7 @@ export default async function ProductPage(
       organizationStructuredData,
       storeStructuredData,
       webPageNode,
-      productNode,
+      ...(includeProduct ? [productNode] : []),
       breadcrumbNode,
     ],
   };
