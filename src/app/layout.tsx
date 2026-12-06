@@ -165,6 +165,9 @@ export default async function RootLayout({
 }) {
   const menuData = await getMenu()
   const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID as string
+  // (2026-12-06) Microsoft Clarity (heatmaps / καταγραφές συνεδριών): CLARITY_PROJECT_ID στο .env
+  // (μπαίνει στο HTML κατά το build, όπως το FACEBOOK_PIXEL). Κενό/άκυρο → δεν φορτώνει τίποτα.
+  const CLARITY_ID = /^[a-z0-9]{6,20}$/i.test(process.env.CLARITY_PROJECT_ID ?? '') ? process.env.CLARITY_PROJECT_ID : ''
 
 
   return (
@@ -325,6 +328,31 @@ export default async function RootLayout({
             `,
           }}
         />
+
+        {/* (2026-12-06) Microsoft Clarity: ΜΟΝΟ με συγκατάθεση cookies («Αποδοχή όλων» — η σελίδα
+            ξαναφορτώνει μετά την αποδοχή, οπότε ξεκινά αμέσως). Όπως το GA, κατεβαίνει 1,5″ μετά το
+            πλήρες φόρτωμα της σελίδας. Το consentv2 δηλώνει στο Clarity ότι υπάρχει συγκατάθεση
+            (απαιτείται για επισκέπτες από ΕΕ). Τα πεδία φορμών κρύβονται από το ίδιο το Clarity. */}
+        {CLARITY_ID ? (
+          <Script
+            id="clarity-deferred"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: `
+                if (/(?:^|;\\s*)cookie_consent=true(?:;|$)/.test(document.cookie)) {
+                  (function(c,l,a,r,i,t,y){
+                    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                    c[a]('consentv2', { ad_Storage: 'granted', analytics_Storage: 'granted' });
+                    (function(fn){var w=window;function go(){setTimeout(function(){(w.requestIdleCallback||function(cb){setTimeout(cb,1)})(fn,{timeout:3000})},1500)}if(document.readyState==='complete')go();else w.addEventListener('load',go,{once:true})})(function(){
+                      t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
+                      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+                    });
+                  })(window, document, 'clarity', 'script', '${CLARITY_ID}');
+                }
+              `,
+            }}
+          />
+        ) : null}
       </body>
     </html>
   )
