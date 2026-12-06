@@ -1,6 +1,7 @@
 'use client'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { memo, useEffect, useState } from 'react';
+import { memo, useEffect, useId, useState } from 'react';
+import { FaChevronDown } from 'react-icons/fa6';
 import { trackFilterUsage } from '@/lib/helpers/advanced-analytics';
 
 interface FilterProps {
@@ -13,6 +14,8 @@ interface FilterProps {
     }[]
     /** Μοναδικά ids όταν το ίδιο φίλτρο εμφανίζεται δύο φορές στη σελίδα (υπολογιστής + κινητό) */
     idPrefix?: string
+    /** (2026-12-06) Ανοιχτό από την αρχή (τα πρώτα φίλτρα) — τα υπόλοιπα κλειστά (accordion) */
+    defaultOpen?: boolean
 }
 
 /** Τιμή φίλτρου όπως μπαίνει στη διεύθυνση (πεζά) */
@@ -52,13 +55,32 @@ const ProductFilter = (props: FilterProps) => {
     }
 
     const prefix = `${props.idPrefix ?? ''}${props.filterBy}`.replace(/\s+/g, '-')
+    // (2026-12-06) Accordion: ανοιχτό αν είναι από τα πρώτα ή έχει ήδη επιλογή
+    const [open, setOpen] = useState(() => !!props.defaultOpen || selectedFilters.length > 0)
+    const panelId = `${prefix}-panel-${useId().replace(/:/g, '')}`
 
     return (
-        <div className="mb-6">
-            <h2 className='text-lg font-semibold text-gray-900 dark:text-slate-100 pb-3 mb-3 border-b border-gray-200 dark:border-slate-600'>
-                {props.title}
+        <div className="border-b border-gray-200 dark:border-slate-600">
+            <h2>
+                <button
+                    type="button"
+                    onClick={() => setOpen(o => !o)}
+                    aria-expanded={open}
+                    aria-controls={panelId}
+                    className="flex w-full items-center justify-between gap-2 py-3 text-left text-base font-semibold text-gray-900 hover:text-siteColors-blue dark:text-slate-100 dark:hover:text-siteColors-lightblue-light"
+                >
+                    <span className="flex items-center gap-2">
+                        {props.title}
+                        {selectedFilters.length > 0 && (
+                            <span className="rounded-full bg-siteColors-blue px-2 py-0.5 text-xs font-semibold text-white">
+                                {selectedFilters.length}
+                            </span>
+                        )}
+                    </span>
+                    <FaChevronDown aria-hidden="true" className={`h-3.5 w-3.5 shrink-0 text-gray-500 transition-transform dark:text-slate-400 ${open ? 'rotate-180' : ''}`} />
+                </button>
             </h2>
-            <div className='max-h-48 overflow-y-auto p-3 scrollbar border border-gray-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 shadow-sm'>
+            <div id={panelId} hidden={!open} className='mb-4 max-h-56 overflow-y-auto p-2 scrollbar border border-gray-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 shadow-sm'>
                 {props.filters.map((filter, i) => {
                     const filterValue = valueOf(filter);
                     const isSelected = selectedFilters.includes(filterValue);

@@ -73,7 +73,7 @@ const Newsletter = () => {
     return (
         <section className="w-full pb-8 md:py-16 bg-white dark:bg-slate-800">
             <div className="w-full max-w-7xl mx-auto px-4 md:px-6">
-                <div className="w-full bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 md:p-10 flex flex-col lg:flex-row items-center justify-between shadow-lg border border-gray-100">
+                <div className="w-full bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 md:p-10 flex flex-col lg:flex-row items-center justify-between shadow-lg border border-gray-100 dark:from-slate-700 dark:to-slate-700 dark:border-slate-600">
                     {/* Text Content - Left Side */}
                     <div className="w-full lg:w-2/5 mb-8 lg:mb-0">
                         <div className="flex items-center mb-4">
@@ -85,7 +85,7 @@ const Newsletter = () => {
                             </h3>
                         </div>
                         <p className="text-lg text-gray-700 mb-2 dark:text-slate-200">
-                            Για να μην χάνεις <span className="font-semibold text-siteColors-pink">καμία προσφορά</span>
+                            Για να μην χάνεις <span className="font-semibold text-siteColors-pink dark:text-siteColors-pink-light">καμία προσφορά</span>
                         </p>
                         <p className="text-gray-600 dark:text-slate-300">
                             Εγγραφείτε για αποκλειστικές προσφορές, εκπτώσεις και νέα προϊόντα.
@@ -107,7 +107,7 @@ const Newsletter = () => {
                                         onChange={formik.handleChange}
                                         onBlur={formik.handleBlur}
                                         value={formik.values.email}
-                                        className="w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-siteColors-blue focus:border-siteColors-blue transition-colors shadow-sm"
+                                        className="w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl bg-white text-gray-900 placeholder:text-gray-500 focus:ring-2 focus:ring-siteColors-blue focus:border-siteColors-blue transition-colors shadow-sm dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400 dark:border-slate-600"
                                         placeholder="Διεύθυνση email"
                                         aria-label="Διεύθυνση email για εγγραφή στο newsletter"
                                     />
@@ -138,7 +138,7 @@ const Newsletter = () => {
                             {formik.touched.email && formik.errors.email ? (
                                 <div className="mt-3 flex items-start">
                                     <FiCheck className="h-4 w-4 text-red-500 mr-2 mt-0.5 flex-shrink-0 dark:text-red-400" />
-                                    <p className='text-sm text-red-600'>{formik.errors.email}</p>
+                                    <p className='text-sm text-red-600 dark:text-red-400'>{formik.errors.email}</p>
                                 </div>
                             ) : submittedEmail ? (
                                 <div className="mt-3 flex items-start bg-green-50 border border-green-200 rounded-lg p-3 dark:bg-green-900/30 dark:border-green-800" role="status">

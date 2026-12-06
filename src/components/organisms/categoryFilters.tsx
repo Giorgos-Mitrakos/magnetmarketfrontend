@@ -2,6 +2,9 @@ import ProductFilter from '../molecules/productFilter';
 import PriceRangeFilter from '../molecules/PriceRangeFilter';
 import { FilterProps } from '@/lib/interfaces/filters';
 
+/** (2026-12-06) Πόσα φίλτρα είναι ανοιχτά από την αρχή — τα υπόλοιπα κλειστά (accordion) */
+const OPEN_FILTERS = 3
+
 export interface CategoryFiltersProps {
     category1: string,
     category2: string | null | undefined,
@@ -22,7 +25,7 @@ const CategoryFilters = ({
 }) => {
 
     return (
-        <div className="mt-6 space-y-6">
+        <div className="mt-6 space-y-2">
 
             {!availableFilters ? (
                 <div className="flex items-center justify-center py-4">
@@ -35,9 +38,11 @@ const CategoryFilters = ({
             ) : (
                 <>
                     <PriceRangeFilter range={priceRange} idPrefix={idPrefix} />
-                    {availableFilters.map(filter => (
+                    {/* (2026-12-06) Accordion: ανοιχτά μόνο τα πρώτα OPEN_FILTERS (και όσα έχουν επιλογή) */}
+                    {availableFilters.map((filter, i) => (
                         <ProductFilter
                             key={filter.title}
+                            defaultOpen={i < OPEN_FILTERS}
                             title={filter.title}
                             filterBy={filter.filterBy}
                             filters={filter.filterValues}

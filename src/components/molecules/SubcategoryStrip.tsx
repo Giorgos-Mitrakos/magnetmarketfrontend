@@ -24,7 +24,7 @@ export default function SubcategoryStrip({ items }: { items: SubcategoryItem[] }
                             href={item.href}
                             className="flex h-full w-28 flex-col items-center gap-2 rounded-xl border border-gray-100 bg-white p-3 text-center shadow-sm transition hover:border-siteColors-blue hover:shadow-md dark:border-slate-700 dark:bg-slate-800 sm:w-32"
                         >
-                            <span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-slate-50 dark:bg-slate-700">
+                            <span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-slate-100 dark:ring-0">
                                 {item.imageUrl ? (
                                     <Image src={item.imageUrl} alt="" width={56} height={56} className="h-full w-full object-contain p-1" />
                                 ) : (
