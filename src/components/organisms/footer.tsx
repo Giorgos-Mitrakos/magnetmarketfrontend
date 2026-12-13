@@ -138,6 +138,15 @@ const Footer = async () => {
         </div>
 
         <EpayIcons />
+        {/* (2026-12-13) Κουμπί υπαναχώρησης (άρθρο 3ζα ν. 2251/1994) — μόνιμα ορατό σε κάθε σελίδα */}
+        <div className="text-center pt-6">
+          <Link
+            href="/withdrawal"
+            className="inline-block rounded-lg border-2 border-white px-5 py-2.5 font-bold text-white hover:bg-white hover:text-siteColors-purple transition-colors"
+          >
+            Πατήστε εδώ για υπαναχώρηση
+          </Link>
+        </div>
         {/* (2026-12-06) Αλλαγή / ανάκληση συγκατάθεσης cookies */}
         <div className="text-center text-sm pt-4 pb-3">
           <CookieSettingsLink className="font-medium text-white underline decoration-white/60 hover:decoration-white" />

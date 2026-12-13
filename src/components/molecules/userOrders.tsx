@@ -67,6 +67,8 @@ const fmtDate = (s?: string | null) =>
 const unit = (p: OrderLine) => (p.sale_price || p.price)
 
 const STOPPED = ['cancelled', 'refunded', 'failed']
+/** (2026-12-13) Χωρίς σύνδεσμο υπαναχώρησης: δεν ολοκληρώθηκε / ακυρώθηκε / επεστράφη ήδη */
+const NO_WITHDRAWAL = ['draft', 'failed', 'cancelled', 'refunded']
 
 const BADGE: Record<string, string> = {
     pending: 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200',
@@ -205,6 +207,18 @@ function OrderCard({ order }: { order: Order }) {
                         <Progress order={order} />
                     </div>
                 )}
+
+                {/* (2026-12-13) Κουμπί υπαναχώρησης — συμπληρώνει αυτόματα την παραγγελία */}
+                {!NO_WITHDRAWAL.includes(code) && (
+                    <div className="mt-3 text-right">
+                        <Link
+                            href={`/withdrawal?order=${encodeURIComponent(order.id)}`}
+                            className="inline-block text-sm font-semibold text-red-700 underline hover:text-red-800 dark:text-red-300 dark:hover:text-red-200"
+                        >
+                            Πατήστε εδώ για υπαναχώρηση
+                        </Link>
+                    </div>
+                )}
             </div>
 
             {/* Χρήσιμα χωρίς άνοιγμα: παρακολούθηση / κατάθεση */}
@@ -288,6 +302,7 @@ function OrderCard({ order }: { order: Order }) {
 
                     <p className="text-sm text-gray-500 dark:text-gray-400">
                         Για αλλαγή ή ακύρωση της παραγγελίας επικοινωνήστε μαζί μας αναφέροντας τον αριθμό #{order.id}.
+                        Για υπαναχώρηση (επιστροφή εντός 14 ημερών) χρησιμοποιήστε το «Πατήστε εδώ για υπαναχώρηση».
                     </p>
                 </div>
             )}
