@@ -65,32 +65,40 @@ const nextConfig = {
     // - X-Content-Type-Options: ο browser δεν «μαντεύει» τύπο αρχείου
     // - Referrer-Policy: σε άλλα sites πηγαίνει μόνο το https://magnetmarket.gr, όχι ολόκληρη η διεύθυνση
     // - Permissions-Policy: κλειστά κάμερα / μικρόφωνο / τοποθεσία (δεν τα χρησιμοποιεί το site)
-    // Το Content-Security-Policy ΔΕΝ μπαίνει εδώ: θέλει λίστα με όλα τα scripts τρίτων
-    // (Google, Facebook, BestPrice, τράπεζα) και, αν λείπει ένα, σπάει λειτουργία.
+    // - Content-Security-Policy: ποια scripts/εικόνες/συνδέσεις επιτρέπονται (βλ. παρακάτω) —
+    //   αν προστεθεί νέο εξωτερικό script (π.χ. νέα τράπεζα), πρέπει να μπει στη λίστα.
     const security = [
       { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
       { key: 'X-Content-Type-Options', value: 'nosniff' },
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-      { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()' },
+      // (2026-12-07) Χωρίς browsing-topics: ο Chrome το έχει καταργήσει και έβγαζε προειδοποίηση στην κονσόλα
+      { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
     ]
-    // (2026-11-25) Content-Security-Policy σε «μόνο αναφορά»: ΔΕΝ μπλοκάρει τίποτα, οι browsers
-    // στέλνουν ό,τι θα μπλόκαρε στο /api/csp-report → αρχείο csp-reports.log στον server.
-    // Μετά τον έλεγχο (~09/12): συμπλήρωση της λίστας και αλλαγή σε 'Content-Security-Policy'.
+    // (2026-12-13) Content-Security-Policy ΕΝΕΡΓΟ (ήταν «μόνο αναφορά» από 25/11).
+    // Η λίστα συμπληρώθηκε από τις αναφορές 2,5 εβδομάδων (csp-reports.log):
+    // - Google Analytics 4 / Google signals: stats.g.doubleclick.net, analytics.google.com,
+    //   www.google.com / .gr / .com.cy (pixel κοινού — οι άλλες χώρες σπάνιες, απλώς δεν μετρώνται)
+    // - Meta: εικόνες από connect.facebook.net, φόρμα fallback προς www.facebook.com,
+    //   «API μετατροπών με το Meta» σε Google Cloud Run (*.a.run.app — αλλάζει όνομα, π.χ. mpc-prod-23 / mpc2-prod-26)
+    // - Εικόνες μέσα στις περιγραφές προϊόντων από τους προμηθευτές (δεκάδες sites) → img-src https:
+    // ΔΕΝ προστέθηκαν (επεκτάσεις browser / σκουπίδια): eval, wasm-eval, *.on.aws, simplycodes,
+    //   aitopia, «https://category».
+    // Οι παραβιάσεις συνεχίζουν να γράφονται στο csp-reports.log (report-uri).
     const csp = [
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://scripts.bestprice.gr https://360.bestprice.gr https://apis.google.com https://www.clarity.ms https://*.clarity.ms",
       "style-src 'self' 'unsafe-inline'",
-      `img-src 'self' data: blob: ${apiUrl.origin} https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com https://*.bestprice.gr https://i.ytimg.com https://*.google.com https://*.gstatic.com https://*.clarity.ms https://c.bing.com`,
-      "font-src 'self' data:",
-      `connect-src 'self' ${apiUrl.origin} https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net https://*.bestprice.gr https://*.clarity.ms`,
+      `img-src 'self' data: blob: https: ${apiUrl.origin}`,
+      "font-src 'self' data: https://fonts.gstatic.com",
+      `connect-src 'self' data: ${apiUrl.origin} https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://stats.g.doubleclick.net https://www.google.com https://www.google.gr https://www.google.com.cy https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net https://*.a.run.app https://*.bestprice.gr https://*.clarity.ms`,
       "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://www.facebook.com https://www.googletagmanager.com https://*.google.com https://*.bestprice.gr",
-      "form-action 'self' https://paycenter.piraeusbank.gr",
-      "frame-ancestors 'self'",
+      "form-action 'self' https://paycenter.piraeusbank.gr https://www.facebook.com",
+      "frame-ancestors 'self' https://magnetmarket.gr https://www.magnetmarket.gr",
       "base-uri 'self'",
       "object-src 'none'",
       'report-uri /api/csp-report',
     ].join('; ')
-    security.push({ key: 'Content-Security-Policy-Report-Only', value: csp })
+    security.push({ key: 'Content-Security-Policy', value: csp })
 
     const noindex = process.env.SITE_NOINDEX === 'true'
       ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]
