@@ -101,10 +101,17 @@ const authOptions: AuthOptions = {
 
       return Promise.resolve(token);
     },
-    async session({ session, token, user }) {
-
-      // Send properties to the client, like an access_token from a provider.
-      session.user = token as any;
+    async session({ session, token }) {
+      // (2026-12-14) Ασφάλεια: στον browser (useSession / /api/auth/session) πηγαίνουν
+      // ΜΟΝΟ id, όνομα, email. Το JWT του Strapi μένει στο κρυπτογραφημένο httpOnly
+      // cookie του next-auth και διαβάζεται μόνο στον server (lib/helpers/accountSession.ts).
+      // Πριν έφευγε ολόκληρο το token (με το jwt) — ένα XSS θα μπορούσε να το κλέψει
+      // και να μπαίνει στον λογαριασμό του πελάτη για 30 ημέρες.
+      session.user = {
+        id: (token as any).id ?? token.sub ?? null,
+        name: token.name ?? null,
+        email: token.email ?? null,
+      } as any;
 
       return Promise.resolve(session);
     }
@@ -116,4 +123,4 @@ const authOptions: AuthOptions = {
 
 const  getSession = () => getServerSession(authOptions)
 
-export { authOptions, getSession }
+export { authOptions, getSession }

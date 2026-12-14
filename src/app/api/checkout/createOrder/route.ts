@@ -9,7 +9,7 @@
 // «Αποτυχία») το γράφει ΜΟΝΟ ο server, εδώ.
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { getSession } from "@/app/api/auth/[...nextauth]/options";
+import { sessionJwt } from "@/lib/helpers/accountSession";
 import { buildOrderPayload } from "@/lib/helpers/checkoutPayload";
 import { ICheckoutState } from "@/lib/interfaces/shipping";
 import { publicErrorMessage, storefrontFetch } from "@/lib/helpers/storefrontApi";
@@ -21,13 +21,8 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ status: "fail", message: "Το καλάθι είναι άδειο", orderId: null })
         }
 
-        let jwt: string | null = null
-        try {
-            const session: any = await getSession()
-            jwt = session?.user?.jwt ?? null
-        } catch {
-            jwt = null
-        }
+        // JWT του συνδεδεμένου πελάτη — μόνο από το cookie του next-auth, στον server
+        const jwt = await sessionJwt()
 
         // Προηγούμενη παραγγελία αυτού του browser (για νέα προσπάθεια πληρωμής
         // με κάρτα: συνεχίζει την ίδια παραγγελία αντί να φτιάξει νέα)

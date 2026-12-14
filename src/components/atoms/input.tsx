@@ -22,6 +22,8 @@ interface ICustomInput {
     maxLength?: number
     /** Βοηθητικό κείμενο κάτω από το πεδίο */
     hint?: string
+    /** (2026-12-14) Κλειδωμένο πεδίο (π.χ. στοιχεία τιμολογίου από την ΑΑΔΕ) */
+    readOnly?: boolean
 }
 
 const CustomInput = (props: ICustomInput) => {
@@ -35,9 +37,9 @@ const CustomInput = (props: ICustomInput) => {
             <label htmlFor={props.id} className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-2">
                 {props.label}
             </label>
-            <div className={`h-min w-full relative rounded-lg border border-1 bg-white appearance-none ${hasError ? 'border-red-400' : 'border-gray-300'} dark:bg-slate-800 dark:border-slate-600`}>
+            <div className={`h-min w-full relative rounded-lg border border-1 appearance-none ${props.readOnly ? 'bg-gray-100 dark:bg-slate-700' : 'bg-white dark:bg-slate-800'} ${hasError ? 'border-red-400' : 'border-gray-300'} dark:border-slate-600`}>
                 <input
-                    className='block rounded-lg px-2.5 pb-2.5 pt-3 w-full text-sm text-slate-900 dark:text-slate-200 bg-transparent dark:bg-slate-600 focus:outline-none focus:ring-0 peer focus:ring-blue-500 focus:border-blue-500'
+                    className={`block rounded-lg px-2.5 pb-2.5 pt-3 w-full text-sm text-slate-900 dark:text-slate-200 bg-transparent focus:outline-none focus:ring-0 peer focus:ring-blue-500 focus:border-blue-500 ${props.readOnly ? 'cursor-default dark:bg-slate-700' : 'dark:bg-slate-600'}`}
                     aria-label={props.aria_label}
                     aria-invalid={hasError || undefined}
                     aria-describedby={describedBy}
@@ -51,6 +53,8 @@ const CustomInput = (props: ICustomInput) => {
                     onChange={props.onChange}
                     onBlur={props.onBlur}
                     value={props.value}
+                    readOnly={props.readOnly}
+                    aria-readonly={props.readOnly || undefined}
                 />
             </div>
             {props.hint && !hasError && <small id={hintId} className="mt-1 block text-xs text-slate-500 dark:text-slate-400">{props.hint}</small>}

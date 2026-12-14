@@ -38,7 +38,7 @@ const LoadingSpinner = ({ text = 'Φόρτωση...' }: { text?: string }) => (
   </div>
 )
 
-function ProfileTab({ jwt }: { jwt: string }) {
+function ProfileTab() {
   const { data, loading, error, mutate } = useAccount<any>('profile')
 
   if (loading) return <LoadingSpinner text="Φόρτωση στοιχείων..." />
@@ -58,7 +58,6 @@ function ProfileTab({ jwt }: { jwt: string }) {
         userInfo={data.user.info}
         billingAddress={data.user.billing_address}
         shippingAddress={data.user.shipping_address}
-        jwt={jwt}
         onSaved={() => mutate()}
       />
       <ChangePassword />
@@ -125,7 +124,8 @@ export default function Account() {
     )
   }
 
-  const jwt = (session.user as any)?.jwt as string
+  // (2026-12-14) Το JWT δεν υπάρχει πια στο session του browser — οι κλήσεις του
+  // λογαριασμού γίνονται μέσω /api/account/* (ο server το διαβάζει από το cookie)
   const email = session.user?.email
 
   return (
@@ -206,8 +206,8 @@ export default function Account() {
 
           <section className="flex-1 min-w-0">
             <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 sm:p-6">
-              {active === 'profile' && <ProfileTab jwt={jwt} />}
-              {active === 'orders' && <UserOrders jwt={jwt} />}
+              {active === 'profile' && <ProfileTab />}
+              {active === 'orders' && <UserOrders />}
               {active === 'wishlist' && (
                 <>
                   <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4">Αγαπημένα & ειδοποιήσεις</h2>

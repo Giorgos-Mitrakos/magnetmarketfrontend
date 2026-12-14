@@ -12,7 +12,7 @@ import GeoCombobox from '@/components/atoms/GeoCombobox'
 import * as Yup from 'yup'
 import Radio from "../atoms/radio"
 import CustomInput from "../atoms/input"
-import { forwardRef, useImperativeHandle, useCallback, useEffect } from "react"
+import { forwardRef, useImperativeHandle, useCallback, useEffect, useState } from "react"
 import { useGeo } from "@/hooks/useGeo"
 import { useCheckout } from "@/context/checkout"
 import { ICountries, ICustomerInfo, IRegionPostals, IRegions, IStates } from "@/lib/interfaces/addresses"
@@ -61,7 +61,7 @@ const isZip = (v?: string) => /^\d{5}$/.test(compact(v))
 
 /** Σειρά των πεδίων στη φόρμα — για τη μετάβαση στο πρώτο λάθος */
 const FIELD_ORDER = [
-    'email', 'companyName', 'businessActivity', 'afm', 'doy', 'firstname', 'lastname', 'street',
+    'email', 'afm', 'companyName', 'businessActivity', 'doy', 'firstname', 'lastname', 'street',
     'country', 'state', 'city', 'zipCode', 'telephone', 'mobilePhone',
     'ship_firstname', 'ship_lastname', 'ship_street', 'ship_country', 'ship_state', 'ship_city',
     'ship_zipCode', 'ship_telephone', 'ship_mobilePhone',
@@ -98,6 +98,8 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
         companyName: props.user?.billing_address?.companyName || checkout.addresses.billing.companyName,
         businessActivity: props.user?.billing_address?.businessActivity || checkout.addresses.billing.businessActivity,
         isInvoice: checkout.addresses.billing.isInvoice || false,
+        // (2026-12-14) Κατάσταση ελέγχου του Α.Φ.Μ. στην ΑΑΔΕ (μόνο για τον έλεγχο της φόρμας)
+        aadeStatus: '',
         deliveryNotes: checkout.addresses.deliveryNotes,
         different_shipping: checkout.addresses.different_shipping || false,
         ship_firstname: props.user?.shipping_address?.firstname || checkout.addresses.shipping.firstname,
@@ -123,14 +125,9 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
             zipCode: Yup.string().required('*Yποχρεωτικό πεδίο!').test('zip', ZIP_MSG, (v) => !v || isZip(v)),
             telephone: Yup.string().notRequired().test('phone', PHONE_MSG, (v) => !v || isPhone(v)),
             mobilePhone: Yup.string().required('*Yποχρεωτικό πεδίο!').test('mobile', MOBILE_MSG, (v) => !v || isMobile(v)),
-            firstname: Yup.string().when("isInvoice", {
-                is: false,
-                then: (schema) => schema.required('*Τό Όνομα είναι υποχρεωτικό πεδίο!')
-            }),
-            lastname: Yup.string().when("isInvoice", {
-                is: false,
-                then: (schema) => schema.required('*Τό Επίθετο είναι υποχρεωτικό πεδίο!')
-            }),
+            // (2026-12-14) Και στο τιμολόγιο (υπεύθυνος επικοινωνίας / παραλήπτης) — το Strapi τα ζητά πάντα
+            firstname: Yup.string().required('*Τό Όνομα είναι υποχρεωτικό πεδίο!'),
+            lastname: Yup.string().required('*Τό Επίθετο είναι υποχρεωτικό πεδίο!'),
             companyName: Yup.string().when("isInvoice", {
                 is: true,
                 then: (schema) => schema.required('*Η επωνυμία της εταιρίας είναι υποχρεωτικό πεδίο!')
@@ -144,6 +141,13 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
                 then: (schema) => schema
                     .required('*Τό Α.Φ.Μ. της εταιρίας είναι υποχρεωτικό πεδίο!')
                     .test('afm', 'Μη έγκυρο Α.Φ.Μ. — ελέγξτε τα 9 ψηφία', (v) => !v || isValidAfm(v))
+                    // (2026-12-14) Έλεγχος στην ΑΑΔΕ: σε εξέλιξη / ανενεργό Α.Φ.Μ. → όχι συνέχεια
+                    .test('aade', '', function () {
+                        const st = (this.parent as { aadeStatus?: string }).aadeStatus
+                        if (st === 'loading') return this.createError({ message: 'Περιμένετε να ολοκληρωθεί ο έλεγχος του Α.Φ.Μ. στην ΑΑΔΕ…' })
+                        if (st === 'inactive') return this.createError({ message: 'Το Α.Φ.Μ. είναι ανενεργό στην ΑΑΔΕ — δεν μπορεί να εκδοθεί τιμολόγιο' })
+                        return true
+                    })
             }),
             doy: Yup.string().when("isInvoice", {
                 is: true,
@@ -292,17 +296,59 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
         if (!isInvoiceValue && hasArticle45) dispatch({ type: 'SET_ARTICLE_45', payload: null })
     }, [isInvoiceValue, hasArticle45, dispatch])
 
-    // (2026-11-26) Στοιχεία από την ΑΑΔΕ: επωνυμία / Δ.Ο.Υ. / δραστηριότητα αντικαθίστανται,
-    // η οδός μόνο αν είναι κενή. Νομός / πόλη / Τ.Κ. μένουν στον πελάτη (υπόδειξη στο μήνυμα).
+    // (2026-12-14) Στοιχεία τιμολογίου ΜΟΝΟ από την ΑΑΔΕ: επωνυμία / Δ.Ο.Υ. / δραστηριότητα / οδός
+    // και Νομός / Πόλη / Τ.Κ. (αντιστοιχισμένα στις λίστες μας) αντικαθιστούν ό,τι υπήρχε και
+    // κλειδώνουν. Αν η ΑΑΔΕ δεν απαντά / δεν βρει το Α.Φ.Μ. → χειροκίνητη συμπλήρωση.
+    const [aade, setAade] = useState<AadeBusiness | null>(null)
     const onAadeResult = useCallback((b: AadeBusiness) => {
+        setAade(b)
+        setFieldValue('aadeStatus', b.status)
+        if (b.status !== 'ok') return
         if (b.name) setFieldValue('companyName', b.name)
         if (b.doy) setFieldValue('doy', b.doy)
         if (b.businessActivity) setFieldValue('businessActivity', b.businessActivity)
-        if (b.street && !String(formik.values.street ?? '').trim()) setFieldValue('street', b.street)
-    }, [setFieldValue, formik.values.street])
+        if (b.street) setFieldValue('street', b.street)
+        if (b.address) {
+            setFieldValue('state', b.address.state)
+            setFieldValue('city', b.address.city)
+            setFieldValue('zipCode', b.address.zipCode)
+        }
+    }, [setFieldValue])
 
     const afmValid = isValidAfm(formik.values.afm)
     const afmNormalized = normalizeAfm(formik.values.afm)
+
+    // Άλλαξε το Α.Φ.Μ. μετά από επιτυχή άντληση → φεύγουν τα στοιχεία της προηγούμενης επιχείρησης
+    useEffect(() => {
+        if (!aade || aade.afm === afmNormalized) return
+        if (aade.status === 'ok') {
+            if (aade.name) setFieldValue('companyName', '')
+            if (aade.doy) setFieldValue('doy', '')
+            if (aade.businessActivity) setFieldValue('businessActivity', '')
+            if (aade.street) setFieldValue('street', '')
+            if (aade.address) {
+                setFieldValue('state', '')
+                setFieldValue('city', '')
+                setFieldValue('zipCode', '')
+            }
+        }
+        setAade(null)
+        setFieldValue('aadeStatus', '')
+    }, [aade, afmNormalized, setFieldValue])
+
+    const isInvoice = !!formik.values.isInvoice
+    const aadeOk = isInvoice && aade?.status === 'ok' && aade.afm === afmNormalized
+    const locked = {
+        companyName: aadeOk && !!aade?.name,
+        doy: aadeOk && !!aade?.doy,
+        businessActivity: aadeOk && !!aade?.businessActivity,
+        street: aadeOk && !!aade?.street,
+        address: aadeOk && !!aade?.address,
+    }
+    // Επωνυμία / Δ.Ο.Υ. / δραστηριότητα εμφανίζονται μετά τον έλεγχο (κλειδωμένα ή για χειροκίνητη συμπλήρωση)
+    const showCompanyFields = isInvoice && !!aade && aade.afm === afmNormalized
+        && ['ok', 'not_found', 'unavailable', 'limited'].includes(aade.status)
+    const LOCK_HINT = 'Από την ΑΑΔΕ'
 
     const differentShippingValue = formik.values.different_shipping
     const onDifferentAddressChange = useCallback(() => {
@@ -363,37 +409,15 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
                     <h3 className='text-lg font-semibold text-gray-900 dark:text-slate-200 pb-2 border-b border-gray-200 dark:border-slate-700'>
                         Διεύθυνση
                     </h3>
+                    {(locked.street || locked.address) && (
+                        <p className="-mt-2 text-sm text-slate-600 dark:text-slate-300">
+                            Στο τιμολόγιο η διεύθυνση είναι η έδρα της επιχείρησης όπως τη δίνει η ΑΑΔΕ. Για παράδοση
+                            σε άλλο σημείο, επιλέξτε παρακάτω «Θέλω να παραλάβω σε άλλη διεύθυνση».
+                        </p>
+                    )}
                     
                     {formik.values.isInvoice ? (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div className="md:col-span-2">
-                                <CustomInput
-                                    aria_label="Φόρμα εισαγωγής Όνοματος Εταιρίας"
-                                    type="text"
-                                    id='companyName'
-                                    name='companyName'
-                                    autoComplete="organization"
-                                    onChange={formik.handleChange}
-                                    onBlur={formik.handleBlur}
-                                    value={formik.values.companyName}
-                                    label='Όνομα Εταιρίας*'
-                                    error={formik.touched.companyName ? formik.errors.companyName : undefined}
-                                />
-                            </div>
-                            <div className="md:col-span-2">
-                                <CustomInput
-                                    aria_label="Φόρμα εισαγωγής Δραστηριότητας Εταιρίας"
-                                    type="text"
-                                    id='businessActivity'
-                                    name='businessActivity'
-                                    autoComplete="off"
-                                    onChange={formik.handleChange}
-                                    onBlur={formik.handleBlur}
-                                    value={formik.values.businessActivity}
-                                    label='Δραστηριότητα*'
-                                    error={formik.touched.businessActivity ? formik.errors.businessActivity : undefined}
-                                />
-                            </div>
                             <div>
                                 <CustomInput
                                     aria_label="Φόρμα εισαγωγής Α.Φ.Μ."
@@ -410,24 +434,92 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
                                     error={formik.touched.afm ? formik.errors.afm : undefined}
                                 />
                             </div>
-                            <div>
-                                <CustomInput
-                                    aria_label="Φόρμα εισαγωγής Δ.Ο.Υ."
-                                    type="text"
-                                    id='doy'
-                                    name='doy'
-                                    autoComplete="off"
-                                    onChange={formik.handleChange}
-                                    onBlur={formik.handleBlur}
-                                    value={formik.values.doy}
-                                    label='Δ.Ο.Υ.*'
-                                    error={formik.touched.doy ? formik.errors.doy : undefined}
-                                />
+                            <div className="md:col-span-2 -mt-3">
+                                <AadeLookupButton afm={afmNormalized} valid={afmValid} onResult={onAadeResult} />
                             </div>
-                            <div className="md:col-span-2">
-                                <AadeLookupButton afm={afmNormalized} disabled={!afmValid} onResult={onAadeResult} />
+                            {showCompanyFields && (
+                                <>
+                                    <div className="md:col-span-2">
+                                        <CustomInput
+                                            aria_label="Φόρμα εισαγωγής Όνοματος Εταιρίας"
+                                            type="text"
+                                            id='companyName'
+                                            name='companyName'
+                                            autoComplete="organization"
+                                            onChange={formik.handleChange}
+                                            onBlur={formik.handleBlur}
+                                            value={formik.values.companyName}
+                                            label='Επωνυμία*'
+                                            readOnly={locked.companyName}
+                                            hint={locked.companyName ? LOCK_HINT : undefined}
+                                            error={formik.touched.companyName ? formik.errors.companyName : undefined}
+                                        />
+                                    </div>
+                                    <div className="md:col-span-2">
+                                        <CustomInput
+                                            aria_label="Φόρμα εισαγωγής Δραστηριότητας Εταιρίας"
+                                            type="text"
+                                            id='businessActivity'
+                                            name='businessActivity'
+                                            autoComplete="off"
+                                            onChange={formik.handleChange}
+                                            onBlur={formik.handleBlur}
+                                            value={formik.values.businessActivity}
+                                            label='Δραστηριότητα*'
+                                            readOnly={locked.businessActivity}
+                                            hint={locked.businessActivity ? LOCK_HINT : undefined}
+                                            error={formik.touched.businessActivity ? formik.errors.businessActivity : undefined}
+                                        />
+                                    </div>
+                                    <div>
+                                        <CustomInput
+                                            aria_label="Φόρμα εισαγωγής Δ.Ο.Υ."
+                                            type="text"
+                                            id='doy'
+                                            name='doy'
+                                            autoComplete="off"
+                                            onChange={formik.handleChange}
+                                            onBlur={formik.handleBlur}
+                                            value={formik.values.doy}
+                                            label='Δ.Ο.Υ.*'
+                                            readOnly={locked.doy}
+                                            hint={locked.doy ? LOCK_HINT : undefined}
+                                            error={formik.touched.doy ? formik.errors.doy : undefined}
+                                        />
+                                    </div>
+                                </>
+                            )}
+                            <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <CustomInput
+                                        aria_label="Φόρμα εισαγωγής ονόματος υπευθύνου"
+                                        type="text"
+                                        id='firstname'
+                                        name='firstname'
+                                        autoComplete="given-name"
+                                        onChange={formik.handleChange}
+                                        onBlur={formik.handleBlur}
+                                        value={formik.values.firstname}
+                                        label='Όνομα υπευθύνου*'
+                                        error={formik.touched.firstname ? formik.errors.firstname : undefined}
+                                    />
+                                </div>
+                                <div>
+                                    <CustomInput
+                                        aria_label="Φόρμα εισαγωγής επιθέτου υπευθύνου"
+                                        type="text"
+                                        id='lastname'
+                                        name='lastname'
+                                        autoComplete="family-name"
+                                        onChange={formik.handleChange}
+                                        onBlur={formik.handleBlur}
+                                        value={formik.values.lastname}
+                                        label='Επώνυμο υπευθύνου*'
+                                        error={formik.touched.lastname ? formik.errors.lastname : undefined}
+                                    />
+                                </div>
                             </div>
-                            {afmValid && <Article45Section afm={afmNormalized} />}
+                            {afmValid && aade?.status !== 'inactive' && <Article45Section afm={afmNormalized} />}
                         </div>
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -475,6 +567,8 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
                                 onBlur={formik.handleBlur}
                                 value={formik.values.street}
                                 label='Οδός*'
+                                readOnly={isInvoice && locked.street}
+                                hint={isInvoice && locked.street ? `${LOCK_HINT} (έδρα επιχείρησης)` : undefined}
                                 error={formik.touched.street ? formik.errors.street : undefined}
                             />
                         </div>
@@ -517,6 +611,7 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
                                 loading={loadingState}
                                 onSelect={(v) => selectState(v, false)}
                                 onBlur={formik.handleBlur}
+                                disabled={locked.address}
                                 invalid={!!(formik.errors.state && formik.touched.state)}
                                 inputClassName="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-slate-700 dark:border-slate-600 dark:text-white transition-colors"
                             />
@@ -538,6 +633,7 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
                                 loading={loadingRegions}
                                 onSelect={(v) => selectCity(v, false)}
                                 onBlur={formik.handleBlur}
+                                disabled={locked.address}
                                 invalid={!!(formik.errors.city && formik.touched.city)}
                                 inputClassName="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-slate-700 dark:border-slate-600 dark:text-white transition-colors"
                             />
@@ -559,16 +655,17 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
                                 autoComplete="postal-code"
                                 inputMode="numeric"
                                 maxLength={6}
+                                readOnly={locked.address}
                                 aria-invalid={!!(formik.errors.zipCode && formik.touched.zipCode) || undefined}
-                                className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-slate-700 dark:border-slate-600 dark:text-white transition-colors"
+                                className={`w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-slate-700 dark:border-slate-600 dark:text-white transition-colors ${locked.address ? 'bg-gray-100 opacity-60 cursor-default' : ''}`}
                                 placeholder="Εισάγετε Τ.Κ."
                             />
-                            <PostalSuggestions
+                            {!locked.address && <PostalSuggestions
                                 inputId="zipCode"
                                 codes={postals?.regions?.data[0]?.attributes.postal_codes.data.map(p => p.attributes.postal.toString()) ?? []}
                                 value={formik.values.zipCode}
                                 onPick={(c) => formik.setFieldValue('zipCode', c)}
-                            />
+                            />}
                             {formik.errors.zipCode && formik.touched.zipCode && (
                                 <small className="text-sm text-red-500 mt-1 block dark:text-red-400">{formik.errors.zipCode}</small>
                             )}
