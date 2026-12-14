@@ -81,7 +81,8 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
 
     const countries = countriesData as ICountries
 
-    const initialValues: ICustomerInfo = {
+    // (2026-12-14) + aadeStatus: μόνο για τον έλεγχο της φόρμας, δεν αποθηκεύεται
+    const initialValues: ICustomerInfo & { aadeStatus: string } = {
         id: props.user?.info.id || "",
         email: props.user?.info.email || checkout.addresses.billing.email,
         firstname: props.user?.billing_address?.firstname || checkout.addresses.billing.firstname,
