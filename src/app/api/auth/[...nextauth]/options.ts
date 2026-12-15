@@ -2,6 +2,7 @@
 import { AuthOptions, DefaultUser, getServerSession } from 'next-auth'
 import GoogleProvider from "next-auth/providers/google";
 import CredentialsProvider from "next-auth/providers/credentials"
+import { storefrontFetch } from "@/lib/helpers/storefrontApi"
 
 declare module "next-auth" {
   interface User extends DefaultUser {
@@ -74,36 +75,38 @@ const authOptions: AuthOptions = {
     // encryption: true,
   },
   callbacks: {
+    // (2026-12-15) Σύνδεση με Google → JWT του Strapi από το /storefront/auth/google
+    // (το παλιό /api/auth/google/callback?access_token= δεν δουλεύει στο Strapi 5.6x).
+    // Αν αποτύχει, η σύνδεση ΔΕΝ ολοκληρώνεται: επιστροφή στη φόρμα με μήνυμα.
+    async signIn({ user, account }) {
+      if (!account || account.provider === 'credentials') return true;
+      if (account.provider !== 'google') return '/login?error=Callback';
+      try {
+        const data: any = await storefrontFetch('/storefront/auth/google', {
+          method: 'POST',
+          body: { idToken: account.id_token, clientId: process.env.GOOGLE_CLIENT_ID },
+        });
+        if (!data?.jwt || !data?.user?.id) throw new Error('χωρίς JWT στην απάντηση');
+        (user as any).strapiJwt = data.jwt;
+        (user as any).strapiId = data.user.id;
+        (user as any).strapiUsername = data.user.username;
+        return true;
+      } catch (error: any) {
+        const message = String(error?.message ?? error);
+        console.error(`[auth] google: αποτυχία σύνδεσης στο Strapi (HTTP ${error?.status ?? '—'}) — ${message}`);
+        if (/already taken/i.test(message)) return '/login?error=OAuthAccountNotLinked';
+        if (/AccountBlocked/i.test(message)) return '/login?error=AccountBlocked';
+        return '/login?error=Callback';
+      }
+    },
     async jwt({ token, user, account, profile, session }) {
       const isSignIn = user ? true : false;
 
+      // (2026-12-15) Google: το JWT του Strapi το πήρε ήδη το callbacks.signIn (στο user)
       if (isSignIn && account && account.provider !== "credentials") {
-        // (2026-12-15) Χωρίς JWT του Strapi η σύνδεση ΔΕΝ ολοκληρώνεται: πριν το λάθος
-        // καταπινόταν και ο πελάτης έμενε «συνδεδεμένος» χωρίς να φορτώνει τίποτα.
-        let data: any = null;
-        let status = 0;
-        try {
-          const public_url = process.env.NEXT_PUBLIC_API_URL;
-          const response = await fetch(
-            `${public_url}/api/auth/${account.provider}/callback?access_token=${encodeURIComponent(String(account?.access_token ?? ''))}`,
-            { cache: 'no-store' }
-          );
-          status = response.status;
-          data = await response.json().catch(() => null);
-        } catch (error: any) {
-          console.error(`[auth] ${account.provider}: το Strapi δεν απάντησε —`, error?.message ?? error);
-        }
-        if (!data?.jwt || !data?.user?.id) {
-          // Μόνο κωδικός / μήνυμα λάθους του Strapi — ποτέ tokens
-          console.error(
-            `[auth] ${account.provider}: χωρίς JWT από το Strapi (HTTP ${status}) —`,
-            data?.error?.message ?? data?.message ?? 'χωρίς μήνυμα'
-          );
-          throw new Error('StrapiLoginFailed');
-        }
-        token.jwt = data.jwt;
-        token.id = data.user.id;
-        if (data.user.username && !token.name) token.name = data.user.username;
+        token.jwt = (user as any)?.strapiJwt;
+        token.id = (user as any)?.strapiId;
+        if ((user as any)?.strapiUsername && !token.name) token.name = (user as any).strapiUsername;
       }
 
       if (account && account.provider === 'credentials') {
