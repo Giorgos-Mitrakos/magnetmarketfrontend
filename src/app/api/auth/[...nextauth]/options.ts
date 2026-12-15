@@ -78,25 +78,45 @@ const authOptions: AuthOptions = {
       const isSignIn = user ? true : false;
 
       if (isSignIn && account && account.provider !== "credentials") {
+        // (2026-12-15) Χωρίς JWT του Strapi η σύνδεση ΔΕΝ ολοκληρώνεται: πριν το λάθος
+        // καταπινόταν και ο πελάτης έμενε «συνδεδεμένος» χωρίς να φορτώνει τίποτα.
+        let data: any = null;
+        let status = 0;
         try {
-          // console.log("Google Account >>>>>>>>>>>>>> ", account);
           const public_url = process.env.NEXT_PUBLIC_API_URL;
           const response = await fetch(
-            `${public_url}/api/auth/${account.provider}/callback?access_token=${account?.access_token}`
+            `${public_url}/api/auth/${account.provider}/callback?access_token=${encodeURIComponent(String(account?.access_token ?? ''))}`,
+            { cache: 'no-store' }
           );
-          const data = await response.json();
-          // console.log("Strapi Callback Data >>>>>>>>>>>>>> ", data);
-          token.jwt = data.jwt;
-          token.id = data.user.id;
-        } catch (error) {
-          console.error('Fetch failed:', error);
+          status = response.status;
+          data = await response.json().catch(() => null);
+        } catch (error: any) {
+          console.error(`[auth] ${account.provider}: το Strapi δεν απάντησε —`, error?.message ?? error);
         }
+        if (!data?.jwt || !data?.user?.id) {
+          // Μόνο κωδικός / μήνυμα λάθους του Strapi — ποτέ tokens
+          console.error(
+            `[auth] ${account.provider}: χωρίς JWT από το Strapi (HTTP ${status}) —`,
+            data?.error?.message ?? data?.message ?? 'χωρίς μήνυμα'
+          );
+          throw new Error('StrapiLoginFailed');
+        }
+        token.jwt = data.jwt;
+        token.id = data.user.id;
+        if (data.user.username && !token.name) token.name = data.user.username;
       }
 
       if (account && account.provider === 'credentials') {
         token.jwt = user?.jwt;
         token.id = user?.id;
         token.name = user?.username;
+      }
+
+      // (2026-12-15) Session χωρίς JWT του Strapi (π.χ. παλιά αποτυχημένη σύνδεση Google) δεν
+      // χρησιμεύει σε τίποτα: το λάθος εδώ κάνει το next-auth να σβήσει το cookie → ο πελάτης
+      // βλέπει ότι είναι αποσυνδεδεμένος και ξανασυνδέεται, αντί για «Δεν φορτώθηκαν οι παραγγελίες».
+      if (!(token as any).jwt) {
+        throw new Error('NoStrapiJwt');
       }
 
       return Promise.resolve(token);
@@ -117,10 +137,12 @@ const authOptions: AuthOptions = {
     }
   },
   pages: {
-    signIn: '/login'
+    signIn: '/login',
+    // (2026-12-15) Λάθη σύνδεσης (π.χ. Google χωρίς JWT του Strapi) → φόρμα σύνδεσης με μήνυμα
+    error: '/login',
   },
 }
 
 const  getSession = () => getServerSession(authOptions)
 
-export { authOptions, getSession }
+export { authOptions, getSession }
