@@ -60,6 +60,35 @@ const isPhone = (v?: string) => /^\d{10}$/.test(normalizePhone(v))
 const isZip = (v?: string) => /^\d{5}$/.test(compact(v))
 
 /** Σειρά των πεδίων στη φόρμα — για τη μετάβαση στο πρώτο λάθος */
+// (2026-12-15) Προσυμπληρωμένα Νομός / Πόλη (αποθηκευμένη διεύθυνση λογαριασμού ή
+// προηγούμενη παραγγελία) ελέγχονται με τις σημερινές λίστες: ίδιο όνομα με άλλη γραφή
+// (τόνοι, κεφαλαία, μορφή Unicode) → διορθώνεται στο όνομα της λίστας· άγνωστο → αδειάζει
+// για να το ξαναδιαλέξει ο πελάτης. Αλλιώς ο τρόπος αποστολής «δεν είναι διαθέσιμος».
+const normGeo = (v: unknown) => String(v ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/ς/g, 'σ')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+function useGeoCanonical(
+    value: string | undefined,
+    options: string[] | undefined,
+    loading: boolean,
+    onFix: (canonical: string | null) => void,
+) {
+    const optionsKey = options?.join('|') ?? ''
+    useEffect(() => {
+        if (!value || loading || !options || options.length === 0) return
+        if (options.includes(value)) return
+        const wanted = normGeo(value).replace(/\s/g, '')
+        const match = options.find((o) => normGeo(o).replace(/\s/g, '') === wanted)
+        onFix(match ?? null)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [value, loading, optionsKey])
+}
+
 const FIELD_ORDER = [
     'email', 'afm', 'companyName', 'businessActivity', 'doy', 'firstname', 'lastname', 'street',
     'country', 'state', 'city', 'zipCode', 'telephone', 'mobilePhone',
@@ -285,6 +314,21 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
         setFieldValue(isShipping ? 'ship_city' : 'city', v)
         setFieldValue(isShipping ? 'ship_zipCode' : 'zipCode', "")
     }, [setFieldValue])
+
+    // (2026-12-15) Έλεγχος προσυμπληρωμένων Νομού / Πόλης με τις λίστες (από αυτά βγαίνουν τα μεταφορικά) (βλ. useGeoCanonical)
+    const stateOptions = states?.countries?.data?.[0]?.attributes?.states?.data?.map((x) => x.attributes.name)
+    const regionOptions = regions?.states?.data?.[0]?.attributes?.regions?.data?.map((x) => x.attributes.name)
+    const shipStateOptions = shipStates?.countries?.data?.[0]?.attributes?.states?.data?.map((x) => x.attributes.name)
+    const shipRegionOptions = shipRegions?.states?.data?.[0]?.attributes?.regions?.data?.map((x) => x.attributes.name)
+
+    useGeoCanonical(formik.values.state, stateOptions, !!loadingState,
+        (v) => (v ? setFieldValue('state', v) : selectState('', false)))
+    useGeoCanonical(formik.values.city, regionOptions, !!loadingRegions,
+        (v) => (v ? setFieldValue('city', v) : selectCity('', false)))
+    useGeoCanonical(formik.values.ship_state, shipStateOptions, !!loadingShipState,
+        (v) => (v ? setFieldValue('ship_state', v) : selectState('', true)))
+    useGeoCanonical(formik.values.ship_city, shipRegionOptions, !!loadingShipRegions,
+        (v) => (v ? setFieldValue('ship_city', v) : selectCity('', true)))
 
     const isInvoiceValue = formik.values.isInvoice
     const onCheckNoteChange = useCallback(() => {
