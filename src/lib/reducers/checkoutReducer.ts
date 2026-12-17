@@ -182,7 +182,9 @@ export const checkoutReducer = (state: ICheckoutState, action: CheckoutAction): 
                 shippingMethod: action.payload.shippingMethod,
                 availablePaymentMethods: action.payload.availablePayments,
                 paymentMethod: null,
-                installments: 1
+                installments: 1,
+                // (2026-12-17) Νέος τρόπος αποστολής → παράδοση στη διεύθυνση μέχρι να διαλέξει σημείο ACS
+                acsPoint: null
             }
 
             // Track shipping με όνομα μεθόδου
@@ -244,6 +246,17 @@ export const checkoutReducer = (state: ICheckoutState, action: CheckoutAction): 
             break;
         }
 
+        case 'SET_ACS_POINT': {
+            // (2026-12-17) Locker: χωρίς αντικαταβολή → αν ήταν επιλεγμένη, ξαναδιαλέγει πληρωμή
+            const dropCod = action.payload?.kind === 'locker' && state.paymentMethod?.attributes?.method === 'cash_on_delivery'
+            newState = {
+                ...state,
+                acsPoint: action.payload,
+                ...(dropCod ? { paymentMethod: null, installments: 1 } : {}),
+            }
+            break;
+        }
+
         case 'PURCHASE_COMPLETE': {
             const { transactionId, shipping, tax, items, coupon } = action.payload;
 
@@ -271,6 +284,7 @@ export const checkoutReducer = (state: ICheckoutState, action: CheckoutAction): 
                 appliedCoupon: null,
                 shippingMethod: null,
                 paymentMethod: null,
+                acsPoint: null,
                 installments: 1
             };
             break;

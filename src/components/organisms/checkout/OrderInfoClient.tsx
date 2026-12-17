@@ -61,6 +61,11 @@ const OrderInfoClient = () => {
     });
 
     const handleConfirmClick = async () => {
+        // (2026-12-17) ACS Smartpoint: πρέπει να έχει διαλεχτεί locker
+        if (checkout.acsPoint?.kind === 'locker' && !checkout.acsPoint.id) {
+            document.getElementById('shipping-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+            return
+        }
         const errors = await formik.validateForm()
         if (Object.keys(errors).length) {
             formik.setTouched({ shippingMethod: true, shippingMethodId: true, paymentMethod: true, paymentMethodId: true }, false)

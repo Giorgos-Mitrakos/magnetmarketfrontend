@@ -16,7 +16,7 @@ import { useEffect, useState } from "react"
 import { useRouter } from 'next/navigation'
 import { toast } from "sonner"
 import { reportCheckoutError } from "@/lib/helpers/notifyActions"
-import { PaymentMethodEnum } from "@/lib/interfaces/shipping"
+import { AcsPointChoice, PaymentMethodEnum } from "@/lib/interfaces/shipping"
 import { createOrder } from "@/lib/helpers/checkout"
 import PaymentSecurityBadges from "@/components/atoms/securePaymentBadge"
 
@@ -119,7 +119,7 @@ const PaymentMethodDisplay = ({ method, installments }: { method: any, installme
     )
 }
 
-const ShippingMethodDisplay = ({ method }: { method: any }) => {
+const ShippingMethodDisplay = ({ method, point }: { method: any, point?: AcsPointChoice | null }) => {
     return (
         <div className="p-4 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-700">
             <h3 className="font-semibold text-siteColors-purple dark:text-slate-200 mb-2 flex items-center">
@@ -131,6 +131,13 @@ const ShippingMethodDisplay = ({ method }: { method: any }) => {
             </h3>
             <div className="text-sm text-slate-700 dark:text-slate-300">
                 {method?.shipping}
+                {/* (2026-12-17) Σημείο παραλαβής ACS */}
+                {point?.kind === 'store' && (
+                    <div className="mt-1 font-medium">Παραλαβή από κατάστημα ACS{point.name ? ` ${point.name}` : ''}{point.address ? ` — ${point.address}` : ''}</div>
+                )}
+                {point?.kind === 'locker' && point.id && (
+                    <div className="mt-1 font-medium">ACS Smartpoint locker: {point.name}{point.address ? ` — ${point.address}` : ''}</div>
+                )}
             </div>
         </div>
     )
@@ -200,7 +207,9 @@ const ConfirmClient = () => {
         if (!checkout.cart.length) router.replace('/shopping-cart')
         else if (!checkout.addresses?.billing?.email) router.replace('/checkout/customer-informations')
         else if (!checkout.shippingMethod?.id || !checkout.paymentMethod) router.replace('/checkout/order-informations')
-    }, [hydrated, processing, checkout.cart.length, checkout.addresses?.billing?.email, checkout.shippingMethod?.id, checkout.paymentMethod, router])
+        // (2026-12-17) Locker χωρίς επιλογή → πίσω στην αποστολή
+        else if (checkout.acsPoint?.kind === 'locker' && !checkout.acsPoint.id) router.replace('/checkout/order-informations')
+    }, [hydrated, processing, checkout.cart.length, checkout.addresses?.billing?.email, checkout.shippingMethod?.id, checkout.paymentMethod, checkout.acsPoint, router])
 
     const method = checkout.paymentMethod?.attributes.method
     const isCardPayment =
@@ -350,7 +359,7 @@ const ConfirmClient = () => {
                                 />
                             )}
 
-                            <ShippingMethodDisplay method={checkout.shippingMethod} />
+                            <ShippingMethodDisplay method={checkout.shippingMethod} point={checkout.acsPoint} />
 
                             <PaymentMethodDisplay
                                 method={checkout.paymentMethod}

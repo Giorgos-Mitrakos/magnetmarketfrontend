@@ -89,11 +89,26 @@ export function article45Active(checkout: ICheckoutState): boolean {
 export const normalizeAfmForAadeCheck = (v?: string | null) =>
     String(v ?? '').replace(/[\s\-.()/]/g, '').toUpperCase().replace(/^(EL|GR)/, '')
 
+/** (2026-12-17) Σημείο ACS για την παραγγελία (το Strapi ξαναελέγχει τα πάντα) */
+export function acsPointPayload(checkout: ICheckoutState) {
+    const p = checkout.acsPoint
+    if (!p || !checkout.shippingMethod?.id) return undefined
+    // Μόνο αν ο επιλεγμένος τρόπος αποστολής προσφέρει ακόμα σημεία ACS
+    const method = checkout.availableShippingMethods?.shippings?.data?.find((m) => m.id === checkout.shippingMethod?.id)
+    if (!method?.attributes?.acs_points) return undefined
+    const kinds = method.attributes.acs_point_kinds ?? ['store', 'locker']
+    if (!kinds.includes(p.kind)) return undefined
+    if (p.kind === 'store') return { kind: 'store' as const }
+    if (p.kind === 'locker' && p.id) return { kind: 'locker' as const, id: p.id }
+    return undefined
+}
+
 export function buildOrderPayload(checkout: ICheckoutState) {
     const a = checkout.article45
     return {
         ...buildQuotePayload(checkout),
         delivery_notes: s(checkout.addresses.deliveryNotes) || undefined,
+        acs_point: acsPointPayload(checkout),
         // (2026-11-26) Άρθρο 45: ΑΦΜ + (προαιρετικά) στοιχεία εκπροσώπου. Το Strapi ξαναελέγχει
         // στην ΑΑΔΕ και εφαρμόζει την απαλλαγή μόνο αν επιβεβαιωθεί.
         article_45: a && article45Active(checkout)

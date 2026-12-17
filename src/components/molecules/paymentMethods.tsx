@@ -23,6 +23,8 @@ const PaymentMethods = () => {
     };
 
     const availableMethods = checkout.availablePaymentMethods?.data.filter(method => {
+        // (2026-12-17) Τα ACS Smartpoint lockers δεν δέχονται αντικαταβολή
+        if (checkout.acsPoint?.kind === 'locker' && method.attributes.method === 'cash_on_delivery') return false;
         if (!method.attributes.range) return true;
 
         const minPrice = method.attributes.range.minimum !== null ? method.attributes.range.minimum : 0;

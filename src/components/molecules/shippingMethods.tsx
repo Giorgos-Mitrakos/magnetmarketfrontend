@@ -7,6 +7,7 @@ import { useFormikContext, FormikValues } from "formik";
 import { useCheckout } from "@/context/checkout";
 import { IPaymentMethods } from "@/lib/interfaces/shipping";
 import { buildQuotePayload } from "@/lib/helpers/checkoutPayload";
+import AcsPointPicker from "./AcsPointPicker";
 
 interface ShippingOption {
     id: string
@@ -91,8 +92,8 @@ const ShippingMethods = () => {
                     const checked = values.shippingMethodId === method.id
                     const inputId = `shipping-${method.id}`
                     return (
+                        <div key={method.id}>
                         <label
-                            key={method.id}
                             htmlFor={inputId}
                             className={`flex items-start gap-3 p-4 rounded-lg border-2 transition-all duration-200 ${
                                 disabled
@@ -131,6 +132,12 @@ const ShippingMethods = () => {
                                 )}
                             </span>
                         </label>
+                        {/* (2026-12-17) Παράδοση στη διεύθυνση / κατάστημα ACS / Smartpoint locker — ίδια χρέωση.
+                            Έξω από το <label>: τα κουμπιά / πεδία του δεν επιλέγουν ξανά τον τρόπο αποστολής. */}
+                        {checked && !disabled && method.attributes.acs_points && (
+                            <AcsPointPicker kinds={method.attributes.acs_point_kinds ?? ['store', 'locker']} />
+                        )}
+                        </div>
                     )
                 })}
             </div>

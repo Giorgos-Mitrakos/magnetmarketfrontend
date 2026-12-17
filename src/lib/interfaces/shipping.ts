@@ -18,6 +18,36 @@ export type ICheckoutState = {
     islandVatDeclared?: boolean;
     /** (2026-11-26) Απαλλαγή ΦΠΑ άρθρου 45 (πρώην 39α) — ο τελικός έλεγχος γίνεται ΠΑΝΤΑ στο Strapi (ΑΑΔΕ) */
     article45?: Article45State | null;
+    /** (2026-12-17) Παραλαβή από σημείο ACS (null = στη διεύθυνση) */
+    acsPoint?: AcsPointChoice | null;
+};
+
+/** (2026-12-17) Σημείο ACS: κατάστημα (REC, του Τ.Κ. παράδοσης) ή Smartpoint locker */
+export type AcsPointChoice = {
+    kind: 'store' | 'locker';
+    /** «ΣΤΑΘΜΟΣ-ΚΛΑΔΟΣ» — για locker υποχρεωτικό (null = δεν επιλέχθηκε ακόμα) */
+    id: string | null;
+    name?: string;
+    address?: string;
+    zip?: string;
+    city?: string;
+};
+
+/** (2026-12-17) Σημείο ACS όπως το επιστρέφει το Strapi */
+export type AcsPoint = {
+    id: string;
+    kind: 'store' | 'locker';
+    stationId: string;
+    branchId: number;
+    name: string;
+    address: string;
+    zip: string;
+    city: string;
+    area: string;
+    hours: string;
+    hoursSaturday: string;
+    lat: number | null;
+    lng: number | null;
 };
 
 /** (2026-11-26) Επιλογή του πελάτη για το άρθρο 45. Τα στοιχεία εκπροσώπου είναι προαιρετικά. */
@@ -104,6 +134,10 @@ export interface IShippingMethod {
         is_free_shipping?: boolean
         /** Δωρεάν μεταφορικά από αυτό το ποσό (αξία προϊόντων) — null = χωρίς όριο */
         free_shipping_over?: number | null
+        /** (2026-12-17) Επιλογή παραλαβής από κατάστημα ACS / Smartpoint locker */
+        acs_points?: boolean
+        /** (2026-12-17) Ποια είδη εμφανίζονται (ACS_CHECKOUT_POINTS στο Strapi) */
+        acs_point_kinds?: ('store' | 'locker')[]
         payments: IPaymentMethods
     }
 }
@@ -192,6 +226,7 @@ type CouponAction = { type: "APPLY_COUPON"; payload: ICoupon }
     | { type: "REMOVE_COUPON" }
     | { type: "SET_ISLAND_VAT_DECLARED"; payload: boolean }
     | { type: "SET_ARTICLE_45"; payload: Article45State | null }
+    | { type: "SET_ACS_POINT"; payload: AcsPointChoice | null }
 
 type LocalStorageAction = { type: "CLEAR_LOCALESTORAGE" }
 

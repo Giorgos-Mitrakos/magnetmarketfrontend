@@ -58,6 +58,8 @@ export interface IOrder {
         shipping: {
             name: string;
             cost: number;
+            /** (2026-12-17) Σημείο παραλαβής ACS (κατάστημα / locker) */
+            point?: string | null;
         };
         billing_address: {
             email: string

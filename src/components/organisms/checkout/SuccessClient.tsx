@@ -327,6 +327,9 @@ export default async function SuccessClient({ orderCookie, ApprovalCodeCookie }:
                                         <div>
                                             <h4 className="font-medium text-gray-700 dark:text-slate-200">Τρόπος Αποστολής</h4>
                                             <p className="text-gray-600 dark:text-slate-300">{data.shipping.name}</p>
+                                            {data.shipping.point && (
+                                                <p className="text-sm text-gray-600 dark:text-slate-300">{data.shipping.point}</p>
+                                            )}
                                         </div>
                                     </div>
 
