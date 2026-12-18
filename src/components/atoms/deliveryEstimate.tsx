@@ -7,7 +7,7 @@
  * Ενεργοποίηση/ρυθμίσεις: Product Manager → Ρυθμίσεις → Λειτουργίες σελίδας προϊόντος.
  */
 import { useEffect, useState } from 'react'
-import { FaTruckFast } from 'react-icons/fa6'
+import { FaShop, FaTruckFast } from 'react-icons/fa6'
 import type { IDeliveryEstimate, IDeliveryWindow } from '@/lib/interfaces/product'
 
 const DAYS = ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο']
@@ -43,6 +43,10 @@ export default function DeliveryEstimate({ delivery }: { delivery: IDeliveryEsti
   const cutoff = delivery.cutoffAt ? Date.parse(delivery.cutoffAt) : null
   const expired = cutoff != null && now != null && now >= cutoff
   const w: IDeliveryWindow = expired && delivery.next ? delivery.next : delivery
+  // (2026-12-18) Παραλαβή από το κατάστημα: από την ημέρα που το έχουμε (απόθεμα: σήμερα / επόμενη εργάσιμη·
+  // προμηθευτής: όταν φτάνει σε εμάς). Και για το Google «Παραλαβή αργότερα».
+  const pickupDate = expired && delivery.next ? delivery.next.shipDate : delivery.shipDate
+  const todayYmd = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Athens' })
   const countdown = !expired && cutoff != null && now != null ? remaining(cutoff - now) : null
 
   return (
@@ -61,6 +65,15 @@ export default function DeliveryEstimate({ delivery }: { delivery: IDeliveryEsti
         <p className="mt-0.5 text-xs text-emerald-700/80 dark:text-emerald-300/80">
           Εκτίμηση για αποστολή με courier· σε νησιά και δυσπρόσιτες περιοχές ίσως 1–2 εργάσιμες ακόμη.
         </p>
+        {pickupDate && (
+          <p className="mt-1.5 flex items-center gap-1.5">
+            <FaShop className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-300" aria-hidden />
+            <span>
+              Παραλαβή από το κατάστημα (Νέα Αρτάκη):{' '}
+              <span className="font-semibold">{now != null && pickupDate === todayYmd ? 'σήμερα' : `από ${dayLabel(pickupDate)}`}</span>
+            </span>
+          </p>
+        )}
       </div>
     </div>
   )
