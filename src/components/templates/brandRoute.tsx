@@ -31,6 +31,7 @@ import { generateBrandProductsStructuredData } from '@/lib/helpers/structuredDat
 import { IProductCard } from '@/lib/interfaces/product'
 import { jsonLd } from '@/lib/helpers/jsonLd'
 import { getStrapiMedia } from '@/repositories/medias'
+import { padDescription, STORE_FILLERS } from '@/lib/helpers/seoText'
 
 export type BrandSearchParams = { [key: string]: string | string[] | undefined }
 
@@ -421,12 +422,16 @@ export async function brandRouteMetadata(slug: string, category: string | null, 
     ? `${landingTitle(landing, brand.name)} | Magnet Market`
     : seo?.metaTitle?.trim() || `${brand.name} — Προϊόντα | Magnet Market`
   const title = currentPage > 1 ? `${baseTitle} — Σελίδα ${currentPage}` : baseTitle
-  const description = landing
-    ? landingDescription(landing, brand.name, response.priceRange)
-    : seo?.metaDescription?.trim() ||
-      (brand.description?.trim()
-        ? brand.description.trim().replace(/\s+/g, ' ').slice(0, 155)
-        : `${response.meta.pagination.total} προϊόντα ${brand.name} στο Magnet Market.`)
+  // (2026-12-19) Ελάχιστο ~120 χαρακτήρες (Bing «too short»): συμπλήρωση με στοιχεία της μάρκας / καταστήματος
+  const description = padDescription(
+    landing
+      ? landingDescription(landing, brand.name, response.priceRange)
+      : seo?.metaDescription?.trim() ||
+          (brand.description?.trim()
+            ? brand.description.trim().replace(/\s+/g, ' ')
+            : `${response.meta.pagination.total} προϊόντα ${brand.name} στο Magnet Market.`),
+    [`Δείτε τιμές, διαθεσιμότητα και χρόνο παράδοσης για κάθε προϊόν ${brand.name}.`, ...STORE_FILLERS]
+  )
 
   // Φίλτρα / ταξινόμηση → όχι στη Google (canonical: η καθαρή σελίδα).
   // «Κατηγορία + μάρκα» με λίγα προϊόντα → όχι στη Google.

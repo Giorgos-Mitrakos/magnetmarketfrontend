@@ -50,6 +50,7 @@ import { PreorderPassView } from '@/lib/interfaces/preorder'
 import { plainText, sanitizeProductHtml } from '@/lib/helpers/sanitizeHtml'
 import { jsonLd } from '@/lib/helpers/jsonLd'
 import { autoProductDescription, autoProductTitle } from '@/lib/helpers/productSeo'
+import { padDescription } from '@/lib/helpers/seoText'
 import { getStrapiMedia } from '@/repositories/medias'
 
 // (2026-11-26) Πάντα φρέσκια σε κάθε επίσκεψη: τιμή/απόθεμα αλλάζουν συνεχώς από τα imports (το webhook
@@ -664,7 +665,10 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   // Αυτόματα: πρότυπο της κατηγορίας από το Strapi (Product Manager → Κατηγορία → SEO προϊόντων),
   // αλλιώς το τοπικό προεπιλεγμένο
   const title = (!legacyAutoSeo && seoTitle) || `${data.autoSeo?.title || autoProductTitle(product)} | Magnet Market`;
-  const description = (!legacyAutoSeo && seoDescription) || data.autoSeo?.description || autoProductDescription(product);
+  // (2026-12-19) Ελάχιστο ~120 χαρακτήρες (Bing «too short») — συμπλήρωση με στοιχεία καταστήματος
+  const description = padDescription(
+    (!legacyAutoSeo && seoDescription) || data.autoSeo?.description || autoProductDescription(product)
+  );
 
   const robotsText = (seo?.metaRobots ?? '').toLowerCase();
   // (2026-10-27) Καταργημένο: η σελίδα μένει για όσους έρχονται από παλιούς συνδέσμους,
