@@ -1,4 +1,6 @@
 import { getPagesList } from '@/lib/queries/pagesQuery';
+import { getBlogSitemap } from '@/lib/queries/blogQuery';
+import { getStudyTypes } from '@/lib/queries/studyQuery';
 import { MetadataRoute } from 'next'
 
 // Revalidate sitemap κάθε 1 ώρα (3600 seconds)
@@ -29,9 +31,11 @@ async function getSitemapData(): Promise<ISitemapData> {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
 
-    const [{ products, categories, brands, brandCategories = [] }, pages] = await Promise.all([
+    const [{ products, categories, brands, brandCategories = [] }, pages, blog, studyTypes] = await Promise.all([
         getSitemapData(),
         getPagesList(),
+        getBlogSitemap(),
+        getStudyTypes(),
     ]);
 
     const sitemapArray: MetadataRoute.Sitemap = [{
@@ -124,6 +128,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.6,
     }))
 
+    // (2026-12-28) Blog: λίστα, κατηγορίες, άρθρα
+    const blogSitemap: MetadataRoute.Sitemap = [
+        { url: `${process.env.NEXT_URL}/blog`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.6 },
+        // (2026-12-28) Μελέτη ασφαλείας & smart home
+        { url: `${process.env.NEXT_URL}/meleti`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
+        // (2026-12-29) Μία σελίδα ανά τύπο μελέτης
+        ...studyTypes.map(t => ({
+            url: `${process.env.NEXT_URL}/meleti/${t.slug}`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly' as const,
+            priority: 0.7,
+        })),
+        ...blog.categories.map(c => ({
+            url: `${process.env.NEXT_URL}/blog/category/${c.slug}`,
+            lastModified: new Date(c.updatedAt),
+            changeFrequency: 'weekly' as const,
+            priority: 0.5,
+        })),
+        ...blog.articles.map(a => ({
+            url: `${process.env.NEXT_URL}/blog/${a.slug}`,
+            lastModified: new Date(a.updatedAt),
+            changeFrequency: 'monthly' as const,
+            priority: 0.7,
+        })),
+    ]
+
+    sitemapArray.push(...blogSitemap)
     sitemapArray.push(...brandsSitemap)
     sitemapArray.push(...brandCategoriesSitemap)
     sitemapArray.push(...pagesSitemap)

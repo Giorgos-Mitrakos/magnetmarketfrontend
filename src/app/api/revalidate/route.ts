@@ -15,6 +15,12 @@ const TAGS_BY_MODEL: Record<string, string[]> = {
     category: ['homepage', 'menu'],
     brand: ['homepage'],
     badge: ['homepage'],
+    // (2026-12-28) Blog
+    article: ['blog'],
+    'article-category': ['blog'],
+    // (2026-12-29) Τύποι μελέτης (οι αλλαγές από το admin φαίνονται και χωρίς webhook σε ≤5′)
+    'study-type': ['study'],
+    'study-option': ['study'],
 }
 
 export async function POST(req: NextRequest) {

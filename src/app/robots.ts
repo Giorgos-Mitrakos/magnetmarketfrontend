@@ -28,6 +28,7 @@ export default function robots(): MetadataRoute.Robots {
                     '/email/',
                     '/review/',
                     '/unsubscribe/',
+                    '/meleti/protasi/',
                     '/compare',
                     '/api/',
                     '/category/*?',

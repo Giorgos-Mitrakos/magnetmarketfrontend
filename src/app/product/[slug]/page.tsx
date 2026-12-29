@@ -13,6 +13,7 @@ import SimilarProducts from '@/components/organisms/similarProducts'
 import ProductInfo from '@/components/organisms/productInfo'
 import ProductVideos from '@/components/organisms/productVideos'
 import ProductBundles from '@/components/organisms/productBundles'
+import StudyCta from '@/components/molecules/study/StudyCta'
 import ProductQA from '@/components/organisms/productQA'
 import ProductReviews from '@/components/organisms/reviews/ProductReviews'
 import ProductImageWidget from '@/components/molecules/productImageWidget'
@@ -186,6 +187,17 @@ function validGtin(code: string | null | undefined): string | undefined {
   const check = digits.pop()!
   const sum = digits.reverse().reduce((acc, d, i) => acc + d * (i % 2 === 0 ? 3 : 1), 0)
   return (10 - (sum % 10)) % 10 === check ? c : undefined
+}
+
+/** (2026-12-29) slugs της διαδρομής κατηγοριών (γενική → ειδική) — για το banner «Δωρεάν μελέτη» */
+function categoryPathSlugs(product: IProductPage): string[] {
+  const out: string[] = []
+  let c: ICategory | null = product.category ?? null
+  while (c && out.length < 6) {
+    if (c.slug) out.unshift(c.slug)
+    c = c.parents?.[0] ?? null
+  }
+  return out
 }
 
 function generateBreadcrumbsRecursive(product: IProductPage): IBreadcrumb[] {
@@ -551,6 +563,9 @@ export default async function ProductPage(
                 <ProductBundles bundles={data.bundles ?? []} currentDocumentId={product.documentId} />
               </div>
             )}
+
+            {/* (2026-12-29) «Δωρεάν μελέτη» για την κατηγορία του προϊόντος (αν έχει οριστεί στο admin) */}
+            <StudyCta categorySlugs={categoryPathSlugs(product)} className="mt-6" />
 
             <div className="mt-6 bg-white dark:bg-gray-800 rounded-xl">
               <ProductInfo

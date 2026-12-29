@@ -14,6 +14,7 @@ import CategoryDescription from "../molecules/CategoryDescription";
 import ActiveFilters from "../molecules/ActiveFilters";
 import EmptyResults from "../molecules/EmptyResults";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 export type SideMenuType = {
     id: number
@@ -49,6 +50,8 @@ type CategoryPageTemplateProps = {
     breadcrumbs: BreadcrumbType[]
     /** (2026-10-27) Σελίδες «κατηγορία + μάρκα» (π.χ. «Κάμερες Ezviz») */
     brandLinks?: { name: string, href: string, count: number }[]
+    /** (2026-12-29) Banner «Δωρεάν μελέτη» (τύποι μελέτης που ταιριάζουν στην κατηγορία) */
+    studyCta?: ReactNode
 }
 
 function CategoryPageTemplate({
@@ -65,6 +68,7 @@ function CategoryPageTemplate({
     sideMenu,
     breadcrumbs,
     brandLinks = [],
+    studyCta = null,
 }: CategoryPageTemplateProps) {
 
     return (
@@ -90,6 +94,7 @@ function CategoryPageTemplate({
                     </div>
                     <div className="flex flex-col px-2 lg:pl-0 lg:pr-4 col-span-3 w-full min-w-0">
                         <CategoryPageHeader totalItems={meta.pagination.total} showNewest />
+                        {studyCta && <div className="mb-4">{studyCta}</div>}
                         <AvailabilityFilter showSale />
                         <ActiveFilters availableFilters={availableFilters} />
                         {products.length === 0 ? (

@@ -9,6 +9,7 @@
 import { notFound, permanentRedirect } from "next/navigation"
 import { Metadata } from "next"
 import CategoryPageTemplate from "@/components/templates/categoryPage"
+import StudyCta from "@/components/molecules/study/StudyCta"
 import { getCategoriesMapping, getCategoryMetadata, getCategoryProducts, ICategoryMetadata } from "@/lib/queries/categoryQuery"
 import { generateCategoryStructuredData } from "@/lib/helpers/structuredDataHelpers"
 import { getStrapiMedia } from "@/repositories/medias"
@@ -126,6 +127,7 @@ export async function CategoryRoute({ path, searchParams }: { path: string[], se
                 sideMenu={response.sideMenu}
                 breadcrumbs={response.breadcrumbs}
                 brandLinks={brandLinks}
+                studyCta={<StudyCta categorySlugs={segments} compact={(response.meta?.pagination?.page ?? 1) > 1} />}
             />
         </>
     )

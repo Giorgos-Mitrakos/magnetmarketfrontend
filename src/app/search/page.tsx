@@ -17,6 +17,7 @@ import ProductCard from '@/components/organisms/productCard'
 import AvailabilityFilter from '@/components/molecules/AvailabilityFilter'
 import ActiveFilters from '@/components/molecules/ActiveFilters'
 import EmptyResults from '@/components/molecules/EmptyResults'
+import StudyCta from '@/components/molecules/study/StudyCta'
 import { organizationStructuredData, storeStructuredData } from '@/lib/helpers/structureData'
 import { FilterProps } from '@/lib/interfaces/filters'
 import { IProductCard } from '@/lib/interfaces/product'
@@ -164,6 +165,8 @@ export default async function SearchPage(props: SearchProps) {
                         </p>
                         <SearchBox defaultValue={term} />
                         <Suggestions />
+                        {/* (2026-12-29) Δεν βρήκε αυτό που ήθελε → «πείτε μας τι χρειάζεστε» */}
+                        <StudyCta fallbackToHub className="mt-8 w-full max-w-xl text-left" />
                     </div>
                 ) : (
                     <div className="mb-8 grid w-full pt-4">
