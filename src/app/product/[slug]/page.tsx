@@ -14,6 +14,7 @@ import ProductInfo from '@/components/organisms/productInfo'
 import ProductVideos from '@/components/organisms/productVideos'
 import ProductBundles from '@/components/organisms/productBundles'
 import StudyCta from '@/components/molecules/study/StudyCta'
+import ProductArticles from '@/components/molecules/blog/ProductArticles'
 import ProductQA from '@/components/organisms/productQA'
 import ProductReviews from '@/components/organisms/reviews/ProductReviews'
 import ProductImageWidget from '@/components/molecules/productImageWidget'
@@ -566,6 +567,9 @@ export default async function ProductPage(
 
             {/* (2026-12-29) «Δωρεάν μελέτη» για την κατηγορία του προϊόντος (αν έχει οριστεί στο admin) */}
             <StudyCta categorySlugs={categoryPathSlugs(product)} className="mt-6" />
+
+            {/* (2026-12-29) «Χρήσιμα άρθρα» από το blog (δεν εμφανίζεται αν δεν υπάρχουν) */}
+            <ProductArticles documentId={product.documentId} className="mt-8" />
 
             <div className="mt-6 bg-white dark:bg-gray-800 rounded-xl">
               <ProductInfo

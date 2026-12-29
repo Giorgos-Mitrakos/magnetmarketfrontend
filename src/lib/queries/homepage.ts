@@ -284,6 +284,16 @@ export interface IVideoBlock extends IBlockBase {
   link_label: string | null
 }
 
+/** (2026-12-29) «Από το blog» */
+export interface ILatestArticlesBlock extends IBlockBase {
+  __component: 'blocks.latest-articles'
+  title: string
+  subtitle: string | null
+  category: { name: string; slug: string } | null
+  show_all_link: boolean
+  articles: import('./blogQuery').IArticleCard[]
+}
+
 export type IBlock =
   | IHeroCarouselBlock
   | IBannerRowBlock
@@ -299,6 +309,7 @@ export type IBlock =
   | ISolutionsBlock
   | ICouponBannerBlock
   | IVideoBlock
+  | ILatestArticlesBlock
 
 /* ==================== Παλιοί τύποι (v2) ====================
  * Τους χρησιμοποιούν μόνο τα singleBanner / doubleBanner / tripleBanner /

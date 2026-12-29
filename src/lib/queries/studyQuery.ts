@@ -25,6 +25,18 @@ export async function getStudyType(slug: string): Promise<IStudyType | null> {
   return (await getJson<{ type: IStudyType }>(`/api/study/types/${encodeURIComponent(slug)}`))?.type ?? null
 }
 
+/** (2026-12-29) Προεπισκόπηση ανενεργού τύπου — με το μυστικό κλειδί από το admin, χωρίς cache */
+export async function getStudyTypePreview(slug: string, token: string): Promise<IStudyType | null> {
+  if (!/^[a-f0-9]{32}$/.test(token)) return null
+  try {
+    const res = await fetch(`${API}/api/study/types/${encodeURIComponent(slug)}?preview=${token}`, { cache: 'no-store' })
+    if (!res.ok) return null
+    return ((await res.json()) as { type: IStudyType })?.type ?? null
+  } catch {
+    return null
+  }
+}
+
 /** Τύποι για μια διαδρομή κατηγοριών (από τη γενική προς την πιο ειδική) */
 export async function getStudyTypesForCategories(slugs: (string | null | undefined)[]): Promise<IStudyTypeCard[]> {
   const list = slugs.filter((s): s is string => !!s)

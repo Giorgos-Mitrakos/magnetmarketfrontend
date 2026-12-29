@@ -48,6 +48,8 @@ export interface IArticlePage {
   related: IArticleCard[]
   /** (2026-12-29) Banner «Δωρεάν μελέτη» */
   studyTypes?: IStudyTypeCard[]
+  /** (2026-12-29) Μόνο στην προεπισκόπηση: αν το άρθρο έχει ήδη δημοσιευτεί */
+  preview?: { published: boolean }
 }
 
 const API = process.env.NEXT_PUBLIC_API_URL
@@ -76,6 +78,26 @@ export async function getArticle(slug: string): Promise<IArticlePage | null> {
 export async function getArticlesForProduct(documentId: string): Promise<IArticleCard[]> {
   const data = await getJson<{ articles: IArticleCard[] }>(`/api/blog/for-product/${encodeURIComponent(documentId)}`, 1800)
   return data?.articles ?? []
+}
+
+/** (2026-12-29) Άρθρα για σελίδα κατηγορίας (slugs της διαδρομής) */
+export async function getArticlesForCategory(slugs: (string | null | undefined)[]): Promise<IArticleCard[]> {
+  const list = slugs.filter((s): s is string => !!s)
+  if (!list.length) return []
+  const data = await getJson<{ articles: IArticleCard[] }>(`/api/blog/for-category?slugs=${encodeURIComponent(list.join(','))}`, 1800)
+  return data?.articles ?? []
+}
+
+/** (2026-12-29) Προεπισκόπηση πρόχειρου άρθρου — μυστικό link από το admin, χωρίς cache */
+export async function getArticlePreview(documentId: string, token: string): Promise<IArticlePage | null> {
+  if (!/^[a-f0-9]{32}$/.test(token) || !/^[a-z0-9]+$/i.test(documentId)) return null
+  try {
+    const res = await fetch(`${API}/api/blog/preview/${documentId}?token=${token}`, { cache: 'no-store' })
+    if (!res.ok) return null
+    return (await res.json()) as IArticlePage
+  } catch {
+    return null
+  }
 }
 
 export async function getBlogSitemap(): Promise<{ articles: { slug: string; updatedAt: string; image: string | null }[]; categories: { slug: string; updatedAt: string }[] }> {

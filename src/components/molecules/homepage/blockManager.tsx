@@ -14,6 +14,7 @@ import ForYou from './ForYou'
 import Solutions from './Solutions'
 import CouponBanner from './CouponBanner'
 import VideoBlock from './VideoBlock'
+import LatestArticles from './LatestArticles'
 import { IBlock } from '@/lib/queries/homepage'
 
 // (2026-10-28) Blocks με μεγάλη εικόνα. Το ΠΡΩΤΟ από αυτά στη σελίδα φορτώνει αμέσως
@@ -71,6 +72,9 @@ const renderBlock = (block: IBlock, index: number, firstImageBlock: number) => {
             return <CouponBanner key={key} id={id} block={block} />
         case 'blocks.video':
             return <VideoBlock key={key} id={id} block={block} />
+        // (2026-12-29) «Από το blog»
+        case 'blocks.latest-articles':
+            return <LatestArticles key={key} id={id} block={block} />
         default:
             return null
     }

@@ -16,7 +16,7 @@ const TAGS_BY_MODEL: Record<string, string[]> = {
     brand: ['homepage'],
     badge: ['homepage'],
     // (2026-12-28) Blog
-    article: ['blog'],
+    article: ['blog', 'homepage'],
     'article-category': ['blog'],
     // (2026-12-29) Τύποι μελέτης (οι αλλαγές από το admin φαίνονται και χωρίς webhook σε ≤5′)
     'study-type': ['study'],

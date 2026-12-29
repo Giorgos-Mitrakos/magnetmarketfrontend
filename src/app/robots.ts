@@ -29,6 +29,8 @@ export default function robots(): MetadataRoute.Robots {
                     '/review/',
                     '/unsubscribe/',
                     '/meleti/protasi/',
+                    '/meleti/*/preview/',
+                    '/blog/preview/',
                     '/compare',
                     '/api/',
                     '/category/*?',

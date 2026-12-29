@@ -10,6 +10,7 @@ import { notFound, permanentRedirect } from "next/navigation"
 import { Metadata } from "next"
 import CategoryPageTemplate from "@/components/templates/categoryPage"
 import StudyCta from "@/components/molecules/study/StudyCta"
+import CategoryArticles from "@/components/molecules/blog/CategoryArticles"
 import { getCategoriesMapping, getCategoryMetadata, getCategoryProducts, ICategoryMetadata } from "@/lib/queries/categoryQuery"
 import { generateCategoryStructuredData } from "@/lib/helpers/structuredDataHelpers"
 import { getStrapiMedia } from "@/repositories/medias"
@@ -128,6 +129,7 @@ export async function CategoryRoute({ path, searchParams }: { path: string[], se
                 breadcrumbs={response.breadcrumbs}
                 brandLinks={brandLinks}
                 studyCta={<StudyCta categorySlugs={segments} compact={(response.meta?.pagination?.page ?? 1) > 1} />}
+                articles={(response.meta?.pagination?.page ?? 1) === 1 ? <CategoryArticles slugs={segments} title={`Οδηγοί για ${meta.name}`} /> : null}
             />
         </>
     )

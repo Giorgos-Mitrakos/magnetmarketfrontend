@@ -103,7 +103,16 @@ const nextConfig = {
     const noindex = process.env.SITE_NOINDEX === 'true'
       ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]
       : []
-    return [{ source: '/:path*', headers: [...security, ...noindex] }]
+    // (2026-12-29) Η προεπισκόπηση άρθρων ανοίγει μέσα στο admin του Strapi (iframe) → μόνο εκεί
+    // επιτρέπεται και το origin του backend στο frame-ancestors (οι browsers αγνοούν τότε το X-Frame-Options).
+    const cspPreview = csp.replace(
+      "frame-ancestors 'self' https://magnetmarket.gr https://www.magnetmarket.gr",
+      `frame-ancestors 'self' https://magnetmarket.gr https://www.magnetmarket.gr ${apiUrl.origin}`
+    )
+    return [
+      { source: '/:path*', headers: [...security, ...noindex] },
+      { source: '/blog/preview/:path*', headers: [{ key: 'Content-Security-Policy', value: cspPreview }] },
+    ]
   },
 }
 

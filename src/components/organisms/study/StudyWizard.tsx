@@ -18,7 +18,7 @@ const input =
   'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:border-siteColors-purple focus:outline-none focus:ring-2 focus:ring-siteColors-purple/30 dark:border-slate-600 dark:bg-slate-800 dark:text-white'
 const label = 'mb-1 block text-sm font-semibold text-slate-800 dark:text-slate-100'
 
-export default function StudyWizard({ type }: { type: IStudyType }) {
+export default function StudyWizard({ type, preview }: { type: IStudyType; preview?: string }) {
   const options = type.options
   const hasDetails = type.showSpace || type.filesEnabled || type.fields.length > 0
   const steps = useMemo(() => {
@@ -99,6 +99,7 @@ export default function StudyWizard({ type }: { type: IStudyType }) {
         'payload',
         JSON.stringify({
           type: type.slug,
+          ...(preview ? { preview } : {}),
           goals,
           description,
           answers,

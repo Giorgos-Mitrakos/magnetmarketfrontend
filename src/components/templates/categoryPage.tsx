@@ -52,6 +52,8 @@ type CategoryPageTemplateProps = {
     brandLinks?: { name: string, href: string, count: number }[]
     /** (2026-12-29) Banner «Δωρεάν μελέτη» (τύποι μελέτης που ταιριάζουν στην κατηγορία) */
     studyCta?: ReactNode
+    /** (2026-12-29) «Οδηγοί και άρθρα» από το blog, κάτω από τα προϊόντα */
+    articles?: ReactNode
 }
 
 function CategoryPageTemplate({
@@ -69,6 +71,7 @@ function CategoryPageTemplate({
     breadcrumbs,
     brandLinks = [],
     studyCta = null,
+    articles = null,
 }: CategoryPageTemplateProps) {
 
     return (
@@ -119,6 +122,7 @@ function CategoryPageTemplate({
                     </div>
                 </div>
             </div>
+            {articles && <div className="mb-8 px-2">{articles}</div>}
             {brandLinks.length > 1 && (
                 <nav aria-labelledby="category-brands" className="mb-8 px-2">
                     <h2 id="category-brands" className="mb-3 text-lg font-semibold text-siteColors-purple dark:text-slate-200">
