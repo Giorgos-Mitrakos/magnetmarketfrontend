@@ -3,6 +3,7 @@
 // κατασκευαστής δεν επιτρέπει να φαίνονται δημόσια εμφανίζονται μόνο στο σύνολο.
 import { Metadata } from 'next'
 import Link from 'next/link'
+import { MdOutlineBuild, MdOutlineCheckCircle, MdOutlineInventory2, MdOutlinePlace } from 'react-icons/md'
 import { notFound } from 'next/navigation'
 import { storefrontFetch } from '@/lib/helpers/storefrontApi'
 import { getStrapiMedia } from '@/repositories/medias'
@@ -64,8 +65,8 @@ export default async function ProposalPage(props: Props) {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={img} alt="" width={56} height={56} className="h-full w-full object-contain" loading="lazy" />
                     ) : (
-                      <span className="flex h-full items-center justify-center text-2xl" aria-hidden>
-                        {it.kind === 'service' ? '🛠️' : '📦'}
+                      <span className="flex h-full items-center justify-center text-slate-400" aria-hidden>
+                        {it.kind === 'service' ? <MdOutlineBuild className="h-6 w-6" /> : <MdOutlineInventory2 className="h-6 w-6" />}
                       </span>
                     )}
                   </div>
@@ -80,7 +81,11 @@ export default async function ProposalPage(props: Props) {
                         it.name
                       )}
                     </p>
-                    {it.location && <p className="text-sm text-slate-600 dark:text-slate-300">📍 {it.location}</p>}
+                    {it.location && (
+                      <p className="flex items-center gap-1 text-sm text-slate-600 dark:text-slate-300">
+                        <MdOutlinePlace className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" /> {it.location}
+                      </p>
+                    )}
                   </div>
                   <div className="text-right text-sm">
                     {it.lineTotal !== null ? (
@@ -103,14 +108,14 @@ export default async function ProposalPage(props: Props) {
         </div>
         {p.hasHiddenPrices && (
           <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-            Για κάποια προϊόντα ο κατασκευαστής δεν επιτρέπει να φαίνεται η τιμή τους ξεχωριστά — περιλαμβάνονται στο σύνολο.
+            Για κάποια προϊόντα ο κατασκευαστής δεν επιτρέπει να φαίνεται η τιμή τους ξεχωριστά. Περιλαμβάνονται στο σύνολο.
           </p>
         )}
 
         <div className="mt-8">
           {p.accepted ? (
-            <div className="rounded-xl bg-green-50 p-4 text-green-800 ring-1 ring-green-200 dark:bg-green-900/30 dark:text-green-100 dark:ring-green-800">
-              ✅ Αποδεχτήκατε την πρόταση στις {day(p.acceptedAt)}. Θα επικοινωνήσουμε μαζί σας για τα επόμενα βήματα.
+            <div className="flex items-start gap-2 rounded-lg border border-green-200 bg-green-50 p-4 text-green-800 dark:border-green-800 dark:bg-green-900/30 dark:text-green-100">
+              <MdOutlineCheckCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" /> Αποδεχτήκατε την πρόταση στις {day(p.acceptedAt)}. Θα επικοινωνήσουμε μαζί σας για τα επόμενα βήματα.
             </div>
           ) : p.closed ? (
             <p className="text-slate-700 dark:text-slate-200">Η πρόταση δεν είναι πλέον ενεργή. Επικοινωνήστε μαζί μας αν θέλετε να τη δούμε ξανά.</p>

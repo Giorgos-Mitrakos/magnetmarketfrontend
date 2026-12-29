@@ -2,9 +2,12 @@
 // components/organisms/study/StudyWizard.tsx — (2026-12-28) οδηγός της «Μελέτης»
 // (2026-12-29) Γενικός για κάθε τύπο μελέτης: επιλογές, κείμενα, ερωτήσεις, χώρος και αρχεία από το admin.
 // Το βήμα «Λεπτομέρειες» παραλείπεται αν ο τύπος δεν έχει τίποτα από αυτά.
+// (2026-12-29) Πιο λιτή εμφάνιση: εικονίδια του site αντί για emoji, απλή πρόοδος «Βήμα Χ από Υ».
 // Υποχρεωτικά: στοιχεία επικοινωνίας + συγκατάθεση + (μία επιλογή Ή περιγραφή) + οι υποχρεωτικές ερωτήσεις.
 import { useMemo, useState } from 'react'
-import { BUDGETS, IStudyType, SPACE_TYPES, STUDY_ICONS } from './studyShared'
+import { MdAttachFile, MdCheck, MdOutlineCheckCircle, MdOutlinePhone } from 'react-icons/md'
+import { BUDGETS, IStudyType, SPACE_TYPES } from './studyShared'
+import StudyIcon from './StudyIcon'
 
 const MAX_FILES = 10
 const MAX_FILE_MB = 15
@@ -132,9 +135,10 @@ export default function StudyWizard({ type }: { type: IStudyType }) {
 
   if (done !== null) {
     return (
-      <div className="rounded-xl bg-white p-6 text-center shadow-sm ring-1 ring-green-200 dark:bg-slate-800 dark:ring-green-800">
-        <p className="text-4xl">✅</p>
-        <h2 className="mt-2 text-xl font-bold text-slate-900 dark:text-white">Ευχαριστούμε! Λάβαμε το αίτημά σας.</h2>
+      <div className="rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-600 dark:bg-slate-800">
+        <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white">
+          <MdOutlineCheckCircle className="h-7 w-7 text-green-600" aria-hidden="true" /> Λάβαμε το αίτημά σας
+        </h2>
         {done && <p className="mt-1 text-slate-600 dark:text-slate-300">Κωδικός αιτήματος: <b>{done}</b></p>}
         <p className="mt-3 text-slate-700 dark:text-slate-200">
           {contact.prefersCall ? 'Θα σας καλέσουμε σύντομα.' : 'Θα το μελετήσουμε και θα σας στείλουμε προσωπική πρόταση στο email σας.'} Σας στείλαμε και επιβεβαίωση στο email.
@@ -144,27 +148,30 @@ export default function StudyWizard({ type }: { type: IStudyType }) {
   }
 
   return (
-    <div className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-6 dark:bg-slate-800 dark:ring-slate-600">
+    <div className="rounded-lg border border-slate-200 bg-white p-4 sm:p-6 dark:border-slate-600 dark:bg-slate-800">
       {/* Πρόοδος */}
-      <ol className="mb-6 flex flex-wrap gap-2 text-sm">
-        {steps.map((s, i) => (
-          <li key={s.key}>
-            <button
-              type="button"
-              onClick={() => i < step && setStep(i)}
-              className={`rounded-full px-3 py-1 ${i === step ? 'bg-siteColors-purple text-white' : i < step ? 'bg-slate-200 text-slate-800 dark:bg-slate-600 dark:text-white' : 'bg-slate-100 text-slate-500 dark:bg-slate-700'}`}
-            >
-              {i + 1}. {s.title}
-            </button>
-          </li>
-        ))}
-      </ol>
+      <div className="mb-6">
+        <p className="text-sm text-slate-500 dark:text-slate-400">
+          Βήμα {step + 1} από {steps.length}
+          {step > 0 && (
+            <>
+              {' · '}
+              <button type="button" className="underline hover:text-slate-800 dark:hover:text-white" onClick={() => { setError(null); setStep(step - 1) }}>
+                πίσω στο «{steps[step - 1].title}»
+              </button>
+            </>
+          )}
+        </p>
+        <div className="mt-2 h-1 w-full rounded bg-slate-100 dark:bg-slate-700" aria-hidden>
+          <div className="h-1 rounded bg-siteColors-purple transition-all" style={{ width: `${((step + 1) / steps.length) * 100}%` }} />
+        </div>
+      </div>
 
       {current === 'goals' && (
         <div>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">{type.step1Title}</h2>
-          <p className="mb-4 text-sm text-slate-600 dark:text-slate-300">Διαλέξτε όσα ισχύουν — ή προχωρήστε και περιγράψτε το με δικά σας λόγια.</p>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <p className="mb-4 text-sm text-slate-600 dark:text-slate-300">Διαλέξτε όσα ισχύουν. Αν δεν βρίσκετε κάτι, προχωρήστε και γράψτε το στο επόμενο βήμα.</p>
+          <div className="grid gap-2 sm:grid-cols-2">
             {options.map((o) => {
               const on = goals.includes(o.id)
               return (
@@ -173,15 +180,19 @@ export default function StudyWizard({ type }: { type: IStudyType }) {
                   type="button"
                   aria-pressed={on}
                   onClick={() => toggle(o.id)}
-                  className={`flex items-start gap-3 rounded-xl p-3 text-left ring-2 transition ${on ? 'bg-siteColors-purple/10 ring-siteColors-purple' : 'bg-slate-50 ring-transparent hover:ring-slate-300 dark:bg-slate-700 dark:hover:ring-slate-500'}`}
+                  className={`flex items-start gap-3 rounded-lg border p-3 text-left transition ${on ? 'border-siteColors-purple bg-siteColors-purple/5' : 'border-slate-200 hover:border-slate-400 dark:border-slate-600 dark:hover:border-slate-400'}`}
                 >
-                  <span className="text-2xl" aria-hidden>
-                    {STUDY_ICONS[o.icon] ?? '🏠'}
+                  <span
+                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border ${on ? 'border-siteColors-purple bg-siteColors-purple text-white' : 'border-slate-400 dark:border-slate-500'}`}
+                    aria-hidden
+                  >
+                    {on && <MdCheck className="h-4 w-4" />}
                   </span>
-                  <span>
-                    <span className="block font-semibold text-slate-900 dark:text-white">{o.label}</span>
+                  <span className="flex-1">
+                    <span className="block font-medium text-slate-900 dark:text-white">{o.label}</span>
                     {o.description && <span className="block text-sm text-slate-600 dark:text-slate-300">{o.description}</span>}
                   </span>
+                  <StudyIcon name={o.icon} className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" />
                 </button>
               )
             })}
@@ -191,16 +202,16 @@ export default function StudyWizard({ type }: { type: IStudyType }) {
 
       {current === 'description' && (
         <div>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">Περιγράψτε μας με δικά σας λόγια</h2>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">Πείτε μας τι χρειάζεστε</h2>
           <p className="mb-3 text-sm text-slate-600 dark:text-slate-300">
-            {type.descriptionHint || 'Δεν χρειάζονται τεχνικοί όροι. Πείτε μας τι θέλετε να πετύχετε και τι σας προβληματίζει.'}
+            {type.descriptionHint || 'Γράψτε το όπως θα το λέγατε στο τηλέφωνο. Δεν χρειάζονται τεχνικοί όροι.'}
           </p>
           <textarea
             className={`${input} min-h-[180px]`}
             value={description}
             maxLength={5000}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Γράψτε ελεύθερα…"
+            placeholder="Γράψτε ελεύθερα"
           />
         </div>
       )}
@@ -208,7 +219,7 @@ export default function StudyWizard({ type }: { type: IStudyType }) {
       {current === 'details' && (
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">{type.showSpace ? 'Ο χώρος' : 'Λίγες λεπτομέρειες'}</h2>
-          <p className="text-sm text-slate-600 dark:text-slate-300">Όσο περισσότερα ξέρουμε, τόσο πιο ακριβής η πρόταση.</p>
+          <p className="text-sm text-slate-600 dark:text-slate-300">Όλα προαιρετικά, εκτός αν έχουν αστερίσκο.</p>
           {type.fields.map((f) => (
             <div key={f.key}>
               {f.type === 'checkbox' ? (
@@ -292,8 +303,8 @@ export default function StudyWizard({ type }: { type: IStudyType }) {
             <p className="mb-2 text-sm text-slate-600 dark:text-slate-300">
               {type.filesHint || 'Κάτοψη, φωτογραφίες ή ό,τι άλλο μας βοηθά.'} Έως {MAX_FILES} αρχεία, {MAX_FILE_MB} MB το καθένα.
             </p>
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-slate-100 px-4 py-2 font-semibold text-slate-800 hover:bg-slate-200 dark:bg-slate-700 dark:text-white dark:hover:bg-slate-600">
-              📎 Προσθήκη αρχείων
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-500 dark:text-white dark:hover:bg-slate-700">
+              <MdAttachFile className="h-5 w-5" aria-hidden="true" /> Προσθήκη αρχείων
               <input type="file" multiple accept={ACCEPT} className="hidden" onChange={(e) => { addFiles(e.target.files); e.target.value = '' }} />
             </label>
             {files.length > 0 && (
@@ -345,11 +356,13 @@ export default function StudyWizard({ type }: { type: IStudyType }) {
               ))}
             </select>
           </div>
-          <label className="flex items-start gap-3 rounded-lg bg-slate-50 p-3 dark:bg-slate-700">
+          <label className="flex items-start gap-3 rounded-lg border border-slate-200 p-3 dark:border-slate-600">
             <input type="checkbox" className="mt-1" checked={contact.prefersCall} onChange={(e) => setContact({ ...contact, prefersCall: e.target.checked })} />
             <span>
-              <span className="block font-semibold text-slate-900 dark:text-white">📞 Προτιμώ να με πάρετε τηλέφωνο</span>
-              <span className="block text-sm text-slate-600 dark:text-slate-300">Τα λέμε πιο εύκολα από κοντά — μετά σας στέλνουμε την πρόταση γραπτώς.</span>
+              <span className="flex items-center gap-1.5 font-medium text-slate-900 dark:text-white">
+                <MdOutlinePhone className="h-5 w-5 text-slate-500" aria-hidden="true" /> Προτιμώ να με πάρετε τηλέφωνο
+              </span>
+              <span className="block text-sm text-slate-600 dark:text-slate-300">Μιλάμε πρώτα και μετά σας στέλνουμε την πρόταση γραπτώς.</span>
             </span>
           </label>
           {contact.prefersCall && (
@@ -378,15 +391,15 @@ export default function StudyWizard({ type }: { type: IStudyType }) {
 
       <div className="mt-6 flex items-center justify-between gap-3">
         {step > 0 ? (
-          <button type="button" onClick={() => { setError(null); setStep(step - 1) }} className="rounded-lg px-4 py-2 font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 dark:text-white dark:ring-slate-500 dark:hover:bg-slate-700">
-            ← Πίσω
+          <button type="button" onClick={() => { setError(null); setStep(step - 1) }} className="rounded-lg px-4 py-2 font-medium text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 dark:text-white dark:ring-slate-500 dark:hover:bg-slate-700">
+            Πίσω
           </button>
         ) : (
           <span />
         )}
         {step < steps.length - 1 ? (
           <button type="button" onClick={goNext} className="rounded-lg bg-siteColors-purple px-5 py-2 font-semibold text-white hover:opacity-90 disabled:opacity-50">
-            Συνέχεια →
+            Συνέχεια
           </button>
         ) : (
           <button type="button" disabled={sending} onClick={submit} className="rounded-lg bg-siteColors-purple px-5 py-2 font-semibold text-white hover:opacity-90 disabled:opacity-50">

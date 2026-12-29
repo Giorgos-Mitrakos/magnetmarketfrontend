@@ -1,6 +1,7 @@
 'use client'
 // (2026-12-28) Κουμπί αποδοχής της πρότασης (με προαιρετική σημείωση)
 import { useState } from 'react'
+import { MdOutlineCheckCircle } from 'react-icons/md'
 
 export default function AcceptProposal({ token }: { token: string }) {
   const [note, setNote] = useState('')
@@ -9,8 +10,8 @@ export default function AcceptProposal({ token }: { token: string }) {
 
   if (state === 'done') {
     return (
-      <div className="rounded-xl bg-green-50 p-4 text-green-800 ring-1 ring-green-200 dark:bg-green-900/30 dark:text-green-100 dark:ring-green-800">
-        ✅ Ευχαριστούμε! Λάβαμε την αποδοχή σας και θα επικοινωνήσουμε σύντομα για την πληρωμή, την προρύθμιση και την αποστολή.
+      <div className="flex items-start gap-2 rounded-lg border border-green-200 bg-green-50 p-4 text-green-800 dark:border-green-800 dark:bg-green-900/30 dark:text-green-100">
+        <MdOutlineCheckCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" /> Ευχαριστούμε. Λάβαμε την αποδοχή σας και θα επικοινωνήσουμε σύντομα για την πληρωμή, την προρύθμιση και την αποστολή.
       </div>
     )
   }
@@ -34,7 +35,7 @@ export default function AcceptProposal({ token }: { token: string }) {
   }
 
   return (
-    <div className="rounded-xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-600">
+    <div className="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-600 dark:bg-slate-800">
       <label htmlFor="pr-note" className="mb-1 block text-sm font-semibold text-slate-800 dark:text-slate-100">
         Θέλετε να μας πείτε κάτι; (προαιρετικά)
       </label>
@@ -43,7 +44,7 @@ export default function AcceptProposal({ token }: { token: string }) {
       <button type="button" disabled={state === 'sending'} onClick={accept} className="mt-3 w-full rounded-lg bg-siteColors-purple px-5 py-3 text-lg font-bold text-white hover:opacity-90 disabled:opacity-50 sm:w-auto">
         {state === 'sending' ? 'Αποστολή…' : 'Αποδέχομαι την πρόταση'}
       </button>
-      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Δεν χρεώνεστε τώρα — θα επικοινωνήσουμε μαζί σας για την πληρωμή.</p>
+      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Δεν χρεώνεστε τώρα. Θα επικοινωνήσουμε μαζί σας για την πληρωμή.</p>
     </div>
   )
 }
