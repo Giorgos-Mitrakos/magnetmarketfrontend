@@ -14,6 +14,7 @@ import WishlistButton from "@/components/atoms/WishlistButton"
 import PriceAlertButton from "@/components/atoms/PriceAlertButton"
 import { PreorderPassView } from "@/lib/interfaces/preorder"
 import { toast } from "sonner"
+import { takePending } from "@/lib/helpers/pendingServices"
 
 function ProductAddToCart({ product, preorder = null }: {
   product: IProductCard
@@ -62,7 +63,9 @@ function ProductAddToCart({ product, preorder = null }: {
       }
     }
 
-    dispatch({ type: "ADD_ITEM", payload: item })
+    // (2026-12-30) Υπηρεσίες που διάλεξε στη σελίδα (ανά τεμάχιο: για όλα τα τεμάχια που μπαίνουν)
+    const services = takePending(product.id).map(s => (s.pricing === 'per_item' ? { ...s, quantity: item.quantity } : s))
+    dispatch({ type: "ADD_ITEM", payload: services.length ? { ...item, services } : item })
     announceAddedToCart(item)
     setQty(1)
   }

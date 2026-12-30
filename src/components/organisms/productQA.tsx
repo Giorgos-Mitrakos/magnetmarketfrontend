@@ -9,7 +9,7 @@
  * (2026-10-24) Εμφανίζεται ως καρτέλα «Ερωτήσεις» στο ProductInfo.
  */
 import { useEffect, useState } from 'react'
-import { ASK_QUESTION_EVENT } from '@/components/atoms/AskQuestionButton'
+import { ASK_QUESTION_EVENT, QUESTION_REPLY_TIME } from '@/components/atoms/AskQuestionButton'
 import { FaRegCircleQuestion, FaChevronDown } from 'react-icons/fa6'
 import type { IProductQa } from '@/lib/interfaces/product'
 
@@ -62,6 +62,8 @@ function QuestionForm({ productDocumentId, productId, onDone, publicEnabled, can
     <form onSubmit={submit} className="space-y-3 rounded-lg border border-slate-200 p-4 dark:border-slate-600">
       <div>
         <label htmlFor="qa-message" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200">Η ερώτησή σας</label>
+        {/* (2026-12-30) Χρόνος απάντησης (ίδιο κείμενο με το κουμπί) */}
+        <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">{QUESTION_REPLY_TIME} Η απάντηση έρχεται στο email σας.</p>
         <textarea id="qa-message" required minLength={5} maxLength={3000} rows={3} value={form.message} onChange={e => set('message', e.target.value)} className={input} />
       </div>
       <div className="grid gap-3 sm:grid-cols-3">

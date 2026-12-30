@@ -96,8 +96,10 @@ const ProductCard = ({
                                 href={`/product/${product.slug}`}
                                 onClick={handleProductClick}
                                 className="after:absolute after:inset-0 after:content-[''] after:rounded-xl focus-visible:outline-none"
+                                // (2026-12-30) Σύντομος τίτλος στην κάρτα — το πλήρες όνομα στο tooltip
+                                title={product.short_title ? product.name : undefined}
                             >
-                                {product.name}
+                                {product.short_title || product.name}
                             </Link>
                         </h2>
                     </div>

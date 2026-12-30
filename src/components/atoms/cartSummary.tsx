@@ -15,7 +15,8 @@ export default function CartSummary() {
         total,
         islandVat,
         bundles = [],
-        bundleDiscount = 0
+        bundleDiscount = 0,
+        servicesTotal = 0
     } = checkout.totals
 
     // (2026-10-23) Πακέτα «Αγοράστε τα μαζί»: χωριστή γραμμή ανά πακέτο· η «Έκπτωση»
@@ -31,10 +32,19 @@ export default function CartSummary() {
     const summaryItems = [
         {
             key: 'subtotal',
-            label: 'Μερικό σύνολο',
-            value: Math.round((subtotal + islandSaving) * 100) / 100,
+            // (2026-12-30) Με υπηρεσίες: «Προϊόντα» + «Υπηρεσίες» χωριστά
+            label: servicesTotal > 0 ? 'Προϊόντα' : 'Μερικό σύνολο',
+            value: Math.round((subtotal + islandSaving - servicesTotal) * 100) / 100,
             alwaysShow: true,
             isDiscount: false
+        },
+        {
+            key: 'services',
+            label: 'Υπηρεσίες',
+            value: servicesTotal,
+            alwaysShow: false,
+            isDiscount: false,
+            condition: servicesTotal > 0
         },
         {
             key: 'islandVat',

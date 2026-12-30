@@ -379,6 +379,20 @@ const ConfirmClient = () => {
                                     <p className="whitespace-pre-line text-slate-700 dark:text-slate-300">{checkout.addresses.deliveryNotes}</p>
                                 </div>
                             )}
+
+                            {/* (2026-12-30) Δώρο */}
+                            {checkout.addresses.isGift && (
+                                <div className="p-4 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-700 text-sm">
+                                    <h3 className="font-semibold text-siteColors-purple dark:text-slate-200 mb-1 flex items-center">
+                                        Δώρο
+                                        <EditLink href="/checkout/customer-informations" />
+                                    </h3>
+                                    <p className="text-slate-600 dark:text-slate-400">Χωρίς τιμές μέσα στο δέμα.</p>
+                                    {checkout.addresses.giftMessage?.trim() && (
+                                        <p className="mt-1 whitespace-pre-line text-slate-700 dark:text-slate-300">«{checkout.addresses.giftMessage}»</p>
+                                    )}
+                                </div>
+                            )}
                         </div>
                     </div>
 

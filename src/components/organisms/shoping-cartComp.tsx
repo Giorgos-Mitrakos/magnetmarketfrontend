@@ -17,6 +17,7 @@ import CartSummary from "@/components/atoms/cartSummary"
 import Breadcrumb from "@/components/molecules/breadcrumb"
 import SiteFeatures from "@/components/organisms/siteFeatures"
 import CartCrossSell from "@/components/molecules/CartCrossSell"
+import CartLineServices from "@/components/molecules/CartLineServices"
 import RecentlyViewed from "@/components/molecules/RecentlyViewed"
 
 import useCartLines, { cartLineKey, ICartLineInfo } from "@/hooks/useCartLines"
@@ -268,6 +269,8 @@ const CartItemTemplate = ({ item, info }: { item: ICartItem; info?: ICartLineInf
                         Η τιμή άλλαξε από {euro(oldUnit)} σε {euro(unit)}
                     </span>
                 )}
+                {/* (2026-12-30) Υπηρεσίες της γραμμής */}
+                <CartLineServices item={item} editable />
             </div>
 
             {/* Τιμή / ποσότητα / σύνολο / αφαίρεση */}

@@ -14,7 +14,13 @@ export async function POST(req: NextRequest) {
         if (!documentIds.length) return NextResponse.json({ products: [] })
         const limit = Math.min(Math.max(Number(body?.limit) || 6, 1), 12)
         const data = await storefrontFetch('/storefront/cross-sell', {
-            body: { documentIds, exclude: ids(body?.exclude, 100), limit },
+            // (2026-12-30) fill: € που λείπουν για δωρεάν μεταφορικά (καλάθι)
+            body: {
+                documentIds,
+                exclude: ids(body?.exclude, 100),
+                limit,
+                ...(Number(body?.fill) > 0 && Number(body?.fill) <= 40 ? { fill: Math.ceil(Number(body.fill)) } : {}),
+            },
         })
         return NextResponse.json(data, { headers: { 'Cache-Control': 'private, max-age=120' } })
     } catch (error) {

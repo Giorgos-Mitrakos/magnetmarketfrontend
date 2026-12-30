@@ -52,6 +52,15 @@ export function cartItemsToStrapi(cart: ICheckoutState['cart']) {
         quantity: Number(item.quantity),
         name: item.name,
         ...(item.preorderToken ? { preorderToken: item.preorderToken } : {}),
+        // (2026-12-30) Υπηρεσίες της γραμμής — μόνο ποιες και πόσες, ποτέ τιμή
+        ...(item.services?.length
+            ? {
+                services: item.services.map(sv => ({
+                    serviceDocumentId: sv.documentId,
+                    ...(sv.pricing === 'per_item' ? { quantity: Math.min(Math.max(1, sv.quantity), Number(item.quantity)) } : {}),
+                })),
+            }
+            : {}),
     }))
 }
 
@@ -108,6 +117,9 @@ export function buildOrderPayload(checkout: ICheckoutState) {
     return {
         ...buildQuotePayload(checkout),
         delivery_notes: s(checkout.addresses.deliveryNotes) || undefined,
+        // (2026-12-30) Δώρο: κάρτα με μήνυμα, χωρίς τιμές στο δέμα
+        is_gift: checkout.addresses.isGift === true || undefined,
+        gift_message: checkout.addresses.isGift ? s(checkout.addresses.giftMessage) || undefined : undefined,
         acs_point: acsPointPayload(checkout),
         // (2026-11-26) Άρθρο 45: ΑΦΜ + (προαιρετικά) στοιχεία εκπροσώπου. Το Strapi ξαναελέγχει
         // στην ΑΑΔΕ και εφαρμόζει την απαλλαγή μόνο αν επιβεβαιωθεί.
@@ -126,6 +138,18 @@ export function buildOrderPayload(checkout: ICheckoutState) {
 }
 
 /** Απάντηση του /api/checkout/quote (ίδια με το /api/orders/quote του Strapi) */
+/** (2026-12-30) Υπηρεσία στο quote */
+export type QuoteService = {
+    serviceDocumentId: string
+    productDocumentId: string
+    name: string
+    pricing: string
+    quantity: number
+    totalPrice: number
+    /** Με τις τιμές του site (24%) */
+    totalStd: number
+}
+
 export interface IQuoteResponse {
     subtotal: number
     discount: number
@@ -144,4 +168,6 @@ export interface IQuoteResponse {
     bundles?: AppliedBundle[]
     /** (2026-11-27) Σύνολα ανά προϊόν */
     lines?: QuoteLine[]
+    /** (2026-12-30) Υπηρεσίες του καλαθιού, όπως τις χρεώνει το Strapi */
+    services?: QuoteService[]
 }

@@ -8,6 +8,9 @@ import { FaRegCircleQuestion } from 'react-icons/fa6'
 
 export const ASK_QUESTION_EVENT = 'mm:ask-question'
 
+/** (2026-12-30) Ο χρόνος απάντησης που γράφουμε στη φόρμα ερώτησης — πρέπει να ισχύει */
+export const QUESTION_REPLY_TIME = 'Απαντάμε συνήθως μέσα στην ημέρα.'
+
 export default function AskQuestionButton({ className = '' }: { className?: string }) {
     return (
         <button

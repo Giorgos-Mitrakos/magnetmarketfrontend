@@ -201,6 +201,10 @@ export default async function OffersPage({ searchParams }: PageProps) {
               </>
             )}
           </p>
+          {/* (2026-12-30) Σύνδεσμος στις «Ευκαιρίες» (χαμηλότερη τιμή 90 ημερών) */}
+          <Link href="/efkairies" className="text-sm font-medium text-siteColors-blue hover:underline dark:text-siteColors-lightblue">
+            Δείτε και τις ευκαιρίες: προϊόντα στη χαμηλότερη τιμή των 90 ημερών
+          </Link>
         </header>
 
         {/* Γρήγορες επιλογές: λήγουν σύντομα + κατηγορίες */}

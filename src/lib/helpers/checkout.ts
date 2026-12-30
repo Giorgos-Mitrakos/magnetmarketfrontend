@@ -43,6 +43,8 @@ export async function calculateTotals(checkout: ICheckoutState): Promise<Totals>
             bundleDiscount: quote.bundleDiscount ?? 0,
             bundles: quote.bundles ?? [],
             lines: quote.lines ?? [],
+            // (2026-12-30) Υπηρεσίες: χωριστή γραμμή στη σύνοψη
+            servicesTotal: Math.round((quote.services ?? []).reduce((sum, sv) => sum + Number(sv.totalStd ?? sv.totalPrice ?? 0), 0) * 100) / 100,
         }
     } catch (error) {
         // Π.χ. ο τρόπος πληρωμής δεν επιτρέπεται για αυτό το ποσό: δείχνουμε

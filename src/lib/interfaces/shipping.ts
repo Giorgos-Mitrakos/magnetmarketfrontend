@@ -1,6 +1,6 @@
 import { getInstallmentsArray } from "../helpers/checkout";
 import { IAddresses } from "./addresses";
-import { ICartItem } from "./cart";
+import { ICartItem, ICartService } from "./cart";
 import { ICoupon } from "./coupon"
 
 export type ICheckoutState = {
@@ -81,6 +81,8 @@ export type Totals = {
     bundles?: AppliedBundle[];
     /** (2026-11-27) Σύνολα ανά προϊόν από το Strapi (άρθρο 45 / ΦΠΑ νησιών) */
     lines?: QuoteLine[];
+    /** (2026-12-30) Σύνολο υπηρεσιών με τις τιμές του site (μέσα στο subtotal) */
+    servicesTotal?: number;
 }
 
 /** (2026-11-27) Σύνολο γραμμής όπως το υπολόγισε το Strapi (πριν από κουπόνι/πακέτα) */
@@ -211,6 +213,8 @@ type CartAction =
     | { type: 'HYDRATE_CART'; payload: ICheckoutState }
     | { type: "CLEAR_CART" }
     | { type: "RECALCULATE_TOTALS", payload: Totals }
+    // (2026-12-30) Υπηρεσίες μιας γραμμής (αντικαθιστά τη λίστα)
+    | { type: "SET_ITEM_SERVICES"; payload: { id: number; services: ICartService[] } }
 
 type AddressAction = { type: "SAVE_ADDRESS"; payload: IAddresses }
 

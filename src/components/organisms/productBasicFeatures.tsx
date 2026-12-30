@@ -11,6 +11,8 @@ import type { IDeliveryEstimate } from "@/lib/interfaces/product"
 import Stars from "@/components/organisms/reviews/Stars"
 import CompareToggle from "@/components/compare/CompareToggle"
 import AskQuestionButton from "@/components/atoms/AskQuestionButton"
+import ProductServices from "@/components/molecules/ProductServices"
+import type { IProductService } from "@/lib/interfaces/product"
 
 /** (2026-10-22) Δόσεις / δωρεάν μεταφορικά για την τιμή του προϊόντος (από τη σελίδα) */
 export type ProductPerks = {
@@ -23,7 +25,7 @@ export type ProductPerks = {
   financing?: { maxInstallments: number } | null
 }
 
-const ProductBasicFeatures = ({ product, preorder = null, shortDescriptionHtml = '', perks = null, delivery = null, rating = null, compare = false }: {
+const ProductBasicFeatures = ({ product, preorder = null, shortDescriptionHtml = '', perks = null, delivery = null, rating = null, compare = false, services = [] }: {
   product: IProductPage
   /** (2026-10-23) Εκτιμώμενη παράδοση — null όταν είναι απενεργοποιημένη */
   delivery?: IDeliveryEstimate | null
@@ -31,6 +33,8 @@ const ProductBasicFeatures = ({ product, preorder = null, shortDescriptionHtml =
   rating?: { average: number; count: number } | null
   /** (2026-10-23) Κουμπί «Σύγκριση» (διακόπτης στον Product Manager) */
   compare?: boolean
+  /** (2026-12-30) Υπηρεσίες που μπορούν να προστεθούν */
+  services?: IProductService[]
   preorder?: PreorderPassView | null
   /** Ήδη καθαρισμένο στον server (lib/helpers/sanitizeHtml.ts) */
   shortDescriptionHtml?: string
@@ -119,6 +123,9 @@ const ProductBasicFeatures = ({ product, preorder = null, shortDescriptionHtml =
 
       {/* Add to Cart Component */}
       <ProductAddToCart product={product} preorder={preorder?.valid ? preorder : null} />
+
+      {/* (2026-12-30) Υπηρεσίες της κατηγορίας (Product Manager → Υπηρεσίες) */}
+      {services.length > 0 && <ProductServices productId={product.id} services={services} />}
 
       {/* (2026-10-23) Σύγκριση προϊόντων · (2026-12-06) + «Έχετε απορία; Ρωτήστε μας» */}
       <div className="flex flex-wrap items-center gap-2">

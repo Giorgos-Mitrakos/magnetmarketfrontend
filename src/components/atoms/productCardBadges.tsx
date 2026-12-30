@@ -3,12 +3,51 @@
 // Badges πάνω στη φωτογραφία της κάρτας προϊόντος. Χωρίς JavaScript στον
 // browser — μόνο HTML/CSS.
 //  - Πάνω αριστερά (έως 2): τα badges του admin (Strapi → Badges, με τα
-//    χρώματα/εικονίδιο που ορίστηκαν εκεί, π.χ. «🔥 Hot») και το αυτόματο
-//    «Νέο» (το υπολογίζει το Strapi από την ημερομηνία δημιουργίας).
+//    χρώματα/εικονίδιο που ορίστηκαν εκεί) και το αυτόματο «Νέο» (το
+//    υπολογίζει το Strapi από την ημερομηνία δημιουργίας).
+//  - (2026-12-30) Εικονίδιο: κλειδί από λίστα (react-icons), όχι emoji. Τα
+//    παλιά emoji αντιστοιχίζονται σε κλειδί· άγνωστα δεν εμφανίζονται.
 //  - Κάτω αριστερά: «Τελευταία N τεμάχια», όταν το πραγματικό απόθεμα της
 //    αποθήκης είναι από 1 έως LOW_STOCK_MAX.
 // Η έκπτωση δεν είναι εδώ — τη δείχνει η κεφαλίδα της κάρτας.
+import type { IconType } from 'react-icons'
+import {
+    MdBolt, MdCardGiftcard, MdEco, MdEmojiEvents, MdFiberNew, MdHome, MdLocalFireDepartment, MdLocalOffer,
+    MdLocalShipping, MdRecommend, MdSecurity, MdSportsEsports, MdStar, MdThumbUp, MdVerified, MdWifi, MdWork,
+} from 'react-icons/md'
 import { IProductBadge, IProductCard } from '@/lib/interfaces/product'
+
+/** (2026-12-30) Κλειδιά εικονιδίων — ίδια με το enum «icon» του Badge στο Strapi */
+const BADGE_ICONS: Record<string, IconType> = {
+    fire: MdLocalFireDepartment,
+    star: MdStar,
+    thumb_up: MdThumbUp,
+    recommend: MdRecommend,
+    verified: MdVerified,
+    trophy: MdEmojiEvents,
+    gaming: MdSportsEsports,
+    work: MdWork,
+    home: MdHome,
+    bolt: MdBolt,
+    new: MdFiberNew,
+    sale: MdLocalOffer,
+    gift: MdCardGiftcard,
+    shipping: MdLocalShipping,
+    eco: MdEco,
+    security: MdSecurity,
+    wifi: MdWifi,
+}
+/** Παλιά badges με emoji → κλειδί */
+const LEGACY_EMOJI: Record<string, string> = {
+    '🔥': 'fire', '⭐': 'star', '🌟': 'star', '👍': 'thumb_up', '✅': 'verified', '✔️': 'verified', '✔': 'verified',
+    '🏆': 'trophy', '🎮': 'gaming', '💼': 'work', '🏠': 'home', '⚡': 'bolt', '🆕': 'new', '🏷️': 'sale', '🏷': 'sale',
+    '🎁': 'gift', '🚚': 'shipping', '🌱': 'eco', '🔒': 'security', '📶': 'wifi',
+}
+function badgeIcon(value: string | null | undefined): IconType | null {
+    const v = String(value ?? '').trim()
+    if (!v) return null
+    return BADGE_ICONS[v] ?? BADGE_ICONS[LEGACY_EMOJI[v] ?? ''] ?? null
+}
 
 /** Μέχρι πόσα τεμάχια εμφανίζεται το «Τελευταία τεμάχια» */
 export const LOW_STOCK_MAX = 3
@@ -24,6 +63,7 @@ function safeColor(value: string | null | undefined, fallback: string) {
 }
 
 function Badge({ badge }: { badge: IProductBadge }) {
+    const Icon = badgeIcon(badge.icon)
     return (
         <span
             className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wide shadow-sm"
@@ -32,7 +72,7 @@ function Badge({ badge }: { badge: IProductBadge }) {
                 color: safeColor(badge.text_color, '#FFFFFF'),
             }}
         >
-            {badge.icon && <span aria-hidden="true">{badge.icon}</span>}
+            {Icon && <Icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />}
             {badge.name}
         </span>
     )

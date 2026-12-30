@@ -6,11 +6,15 @@
 // Ποσό: αξία προϊόντων (με ΦΠΑ, πριν το κουπόνι) — ίδιο με τον υπολογισμό του Strapi.
 import { useCheckout } from '@/context/checkout'
 import { FaTruckFast } from 'react-icons/fa6'
+import type { ICheckoutState } from '@/lib/interfaces/shipping'
 
 const money = (n: number) => n.toLocaleString('el-GR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '€'
 
-export default function FreeShippingBar({ className = '' }: { className?: string }) {
-  const { checkout } = useCheckout()
+/**
+ * (2026-12-30) Όριο δωρεάν μεταφορικών και πόσα λείπουν — κοινό για τη μπάρα
+ * και τις προτάσεις του καλαθιού (CartCrossSell). null = δεν ισχύει.
+ */
+export function freeShippingInfo(checkout: ICheckoutState): { threshold: number; amount: number; remaining: number } | null {
   const methods = checkout.availableShippingMethods?.shippings?.data ?? []
   if (!checkout.cart?.length || !methods.length) return null
 
@@ -34,6 +38,17 @@ export default function FreeShippingBar({ className = '' }: { className?: string
   )
   const amount = checkout.totals?.subtotal > 0 ? checkout.totals.subtotal : fallback
   const remaining = Math.max(0, Math.round((threshold - amount) * 100) / 100)
+  return { threshold, amount, remaining }
+}
+
+export default function FreeShippingBar({ className = '' }: { className?: string }) {
+  const { checkout } = useCheckout()
+  const info = freeShippingInfo(checkout)
+  if (!info) return null
+  const { threshold, amount, remaining } = info
+  const selected = (checkout.availableShippingMethods?.shippings?.data ?? []).find(
+    (m) => String(m.id) === String(checkout.shippingMethod?.id ?? '')
+  )
   const pct = Math.min(100, Math.round((amount / threshold) * 100))
   const done = remaining <= 0
 

@@ -38,6 +38,20 @@ export interface ICartItem {
     preorderToken?: string
     /** Μέγιστη ποσότητα του συνδέσμου προπαραγγελίας */
     preorderMax?: number
+    /** (2026-12-30) Υπηρεσίες δεμένες σε αυτή τη γραμμή (π.χ. εγκατάσταση λειτουργικού) */
+    services?: ICartService[]
+}
+
+/** (2026-12-30) Υπηρεσία στο καλάθι — η τιμή είναι για εμφάνιση· χρεώνει το Strapi */
+export interface ICartService {
+    documentId: string
+    name: string
+    /** Τιμή μονάδας με ΦΠΑ */
+    price: number
+    pricing: 'per_item' | 'per_order'
+    /** Ανά τεμάχιο: για πόσα τεμάχια της γραμμής (≤ ποσότητα) · ανά παραγγελία: 1 */
+    quantity: number
+    extraDays?: number
 }
 
 export interface ΙCart {

@@ -86,6 +86,16 @@ const ProductCardPrice = ({ product }: { product: ISimilarProductPage }) => {
             {price.toFixed(2)} €
           </span>
         </div>
+      ) : product.good_price ? (
+        // (2026-12-30) Χωρίς διαγραμμένη τιμή: απλή πληροφορία από το ιστορικό τιμής του site
+        <div className="flex flex-col items-end">
+          <span className="text-xl font-bold text-siteColors-purple dark:text-white">
+            {price.toFixed(2)} €
+          </span>
+          <span className="text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+            Χαμηλότερη τιμή 90 ημερών
+          </span>
+        </div>
       ) : (
         <span className="text-xl font-bold text-siteColors-purple dark:text-white">
           {price.toFixed(2)} €

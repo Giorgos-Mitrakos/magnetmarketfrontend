@@ -6,7 +6,7 @@ import { FaRegCreditCard } from 'react-icons/fa6';
 import { getPrices } from "@/lib/helpers/priceHelper";
 import { IProductPage } from "@/lib/interfaces/product";
 import ProductAvailability from "@/components/atoms/productAvailability";
-import { FaPhone, FaEnvelope, FaBell } from "react-icons/fa6";
+import { FaPhone, FaEnvelope, FaBell, FaCheck } from "react-icons/fa6";
 import AskForPriceModal from "@/components/modals/AskForPriceModal";
 import NotifyMeModal from "@/components/modals/NotifyMeModal";
 import { FaCalendarAlt } from 'react-icons/fa';
@@ -191,6 +191,24 @@ function ProductPrice({ product, preorder = null, perks = null, delivery = null 
             <span className="text-xs text-slate-500 dark:text-slate-400">
               Χαμηλότερη τιμή των 30 ημερών πριν την έκπτωση: {euro(product.lowest30BeforeSale)}
             </span>
+          )}
+          {/* (2026-12-30) Από το ιστορικό τιμής του site — μόνο όταν δεν υπάρχει έκπτωση */}
+          {!hasDiscount && product.good_price && (
+            <span className="mt-1 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+              Καλή στιγμή: η χαμηλότερη τιμή των τελευταίων 90 ημερών
+            </span>
+          )}
+
+          {/* (2026-12-30) Έως 3 οφέλη (Product Manager → Περιγραφή → «Οφέλη») */}
+          {(product.key_benefits?.length ?? 0) > 0 && (
+            <ul className="mt-3 space-y-1 text-sm text-slate-700 dark:text-slate-200">
+              {product.key_benefits!.map((b) => (
+                <li key={b} className="flex items-start gap-2">
+                  <FaCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
           )}
 
           {/* (2026-10-23) Διαθεσιμότητα: έντονη, ακριβώς κάτω από την τιμή */}

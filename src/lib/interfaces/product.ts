@@ -251,6 +251,10 @@ export interface IProductPage {
     expected_restock_note?: string | null
     /** Χαμηλότερη τιμή 30 ημερών πριν την προσφορά (Omnibus) — μόνο σε προσφορά */
     lowest30BeforeSale?: number | null
+    /** (2026-12-30) Η τρέχουσα τιμή είναι η χαμηλότερη των 90 ημερών («Καλή στιγμή») */
+    good_price?: boolean
+    /** (2026-12-30) Έως 3 οφέλη κάτω από την τιμή (Product Manager) */
+    key_benefits?: string[]
     updatedAt?: string
 }
 
@@ -286,6 +290,12 @@ export interface IProductCard {
     sale_ends_at?: string | null
     /** «Ήταν Χ€»: έπεσε η τιμή χωρίς προσφορά (χαμηλότερη τιμή 30 ημερών — Omnibus) */
     previous_price?: number | null
+    /** (2026-12-30) Η τρέχουσα τιμή είναι η χαμηλότερη των 90 ημερών */
+    good_price?: boolean
+    /** (2026-12-30) Σύντομος τίτλος κάρτας (κενό → name) */
+    short_title?: string | null
+    /** (2026-12-30) Προτάσεις καλαθιού: συμπληρώνει τα δωρεάν μεταφορικά */
+    fills_free_shipping?: boolean
     is_hot: boolean
     /** Αυτόματο: δημιουργήθηκε πρόσφατα (PRODUCT_NEW_DAYS στο Strapi) */
     is_new?: boolean
@@ -347,6 +357,8 @@ export interface ISimilarProductPage {
     is_sale: boolean
     /** «Ήταν Χ€» (έπεσε η τιμή χωρίς προσφορά) */
     previous_price?: number | null
+    /** (2026-12-30) Η τρέχουσα τιμή είναι η χαμηλότερη των 90 ημερών */
+    good_price?: boolean
     is_hot: boolean
     inventory: number
     is_in_house: boolean
@@ -463,6 +475,19 @@ export type TProductPage = { product: IProductPage } & {
     crossSell?: IProductCard[]
     /** Ιστορικό τιμής (μόνο πραγματικές τιμές, όταν υπάρχουν ≥ 30 μέρες καταγραφής) */
     priceHistory?: IPriceHistory | null
+    /** (2026-12-30) Υπηρεσίες που μπορούν να προστεθούν (Product Manager → Υπηρεσίες) */
+    services?: IProductService[]
+}
+
+/** (2026-12-30) Υπηρεσία που προστίθεται σε προϊόν */
+export interface IProductService {
+    documentId: string
+    name: string
+    description: string | null
+    /** Με ΦΠΑ 24% */
+    price: number
+    pricing: 'per_item' | 'per_order'
+    extraDays: number
 }
 
 export interface IPriceHistory {

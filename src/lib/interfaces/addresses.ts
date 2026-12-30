@@ -2,6 +2,9 @@
 export interface IAddresses {
     different_shipping: boolean,
     deliveryNotes: string,
+    /** (2026-12-30) Δώρο: κάρτα με μήνυμα, χωρίς τιμές στο δέμα */
+    isGift?: boolean,
+    giftMessage?: string,
     billing: {
         isInvoice: boolean,
         email: string,
@@ -61,6 +64,8 @@ export interface ICustomerInfo {
     ship_telephone: string;
     ship_mobilePhone: string;
     deliveryNotes: string
+    isGift?: boolean
+    giftMessage?: string
 }
 
 export interface ICountries {
@@ -129,4 +134,4 @@ export interface IRegionPostals {
             }
         }[]
     }
-}
+}

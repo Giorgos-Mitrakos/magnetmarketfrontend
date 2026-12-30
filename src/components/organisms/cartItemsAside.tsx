@@ -7,6 +7,7 @@ import { QuoteLine } from "@/lib/interfaces/shipping"
 import Image from "next/image"
 import Link from "next/link"
 import { useCheckout } from "@/context/checkout"
+import CartLineServices from "@/components/molecules/CartLineServices"
 
 const DEFAULT_VAT = 24
 
@@ -67,6 +68,8 @@ const CartItem = ({ item, line }: { item: ICartItem; line?: QuoteLine }) => {
                         Το προϊόν δεν είναι διαθέσιμο
                     </div>
                 )}
+                {/* (2026-12-30) Υπηρεσίες της γραμμής */}
+                <CartLineServices item={item} />
             </div>
 
             {/* Price Calculation - Fixed width, no wrapping */}

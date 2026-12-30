@@ -554,6 +554,7 @@ export default async function ProductPage(
                   delivery={data.delivery ?? null}
                   rating={data.reviews?.summary.count ? { average: data.reviews.summary.average ?? 0, count: data.reviews.summary.count } : null}
                   compare={data.features?.compare === true}
+                  services={product.discontinued ? [] : data.services ?? []}
                 />
               </div>
             </div>

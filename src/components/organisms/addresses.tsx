@@ -131,6 +131,9 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
         // (2026-12-14) Κατάσταση ελέγχου του Α.Φ.Μ. στην ΑΑΔΕ (μόνο για τον έλεγχο της φόρμας)
         aadeStatus: '',
         deliveryNotes: checkout.addresses.deliveryNotes,
+        // (2026-12-30) Δώρο
+        isGift: checkout.addresses.isGift || false,
+        giftMessage: checkout.addresses.giftMessage || '',
         different_shipping: checkout.addresses.different_shipping || false,
         ship_firstname: props.user?.shipping_address?.firstname || checkout.addresses.shipping.firstname,
         ship_lastname: props.user?.shipping_address?.lastname || checkout.addresses.shipping.lastname,
@@ -184,6 +187,8 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
                 then: (schema) => schema.required('*Η Δ.Ο.Υ. της εταιρίας είναι υποχρεωτικό πεδίο!')
             }),
             deliveryNotes: Yup.string(),
+            isGift: Yup.boolean(),
+            giftMessage: Yup.string().max(250, 'Έως 250 χαρακτήρες'),
             ship_firstname: Yup.string().when("different_shipping", {
                 is: true,
                 then: (schema) => schema.required('*Τό Όνομα είναι υποχρεωτικό πεδίο!')
@@ -226,6 +231,8 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
             const addresses = {
                 different_shipping: values.different_shipping,
                 deliveryNotes: values.deliveryNotes,
+                isGift: !!values.isGift,
+                giftMessage: values.isGift ? String(values.giftMessage ?? '').trim() : '',
                 billing: {
                     isInvoice: values.isInvoice,
                     email: String(values.email ?? '').trim(),
@@ -766,6 +773,45 @@ const Addresses = forwardRef<FormInputRef, IProfile>((props, ref) => {
                         maxLength={200}
                         placeholder="Προσθέστε σχόλια για την παράδοση..."
                     />
+                </div>
+
+                {/* (2026-12-30) Δώρο: κάρτα με μήνυμα, χωρίς τιμές στο δέμα */}
+                <div className="space-y-3">
+                    <div className='flex items-start p-4 bg-gray-50 dark:bg-slate-700 rounded-lg'>
+                        <input
+                            type='checkbox'
+                            id='isGift'
+                            name='isGift'
+                            checked={!!formik.values.isGift}
+                            onChange={formik.handleChange}
+                            className="mt-0.5 w-5 h-5 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                        />
+                        <label htmlFor='isGift' className="ml-3 cursor-pointer">
+                            <span className="block text-sm font-medium text-gray-700 dark:text-slate-300">Είναι δώρο</span>
+                            <span className="block text-xs text-gray-500 dark:text-slate-400">
+                                Βάζουμε μια κάρτα με το μήνυμά σας και δεν βάζουμε τιμές μέσα στο δέμα. Το παραστατικό σας το στέλνουμε με email.
+                            </span>
+                        </label>
+                    </div>
+                    {formik.values.isGift && (
+                        <div>
+                            <label htmlFor="giftMessage" className="block text-sm font-medium text-gray-700 dark:text-slate-300">
+                                Μήνυμα για την κάρτα (προαιρετικό)
+                            </label>
+                            <textarea
+                                className="mt-1 w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-slate-700 dark:border-slate-600 dark:text-white transition-colors"
+                                id="giftMessage"
+                                name="giftMessage"
+                                onChange={formik.handleChange}
+                                onBlur={formik.handleBlur}
+                                value={formik.values.giftMessage}
+                                rows={3}
+                                maxLength={250}
+                                placeholder="π.χ. Χρόνια πολλά! Με αγάπη, Μαρία"
+                            />
+                            <p className="text-right text-xs text-gray-500 dark:text-slate-400">{String(formik.values.giftMessage ?? '').length}/250</p>
+                        </div>
+                    )}
                 </div>
 
                 {/* Different Shipping Address */}

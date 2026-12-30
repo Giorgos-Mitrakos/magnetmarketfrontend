@@ -4,12 +4,32 @@ import { trackAddPaymentInfo, trackAddShippingInfo, trackCartEvent, trackPurchas
 import { saveCheckoutToLocalStorage } from "../helpers/storage-helper";
 import { defaultInstallmentsFor } from "../helpers/checkout";
 import { CheckoutAction, ICheckoutState } from "../interfaces/shipping";
+import type { ICartService } from "../interfaces/cart";
+
+/** (2026-12-30) Υπηρεσίες ανά τεμάχιο: όχι πάνω από την ποσότητα της γραμμής */
+function clampServices(services: ICartService[] | undefined, quantity: number): ICartService[] | undefined {
+    if (!services?.length) return services
+    return services.map((s) => (s.pricing === 'per_item' ? { ...s, quantity: Math.min(Math.max(1, s.quantity), quantity) } : { ...s, quantity: 1 }))
+}
+
+/** (2026-12-30) Νέες υπηρεσίες πάνω στις υπάρχουσες (ίδια υπηρεσία → +ποσότητα) */
+function mergeServices(current: ICartService[] | undefined, added: ICartService[] | undefined, quantity: number): ICartService[] | undefined {
+    if (!added?.length) return current
+    const map = new Map((current ?? []).map((s) => [s.documentId, { ...s }]))
+    for (const s of added) {
+        const prev = map.get(s.documentId)
+        map.set(s.documentId, prev ? { ...prev, quantity: prev.quantity + s.quantity } : { ...s })
+    }
+    return clampServices([...map.values()], quantity)
+}
 
 export const initialCheckoutState = {
     cart: [],
     addresses: {
         different_shipping: false,
         deliveryNotes: '',
+        isGift: false,
+        giftMessage: '',
         billing: {
             isInvoice: false,
             email: '',
@@ -78,11 +98,15 @@ export const checkoutReducer = (state: ICheckoutState, action: CheckoutAction): 
 
             if (existingItemIndex >= 0) {
                 const updatedItems = [...state.cart];
+                const existing = updatedItems[existingItemIndex];
+                const quantity = existing.quantity + newItem.quantity;
                 updatedItems[existingItemIndex] = {
-                    ...updatedItems[existingItemIndex],
+                    ...existing,
                     // ο (νέος) σύνδεσμος προπαραγγελίας κρατιέται στη γραμμή
                     ...(newItem.preorderToken ? { preorderToken: newItem.preorderToken, preorderMax: newItem.preorderMax } : {}),
-                    quantity: updatedItems[existingItemIndex].quantity + newItem.quantity,
+                    quantity,
+                    // (2026-12-30) Υπηρεσίες: ανά τεμάχιο για τα νέα τεμάχια
+                    services: mergeServices(existing.services, newItem.services, quantity),
                 };
 
                 newState = {
@@ -90,7 +114,7 @@ export const checkoutReducer = (state: ICheckoutState, action: CheckoutAction): 
                     cart: updatedItems,
                 };
             } else {
-                const updatedItems = [...state.cart, newItem];
+                const updatedItems = [...state.cart, { ...newItem, services: clampServices(newItem.services, newItem.quantity) }];
                 newState = { ...state, cart: updatedItems };
             }
 
@@ -130,12 +154,24 @@ export const checkoutReducer = (state: ICheckoutState, action: CheckoutAction): 
             if (!state) return initialCheckoutState;
             const updatedItems = state.cart.map((item) =>
                 item.id === action.payload.item.id && item.quantity > 1
-                    ? { ...item, quantity: item.quantity - 1 }
+                    // (2026-12-30) οι υπηρεσίες ανά τεμάχιο ακολουθούν τη μείωση
+                    ? { ...item, quantity: item.quantity - 1, services: clampServices(item.services, item.quantity - 1) }
                     : item
             );
 
             newState = { ...state, cart: updatedItems };
             trackRemoveFromCart(action.payload.item);
+            break;
+        }
+
+        case "SET_ITEM_SERVICES": {
+            const { id, services } = action.payload;
+            newState = {
+                ...state,
+                cart: state.cart.map((item) =>
+                    item.id === id ? { ...item, services: services.length ? clampServices(services, item.quantity) : undefined } : item
+                ),
+            };
             break;
         }
 
